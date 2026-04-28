@@ -57,7 +57,7 @@ export const Sections = () => {
             </h2>
           </div>
           <p className="text-muted-foreground max-w-sm text-pretty">
-            Like Uber Ride and Uber Eats — pick the door that fits what you need today.
+            Pick the door that fits what you need today — each section is its own focused world.
           </p>
         </div>
 
