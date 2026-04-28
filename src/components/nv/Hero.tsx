@@ -12,8 +12,9 @@ export const Hero = () => {
           height={1280}
           className="h-full w-full object-cover animate-slow-zoom"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/20 to-background" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/80 via-ink/55 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/40 to-transparent" />
+        <div className="absolute inset-0 bg-ink/20" />
       </div>
 
       <div className="relative container mx-auto pb-20 pt-40">
