@@ -1,16 +1,35 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Header } from "@/components/nv/Header";
+import { Hero } from "@/components/nv/Hero";
+import { Sections } from "@/components/nv/Sections";
+import { Magazine } from "@/components/nv/Magazine";
+import { Featured } from "@/components/nv/Featured";
+import { Footer } from "@/components/nv/Footer";
+import { useEffect } from "react";
 
-// IMPORTANT: Fully REPLACE this with your own code
-const PlaceholderIndex = () => {
-  // PLACEHOLDER: Replace this entire return statement with the user's app.
-  // The inline background color is intentionally not part of the design system.
+const Index = () => {
+  useEffect(() => {
+    document.title = "Neighbourhood Voice — Sydney's Local Community Hub";
+    const meta = document.querySelector('meta[name="description"]');
+    const content = "Tradies, eats, parties, property, markets, deals, events and more — everything local in Sydney, in one place.";
+    if (meta) meta.setAttribute("content", content);
+    else {
+      const m = document.createElement("meta");
+      m.name = "description";
+      m.content = content;
+      document.head.appendChild(m);
+    }
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center" style={{ backgroundColor: '#fcfbf8' }}>
-      <img data-lovable-blank-page-placeholder="REMOVE_THIS" src="/placeholder.svg" alt="Your app will live here!" />
-    </div>
+    <main className="font-body bg-background text-foreground antialiased">
+      <Header />
+      <Hero />
+      <Sections />
+      <Magazine />
+      <Featured />
+      <Footer />
+    </main>
   );
 };
-
-const Index = PlaceholderIndex;
 
 export default Index;
