@@ -15,8 +15,8 @@ const past = [
 export const Magazine = () => {
   return (
     <section id="magazine" className="relative bg-nv-paper text-nv-ink overflow-hidden">
-      {/* Top red banner — like the magazine cover */}
-      <div className="bg-nv-red-deep text-nv-paper">
+      {/* Top red banner — like the magazine cover. Pushed below the fixed header. */}
+      <div className="bg-nv-red-deep text-nv-paper pt-16">
         <div className="container mx-auto py-3 flex items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-center">
           <span>Malabar</span>
           <span className="text-nv-paper/50">•</span>
@@ -26,7 +26,7 @@ export const Magazine = () => {
         </div>
       </div>
 
-      <div className="container mx-auto pt-20 sm:pt-24 pb-20 sm:pb-28 relative">
+      <div className="container mx-auto pt-14 sm:pt-20 pb-20 sm:pb-28 relative">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left — masthead */}
           <div className="lg:col-span-7 relative">
@@ -39,10 +39,10 @@ export const Magazine = () => {
               <span className="block font-script font-semibold text-nv-ink/90 text-4xl sm:text-5xl -mb-1 sm:-mb-2 ml-1">
                 The
               </span>
-              <span className="block text-nv-red text-[14vw] sm:text-[11vw] lg:text-[5.5rem] xl:text-[6.5rem]">
+              <span className="block text-nv-red text-[14vw] sm:text-[11vw] lg:text-[4.75rem] xl:text-[5.75rem]">
                 Neighbourhood
               </span>
-              <span className="inline-flex items-baseline gap-3 text-nv-ink text-[14vw] sm:text-[11vw] lg:text-[5.5rem] xl:text-[6.5rem]">
+              <span className="inline-flex items-baseline gap-3 text-nv-ink text-[14vw] sm:text-[11vw] lg:text-[4.75rem] xl:text-[5.75rem]">
                 Voice
                 <span className="inline-flex h-[0.65em] w-[0.8em] items-center justify-center rounded-full bg-nv-red translate-y-[-0.05em]">
                   <MessageCircle className="h-[55%] w-[55%] text-nv-paper" strokeWidth={2.5} />
