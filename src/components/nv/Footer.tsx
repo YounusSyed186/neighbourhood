@@ -9,13 +9,13 @@ const cols = [
 
 export const Footer = () => {
   return (
-    <footer className="relative bg-ink text-paper pt-20 pb-10 overflow-hidden">
+    <footer className="relative bg-nv-ink text-nv-paper pt-20 pb-10 overflow-hidden">
       <div className="container mx-auto">
-        <div className="grid lg:grid-cols-12 gap-12 pb-16 border-b border-paper/10">
+        <div className="grid lg:grid-cols-12 gap-12 pb-16 border-b border-nv-paper/10">
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-2">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ochre text-ink font-display font-bold text-lg">N</span>
-              <span className="font-display text-2xl font-semibold tracking-tight">Neighbourhood Voice</span>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-nv-red-bright text-nv-paper font-display text-lg">N</span>
+              <span className="font-display text-2xl tracking-tight"><span className="text-nv-red-bright">Neighbourhood</span> Voice</span>
             </div>
             <p className="mt-5 text-paper/70 max-w-sm text-pretty">
               The local hub for Sydney — built by neighbours, for neighbours.
@@ -30,7 +30,7 @@ export const Footer = () => {
                   className="flex-1 bg-transparent text-sm text-paper placeholder:text-paper/50 focus:outline-none"
                 />
               </div>
-              <button className="rounded-full bg-ochre text-ink px-5 py-2.5 text-sm font-semibold hover:bg-paper transition-colors">
+              <button className="rounded-full bg-nv-red-bright text-nv-paper px-5 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
                 Join
               </button>
             </form>
@@ -39,7 +39,7 @@ export const Footer = () => {
           <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {cols.map((c) => (
               <div key={c.title}>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ochre mb-4">{c.title}</p>
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red-bright mb-4">{c.title}</p>
                 <ul className="space-y-2.5">
                   {c.links.map((l) => (
                     <li key={l}>

@@ -33,9 +33,10 @@
     --accent-foreground: 30 25% 96%;
 
     /* Brand tokens */
-    --nv-red: 357 75% 38%;             /* deep magazine red */
+    --nv-red: 357 75% 38%;             /* deep magazine red (on light) */
     --nv-red-deep: 357 80% 28%;        /* darker red (top banner) */
     --nv-red-soft: 357 65% 92%;        /* tint */
+    --nv-red-bright: 357 78% 56%;      /* complementary brighter red for dark bg */
     --nv-ink: 0 0% 10%;                /* black headline ink */
     --nv-paper: 30 25% 96%;            /* off-white */
     --nv-cream: 30 30% 94%;            /* warm cream */
