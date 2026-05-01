@@ -36,15 +36,15 @@ export const Magazine = () => {
             </div>
 
             <h1 className="font-display leading-[0.88] tracking-tight text-balance">
-              <span className="block font-script font-semibold text-nv-ink/90 text-5xl sm:text-6xl -mb-2 sm:-mb-3 ml-1">
+              <span className="block font-script font-semibold text-nv-ink/90 text-4xl sm:text-5xl -mb-1 sm:-mb-2 ml-1">
                 The
               </span>
-              <span className="block text-nv-red text-[18vw] sm:text-[14vw] lg:text-[8.5rem] xl:text-[10rem]">
-                Neighbour&shy;hood
+              <span className="block text-nv-red text-[14vw] sm:text-[11vw] lg:text-[5.5rem] xl:text-[6.5rem]">
+                Neighbourhood
               </span>
-              <span className="inline-flex items-baseline gap-3 text-nv-ink text-[18vw] sm:text-[14vw] lg:text-[8.5rem] xl:text-[10rem]">
+              <span className="inline-flex items-baseline gap-3 text-nv-ink text-[14vw] sm:text-[11vw] lg:text-[5.5rem] xl:text-[6.5rem]">
                 Voice
-                <span className="inline-flex h-[0.7em] w-[0.85em] items-center justify-center rounded-full bg-nv-red translate-y-[-0.05em]">
+                <span className="inline-flex h-[0.65em] w-[0.8em] items-center justify-center rounded-full bg-nv-red translate-y-[-0.05em]">
                   <MessageCircle className="h-[55%] w-[55%] text-nv-paper" strokeWidth={2.5} />
                 </span>
               </span>
