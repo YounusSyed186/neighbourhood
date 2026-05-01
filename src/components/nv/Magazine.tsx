@@ -25,26 +25,6 @@ export const Magazine = () => {
       </div>
 
       <div className="container mx-auto pt-16 sm:pt-20 pb-20 sm:pb-28 relative">
-        {/* Hero masthead */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
-          <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red-bright">
-            <span className="h-px w-8 bg-nv-red-bright" />
-            Sydney · Issue 47
-            <span className="h-px w-8 bg-nv-red-bright" />
-          </p>
-          <h1 className="mt-5 font-display tracking-tight text-balance leading-[0.92]">
-            <span className="block font-script font-semibold text-nv-paper/90 text-4xl sm:text-5xl -mb-1">
-              The
-            </span>
-            <span className="block text-5xl sm:text-6xl md:text-7xl">
-              <span className="text-nv-red-bright">Neighbourhood</span> <span className="text-nv-paper">Voice</span>
-            </span>
-          </h1>
-          <p className="mt-6 mx-auto max-w-xl text-nv-paper/65 text-base sm:text-lg text-pretty">
-            Sydney's local magazine — tradies, eats, parties, property, markets and the people behind every street corner.
-          </p>
-        </div>
-
         {/* Featured + past editions */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Cover */}
