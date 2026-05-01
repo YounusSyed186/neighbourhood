@@ -47,9 +47,9 @@ export const Magazine = () => {
           {/* Copy */}
           <div className="lg:col-span-7 order-1 lg:order-2">
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red-bright">Current Edition</p>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl tracking-tight text-balance leading-[0.95]">
+            <h1 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl tracking-tight text-balance leading-[0.95]">
               May <span className="text-nv-red-bright">2026</span>
-            </h2>
+            </h1>
             <p className="mt-3 font-script text-3xl sm:text-4xl text-nv-paper/80 underline decoration-nv-red-bright decoration-2 underline-offset-4">
               Little Bay
             </p>
