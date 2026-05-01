@@ -41,6 +41,7 @@ export default {
           red: "hsl(var(--nv-red))",
           "red-deep": "hsl(var(--nv-red-deep))",
           "red-soft": "hsl(var(--nv-red-soft))",
+          "red-bright": "hsl(var(--nv-red-bright))",
           ink: "hsl(var(--nv-ink))",
           paper: "hsl(var(--nv-paper))",
           cream: "hsl(var(--nv-cream))",
