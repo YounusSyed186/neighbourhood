@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CalendarDays, UtensilsCrossed, Users, Home, Store, type LucideIcon } from "lucide-react";
 import { sections, type SectionCategory } from "@/data/magazine-may-2026";
 
 const categoryColor: Record<SectionCategory, string> = {
@@ -7,6 +7,14 @@ const categoryColor: Record<SectionCategory, string> = {
   Community: "text-nv-red-bright",
   Property: "text-nv-red",
   Business: "text-nv-red-bright",
+};
+
+const categoryIcon: Record<SectionCategory, LucideIcon> = {
+  Events: CalendarDays,
+  Food: UtensilsCrossed,
+  Community: Users,
+  Property: Home,
+  Business: Store,
 };
 
 type Props = {
@@ -43,8 +51,12 @@ export const ContentsGrid = ({ onJump }: Props) => {
                 />
                 <div className="flex items-center justify-between gap-3">
                   <span
-                    className={`text-[10px] font-bold uppercase tracking-[0.22em] ${categoryColor[s.category]}`}
+                    className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] ${categoryColor[s.category]}`}
                   >
+                    {(() => {
+                      const Icon = categoryIcon[s.category];
+                      return <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />;
+                    })()}
                     {s.category}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-nv-ink/40">
