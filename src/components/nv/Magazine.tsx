@@ -14,7 +14,7 @@ export const Magazine = () => {
   return (
     <section id="magazine" className="relative bg-nv-ink text-nv-paper overflow-hidden">
       {/* Top red banner — like the magazine cover. Pushed below the fixed header. */}
-      <div className="bg-nv-red-bright-deep text-nv-paper pt-16">
+      <div className="bg-nv-red text-nv-paper pt-16">
         <div className="container mx-auto py-3 flex items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-center">
           <span>Malabar</span>
           <span className="text-nv-paper/50">•</span>
@@ -80,7 +80,7 @@ export const Magazine = () => {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red-bright-deep transition-colors">
+              <a href="#" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
                 Read this edition <ArrowRight className="h-4 w-4" />
               </a>
               <a href="#" className="inline-flex items-center gap-2 border-2 border-nv-ink text-nv-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-ink hover:text-nv-paper transition-colors">
@@ -122,7 +122,7 @@ export const Magazine = () => {
           </h3>
           <a
             href="#"
-            className="mt-6 inline-flex items-center gap-2 bg-nv-ink text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red-bright transition-colors"
+            className="mt-6 inline-flex items-center gap-2 bg-nv-ink text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors"
           >
             <Library className="h-4 w-4" /> View all magazines <ArrowRight className="h-4 w-4" />
           </a>
