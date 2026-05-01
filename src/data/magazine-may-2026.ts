@@ -1,0 +1,152 @@
+export type SectionCategory = "Events" | "Food" | "Community" | "Property" | "Business";
+
+export type MagazineSection = {
+  id: string;
+  number: number;
+  category: SectionCategory;
+  title: string;
+  blurb: string;
+  page: number;
+};
+
+export const mayEdition = {
+  slug: "may-2026",
+  editionNumber: 8,
+  month: "May",
+  year: 2026,
+  feature: "Little Bay",
+  suburbs: ["Malabar", "Maroubra", "Little Bay & Surrounds"],
+  description:
+    "The autumn issue. New openings, the best long lunches, profiles of the tradies keeping our streets running, and a deep dive into the after-dark food markets.",
+};
+
+export const sections: MagazineSection[] = [
+  {
+    id: "toddler-activities",
+    number: 1,
+    category: "Events",
+    title: "Toddler Activities Guide — May",
+    blurb: "Storytime, rhymes and play sessions across local libraries and reserves.",
+    page: 3,
+  },
+  {
+    id: "vivid-sydney-kids",
+    number: 2,
+    category: "Events",
+    title: "Vivid Sydney 2026 — Kids Picks",
+    blurb: "The family-friendly highlights of this year's Vivid program.",
+    page: 6,
+  },
+  {
+    id: "mothers-events",
+    number: 3,
+    category: "Events",
+    title: "May Mother's Events Guide",
+    blurb: "High teas, workshops and gatherings to celebrate the mums in our lives.",
+    page: 7,
+  },
+  {
+    id: "mothers-day-dining",
+    number: 4,
+    category: "Food",
+    title: "Mother's Day Dining Offers",
+    blurb: "Local restaurant menus, set lunches and bookings worth grabbing early.",
+    page: 8,
+  },
+  {
+    id: "weekly-lunch-special",
+    number: 5,
+    category: "Food",
+    title: "Your Weekly Lunch Special",
+    blurb: "A rolling pick of the best midweek lunch deals around the bay.",
+    page: 8,
+  },
+  {
+    id: "local-food-guide",
+    number: 6,
+    category: "Food",
+    title: "Local Food Guide — Little Bay",
+    blurb: "From Little Henry to neighbourhood favourites — where to eat this month.",
+    page: 10,
+  },
+  {
+    id: "man-behind-the-oven",
+    number: 7,
+    category: "Community",
+    title: "The Man Behind the Oven",
+    blurb: "A community spotlight on a much-loved local baker.",
+    page: 11,
+  },
+  {
+    id: "local-markets-guide",
+    number: 8,
+    category: "Community",
+    title: "Local Markets Guide",
+    blurb: "Weekend markets, weeknight food trucks and growers' stalls within reach.",
+    page: 14,
+  },
+  {
+    id: "little-bay-market",
+    number: 9,
+    category: "Community",
+    title: "Little Bay Market Spotlight",
+    blurb: "Inside the new Little Bay market — stallholders, hours and what to try.",
+    page: 15,
+  },
+  {
+    id: "young-entrepreneur",
+    number: 10,
+    category: "Community",
+    title: "Young Entrepreneur Turns Bin Cleaning Into a Business",
+    blurb: "Meet Dylan, the 12-year-old cleaning up the neighbourhood — one bin at a time.",
+    page: 16,
+  },
+  {
+    id: "tradies-cleaners",
+    number: 11,
+    category: "Community",
+    title: "Local Recommendations: Tradies (Cleaners)",
+    blurb: "Reader-recommended cleaners across Malabar, Maroubra and Little Bay.",
+    page: 19,
+  },
+  {
+    id: "recent-property-sales",
+    number: 12,
+    category: "Property",
+    title: "Recent Property Sales",
+    blurb: "What sold this month, by suburb, agent and agency.",
+    page: 20,
+  },
+  {
+    id: "top-sales-by-agent",
+    number: 13,
+    category: "Property",
+    title: "Top Sales by Agent",
+    blurb: "The agents moving the most stock across our patch.",
+    page: 22,
+  },
+  {
+    id: "property-market-activity",
+    number: 14,
+    category: "Property",
+    title: "Property Market Activity",
+    blurb: "A snapshot of listings, days on market and buyer demand.",
+    page: 23,
+  },
+  {
+    id: "top-sales-by-agency",
+    number: 15,
+    category: "Property",
+    title: "Top Sales by Agency",
+    blurb: "Which agencies led the leaderboard this edition.",
+    page: 24,
+  },
+  {
+    id: "free-business-advertise",
+    number: 16,
+    category: "Business",
+    title: "Free Business Advertise",
+    blurb: "How local businesses can feature in next month's edition — for free.",
+    page: 25,
+  },
+];

@@ -1,13 +1,14 @@
 import { ArrowRight, Download, Library } from "lucide-react";
+import { Link } from "react-router-dom";
 import cover from "@/assets/mag-cover-hero.jpg";
 import april from "@/assets/mag-april.jpg";
 import march from "@/assets/mag-march.jpg";
 import feb from "@/assets/mag-feb.jpg";
 
 const past = [
-  { month: "April", year: "2026", img: april },
-  { month: "March", year: "2026", img: march },
-  { month: "February", year: "2026", img: feb },
+  { month: "April", year: "2026", img: april, slug: "april-2026" },
+  { month: "March", year: "2026", img: march, slug: "march-2026" },
+  { month: "February", year: "2026", img: feb, slug: "february-2026" },
 ];
 
 export const Magazine = () => {
@@ -29,7 +30,7 @@ export const Magazine = () => {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Cover */}
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative group">
+            <Link to="/magazine/may-2026" className="block relative group">
               <div className="absolute -top-5 -right-3 sm:right-2 z-10 bg-nv-red-bright text-nv-paper px-5 py-3 text-center shadow-lift rotate-3">
                 <p className="font-display text-sm leading-none">FREE</p>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] mt-1.5">Local<br/>Magazine</p>
@@ -41,7 +42,7 @@ export const Magazine = () => {
                 height={1100}
                 className="relative w-full max-w-md mx-auto shadow-lift transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
               />
-            </div>
+            </Link>
           </div>
 
           {/* Copy */}
@@ -60,9 +61,9 @@ export const Magazine = () => {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
+              <Link to="/magazine/may-2026" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
                 Read this edition <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
               <a href="#" className="inline-flex items-center gap-2 border-2 border-nv-paper/40 text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-paper hover:text-nv-ink hover:border-nv-paper transition-colors">
                 <Download className="h-4 w-4" /> Download PDF
               </a>
@@ -73,7 +74,7 @@ export const Magazine = () => {
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-paper/60 mb-5">Past Editions</p>
               <div className="grid grid-cols-3 gap-4">
                 {past.map((p) => (
-                  <a key={p.month} href="#" className="group block">
+                  <Link key={p.month} to={`/magazine/${p.slug}`} className="group block">
                     <div className="overflow-hidden bg-nv-paper/5">
                       <img
                         src={p.img}
@@ -86,7 +87,7 @@ export const Magazine = () => {
                     </div>
                     <p className="mt-3 font-display text-lg text-nv-paper">{p.month}</p>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-nv-paper/50">{p.year}</p>
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
