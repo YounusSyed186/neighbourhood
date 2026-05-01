@@ -72,10 +72,10 @@ export const Sections = () => {
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Choose your intent</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-balance">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red">Choose your intent</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-balance leading-[0.95]">
               Ten focused sections.<br/>
-              <span className="italic text-muted-foreground">One neighbourhood.</span>
+              <span className="font-script font-semibold text-nv-red text-5xl sm:text-6xl md:text-7xl">One neighbourhood.</span>
             </h2>
           </div>
           <p className="text-muted-foreground max-w-sm text-pretty">
