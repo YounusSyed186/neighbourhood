@@ -37,7 +37,7 @@ export const Magazine = () => {
               The
             </span>
             <span className="block text-5xl sm:text-6xl md:text-7xl">
-              <span className="text-nv-red-bright">Neighbourhood</span> <span className="text-nv-ink">Voice</span>
+              <span className="text-nv-red-bright">Neighbourhood</span> <span className="text-nv-paper">Voice</span>
             </span>
           </h1>
           <p className="mt-6 mx-auto max-w-xl text-nv-paper/65 text-base sm:text-lg text-pretty">
@@ -83,7 +83,7 @@ export const Magazine = () => {
               <a href="#" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
                 Read this edition <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#" className="inline-flex items-center gap-2 border-2 border-nv-ink text-nv-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-ink hover:text-nv-paper transition-colors">
+              <a href="#" className="inline-flex items-center gap-2 border-2 border-nv-paper/40 text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-paper hover:text-nv-ink hover:border-nv-paper transition-colors">
                 <Download className="h-4 w-4" /> Download PDF
               </a>
             </div>
@@ -104,7 +104,7 @@ export const Magazine = () => {
                         className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>
-                    <p className="mt-3 font-display text-lg text-nv-ink">{p.month}</p>
+                    <p className="mt-3 font-display text-lg text-nv-paper">{p.month}</p>
                     <p className="text-[11px] font-bold uppercase tracking-wider text-nv-paper/50">{p.year}</p>
                   </a>
                 ))}
@@ -115,14 +115,14 @@ export const Magazine = () => {
 
         {/* View all CTA */}
         <div className="mt-20 sm:mt-24 flex flex-col items-center text-center">
-          <span className="h-px w-16 bg-nv-ink/20 mb-8" />
+          <span className="h-px w-16 bg-nv-paper/20 mb-8" />
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red-bright">The Archive</p>
-          <h3 className="mt-3 font-display text-3xl sm:text-4xl tracking-tight max-w-xl text-balance text-nv-ink">
+          <h3 className="mt-3 font-display text-3xl sm:text-4xl tracking-tight max-w-xl text-balance text-nv-paper">
             Every edition, ever printed.
           </h3>
           <a
             href="#"
-            className="mt-6 inline-flex items-center gap-2 bg-nv-ink text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors"
+            className="mt-6 inline-flex items-center gap-2 bg-nv-paper text-nv-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red-bright hover:text-nv-paper transition-colors"
           >
             <Library className="h-4 w-4" /> View all magazines <ArrowRight className="h-4 w-4" />
           </a>
