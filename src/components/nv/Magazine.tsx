@@ -1,10 +1,12 @@
-import { ArrowRight, Download, Library } from "lucide-react";
+import { ArrowRight, Download, Library, MessageCircle } from "lucide-react";
+import cover from "@/assets/mag-cover-hero.jpg";
 import may from "@/assets/mag-may.jpg";
 import april from "@/assets/mag-april.jpg";
 import march from "@/assets/mag-march.jpg";
 import feb from "@/assets/mag-feb.jpg";
 
 const past = [
+  { month: "May", year: "2026", img: may },
   { month: "April", year: "2026", img: april },
   { month: "March", year: "2026", img: march },
   { month: "February", year: "2026", img: feb },
@@ -12,98 +14,116 @@ const past = [
 
 export const Magazine = () => {
   return (
-    <section id="magazine" className="relative pt-32 pb-24 sm:pt-36 sm:pb-32 bg-ink text-paper overflow-hidden">
-      <div className="absolute inset-0 grain opacity-20" />
-
-      <div className="container mx-auto relative">
-        {/* Hero masthead */}
-        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/50">
-            Sydney · Issue 47
-          </div>
-          <h1 className="mt-5 font-display font-medium tracking-tight text-balance text-5xl sm:text-6xl md:text-7xl leading-[1] text-paper/95">
-            The <em className="font-normal text-paper">Neighbourhood</em> Voice.
-          </h1>
-          <p className="mt-6 mx-auto max-w-xl text-paper/60 text-base sm:text-lg text-pretty">
-            Sydney's local magazine — tradies, eats, parties, property, markets and the people behind every street corner.
-          </p>
+    <section id="magazine" className="relative bg-nv-paper text-nv-ink overflow-hidden">
+      {/* Top red banner — like the magazine cover */}
+      <div className="bg-nv-red-deep text-nv-paper">
+        <div className="container mx-auto py-3 flex items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-center">
+          <span>Malabar</span>
+          <span className="text-nv-paper/50">•</span>
+          <span>Maroubra</span>
+          <span className="text-nv-paper/50">•</span>
+          <span>Little Bay &amp; Surrounds</span>
         </div>
+      </div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-center">
-          {/* Cover */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative group">
-              <div className="absolute -inset-4 bg-gradient-warm opacity-30 blur-3xl group-hover:opacity-50 transition-opacity" />
-              <img
-                src={may}
-                alt="Neighbourhood Voice May 2026 cover"
-                width={800}
-                height={1024}
-                loading="lazy"
-                className="relative w-full max-w-md mx-auto rounded-sm shadow-lift transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
-              />
+      <div className="container mx-auto pt-20 sm:pt-24 pb-20 sm:pb-28 relative">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Left — masthead */}
+          <div className="lg:col-span-7 relative">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-nv-red mb-6">
+              <span className="h-px w-8 bg-nv-red" />
+              Community of Residents
             </div>
-          </div>
 
-          {/* Copy */}
-          <div className="lg:col-span-7 order-1 lg:order-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ochre">Current Edition</p>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl font-medium tracking-tight text-balance">
-              May <em className="text-ochre font-normal">2026</em>
-            </h2>
-            <p className="mt-5 text-paper/70 text-lg max-w-xl text-pretty">
-              The autumn issue. New openings, the best long lunches, profiles of the
-              tradies keeping our streets running, and a deep dive into the
-              after-dark food markets.
+            <h1 className="font-display leading-[0.88] tracking-tight text-balance">
+              <span className="block font-script font-semibold text-nv-ink/90 text-5xl sm:text-6xl -mb-2 sm:-mb-3 ml-1">
+                The
+              </span>
+              <span className="block text-nv-red text-[18vw] sm:text-[14vw] lg:text-[8.5rem] xl:text-[10rem]">
+                Neighbour&shy;hood
+              </span>
+              <span className="inline-flex items-baseline gap-3 text-nv-ink text-[18vw] sm:text-[14vw] lg:text-[8.5rem] xl:text-[10rem]">
+                Voice
+                <span className="inline-flex h-[0.7em] w-[0.85em] items-center justify-center rounded-full bg-nv-red translate-y-[-0.05em]">
+                  <MessageCircle className="h-[55%] w-[55%] text-nv-paper" strokeWidth={2.5} />
+                </span>
+              </span>
+            </h1>
+
+            <div className="mt-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red">May Edition</span>
+              <span className="font-script text-3xl sm:text-4xl text-nv-ink/80 underline decoration-nv-red decoration-2 underline-offset-4">Little Bay</span>
+            </div>
+
+            <p className="mt-5 max-w-lg text-nv-ink/70 text-base sm:text-lg text-pretty">
+              Your guide to local events, stories, businesses and community happenings — Sydney's most-loved neighbourhood magazine.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#" className="inline-flex items-center gap-2 rounded-full bg-ochre text-ink px-6 py-3 text-sm font-semibold hover:bg-paper transition-colors">
+              <a href="#" className="inline-flex items-center gap-2 rounded-none bg-nv-red text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red-deep transition-colors">
                 Read this edition <ArrowRight className="h-4 w-4" />
               </a>
-              <a href="#" className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-6 py-3 text-sm font-semibold hover:bg-paper/10 transition-colors">
+              <a href="#" className="inline-flex items-center gap-2 rounded-none border-2 border-nv-ink text-nv-ink px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-ink hover:text-nv-paper transition-colors">
                 <Download className="h-4 w-4" /> Download PDF
               </a>
             </div>
+          </div>
 
-            {/* Past editions */}
-            <div className="mt-14">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/60 mb-5">Past Editions</p>
-              <div className="grid grid-cols-3 gap-4">
-                {past.map((p) => (
-                  <a key={p.month} href="#" className="group block">
-                    <div className="overflow-hidden rounded-sm">
-                      <img
-                        src={p.img}
-                        alt={`${p.month} ${p.year} edition cover`}
-                        width={800}
-                        height={1024}
-                        loading="lazy"
-                        className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                    <p className="mt-3 font-display text-lg">{p.month}</p>
-                    <p className="text-xs text-paper/50">{p.year}</p>
-                  </a>
-                ))}
+          {/* Right — cover person */}
+          <div className="lg:col-span-5 relative">
+            <div className="relative">
+              <div className="absolute -top-6 -right-4 sm:right-0 z-10 bg-nv-red text-nv-paper px-5 py-3 text-center shadow-lift rotate-3">
+                <p className="font-display text-sm leading-none">FREE</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] mt-1.5">Local<br/>Magazine</p>
               </div>
+              <img
+                src={cover}
+                alt="The Neighbourhood Voice — May edition cover"
+                width={800}
+                height={1100}
+                className="relative w-full max-w-md mx-auto shadow-lift"
+              />
             </div>
           </div>
         </div>
+      </div>
 
-        {/* View all CTA */}
-        <div className="mt-20 sm:mt-24 flex flex-col items-center text-center">
-          <span className="h-px w-16 bg-paper/20 mb-8" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/60">The Archive</p>
-          <h3 className="mt-3 font-display text-3xl sm:text-4xl font-medium tracking-tight max-w-xl text-balance">
-            Every edition, ever printed.
-          </h3>
-          <a
-            href="#"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-ochre text-ink px-7 py-3 text-sm font-semibold hover:bg-paper transition-colors"
-          >
-            <Library className="h-4 w-4" /> View all magazines <ArrowRight className="h-4 w-4" />
-          </a>
+      {/* Past editions — cream strip */}
+      <div className="bg-nv-cream border-t border-b border-nv-ink/10">
+        <div className="container mx-auto py-16 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red">The Archive</p>
+              <h3 className="mt-3 font-display text-3xl sm:text-4xl tracking-tight text-nv-ink">
+                Past <span className="text-nv-red">Editions</span>
+              </h3>
+            </div>
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-none bg-nv-ink text-nv-paper px-6 py-3 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors self-start sm:self-auto"
+            >
+              <Library className="h-4 w-4" /> View all magazines <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+            {past.map((p) => (
+              <a key={p.month} href="#" className="group block">
+                <div className="overflow-hidden bg-nv-ink/5">
+                  <img
+                    src={p.img}
+                    alt={`${p.month} ${p.year} edition cover`}
+                    width={800}
+                    height={1024}
+                    loading="lazy"
+                    className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-3 font-display text-lg text-nv-ink">{p.month}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-nv-ink/50">{p.year}</p>
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
