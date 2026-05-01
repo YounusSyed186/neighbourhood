@@ -47,7 +47,7 @@ export const Magazine = () => {
 
           {/* Copy */}
           <div className="lg:col-span-7 order-1 lg:order-2">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red-bright">Current Edition</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red-bright">Latest Magazine</p>
             <h1 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl tracking-tight text-balance leading-[0.95]">
               May <span className="text-nv-red-bright">2026</span>
             </h1>
