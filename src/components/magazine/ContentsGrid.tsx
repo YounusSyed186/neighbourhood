@@ -1,0 +1,71 @@
+import { ArrowUpRight } from "lucide-react";
+import { sections, type SectionCategory } from "@/data/magazine-may-2026";
+
+const categoryColor: Record<SectionCategory, string> = {
+  Events: "text-nv-red-bright",
+  Food: "text-nv-red",
+  Community: "text-nv-red-bright",
+  Property: "text-nv-red",
+  Business: "text-nv-red-bright",
+};
+
+type Props = {
+  onJump: (id: string) => void;
+};
+
+export const ContentsGrid = ({ onJump }: Props) => {
+  return (
+    <section id="contents" className="bg-nv-paper text-nv-ink">
+      <div className="container mx-auto py-20 sm:py-24">
+        <div className="flex items-end justify-between gap-6 mb-10 sm:mb-14">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red">Contents</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl tracking-tight text-balance leading-[1]">
+              Inside this <span className="text-nv-red">edition</span>
+            </h2>
+          </div>
+          <p className="hidden sm:block text-sm text-nv-ink/60 max-w-xs text-right">
+            Tap any card to jump to that story. {sections.length} pieces in this issue.
+          </p>
+        </div>
+
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {sections.map((s) => (
+            <li key={s.id}>
+              <button
+                type="button"
+                onClick={() => onJump(s.id)}
+                className="group relative w-full text-left bg-white border border-nv-ink/10 hover:border-nv-red-bright/60 hover:-translate-y-0.5 transition-all duration-300 p-6 h-full flex flex-col"
+              >
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-0 bottom-0 w-1 bg-nv-red-bright scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300"
+                />
+                <div className="flex items-center justify-between gap-3">
+                  <span
+                    className={`text-[10px] font-bold uppercase tracking-[0.22em] ${categoryColor[s.category]}`}
+                  >
+                    {s.category}
+                  </span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-nv-ink/40">
+                    {String(s.number).padStart(2, "0")} · p.{s.page}
+                  </span>
+                </div>
+
+                <h3 className="mt-4 font-display text-xl sm:text-2xl tracking-tight leading-[1.1] text-nv-ink">
+                  {s.title}
+                </h3>
+                <p className="mt-3 text-sm text-nv-ink/70 text-pretty flex-1">{s.blurb}</p>
+
+                <div className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-nv-ink/60 group-hover:text-nv-red-bright transition-colors">
+                  Read story
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+};
