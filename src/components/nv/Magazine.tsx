@@ -1,13 +1,14 @@
 import { ArrowRight, Download, Library } from "lucide-react";
+import { Link } from "react-router-dom";
 import cover from "@/assets/mag-cover-hero.jpg";
 import april from "@/assets/mag-april.jpg";
 import march from "@/assets/mag-march.jpg";
 import feb from "@/assets/mag-feb.jpg";
 
 const past = [
-  { month: "April", year: "2026", img: april },
-  { month: "March", year: "2026", img: march },
-  { month: "February", year: "2026", img: feb },
+  { month: "April", year: "2026", img: april, slug: "april-2026" },
+  { month: "March", year: "2026", img: march, slug: "march-2026" },
+  { month: "February", year: "2026", img: feb, slug: "february-2026" },
 ];
 
 export const Magazine = () => {
@@ -29,7 +30,7 @@ export const Magazine = () => {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Cover */}
           <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative group">
+            <Link to="/magazine/may-2026" className="block relative group">
               <div className="absolute -top-5 -right-3 sm:right-2 z-10 bg-nv-red-bright text-nv-paper px-5 py-3 text-center shadow-lift rotate-3">
                 <p className="font-display text-sm leading-none">FREE</p>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] mt-1.5">Local<br/>Magazine</p>
@@ -41,7 +42,7 @@ export const Magazine = () => {
                 height={1100}
                 className="relative w-full max-w-md mx-auto shadow-lift transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
               />
-            </div>
+            </Link>
           </div>
 
           {/* Copy */}
