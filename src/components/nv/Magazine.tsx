@@ -13,26 +13,19 @@ const past = [
 export const Magazine = () => {
   return (
     <section id="magazine" className="relative pt-32 pb-24 sm:pt-36 sm:pb-32 bg-ink text-paper overflow-hidden">
-      <div className="absolute inset-0 grain opacity-50" />
-      {/* Ambient glows */}
-      <div aria-hidden className="pointer-events-none absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-terracotta/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute top-20 -right-32 h-[26rem] w-[26rem] rounded-full bg-jacaranda/20 blur-3xl" />
+      <div className="absolute inset-0 grain opacity-20" />
 
       <div className="container mx-auto relative">
         {/* Hero masthead */}
-        <div className="text-center max-w-5xl mx-auto mb-16 sm:mb-20 animate-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full border border-paper/20 bg-paper/5 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/80">
-            <span className="h-1.5 w-1.5 rounded-full bg-ochre animate-pulse" />
-            Sydney · Issue 47 · Out now
+        <div className="text-center max-w-4xl mx-auto mb-16 sm:mb-20">
+          <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/50">
+            Sydney · Issue 47
           </div>
-          <h1 className="mt-6 font-display font-medium tracking-tight text-balance text-6xl sm:text-7xl md:text-8xl lg:text-[7.5rem] leading-[0.95]">
-            The <em className="text-ochre font-normal">Neighbourhood</em>
-            <br />
-            Voice.
+          <h1 className="mt-5 font-display font-medium tracking-tight text-balance text-5xl sm:text-6xl md:text-7xl leading-[1] text-paper/95">
+            The <em className="font-normal text-paper">Neighbourhood</em> Voice.
           </h1>
-          <p className="mt-7 mx-auto max-w-2xl text-paper/70 text-lg sm:text-xl text-pretty">
-            Sydney's local magazine — tradies, eats, parties, property, markets,
-            deals and the people behind every street corner.
+          <p className="mt-6 mx-auto max-w-xl text-paper/60 text-base sm:text-lg text-pretty">
+            Sydney's local magazine — tradies, eats, parties, property, markets and the people behind every street corner.
           </p>
         </div>
 
