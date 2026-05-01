@@ -1,4 +1,4 @@
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, Library } from "lucide-react";
 import may from "@/assets/mag-may.jpg";
 import april from "@/assets/mag-april.jpg";
 import march from "@/assets/mag-march.jpg";
@@ -12,7 +12,7 @@ const past = [
 
 export const Magazine = () => {
   return (
-    <section id="magazine" className="relative py-24 sm:py-32 bg-ink text-paper overflow-hidden">
+    <section id="magazine" className="relative pt-32 pb-24 sm:pt-40 sm:pb-32 bg-ink text-paper overflow-hidden">
       <div className="absolute inset-0 grain opacity-50" />
       <div className="container mx-auto relative">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
@@ -75,6 +75,21 @@ export const Magazine = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* View all CTA */}
+        <div className="mt-20 sm:mt-24 flex flex-col items-center text-center">
+          <span className="h-px w-16 bg-paper/20 mb-8" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-paper/60">The Archive</p>
+          <h3 className="mt-3 font-display text-3xl sm:text-4xl font-medium tracking-tight max-w-xl text-balance">
+            Every edition, ever printed.
+          </h3>
+          <a
+            href="#"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-ochre text-ink px-7 py-3 text-sm font-semibold hover:bg-paper transition-colors"
+          >
+            <Library className="h-4 w-4" /> View all magazines <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

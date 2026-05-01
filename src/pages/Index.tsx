@@ -1,5 +1,4 @@
 import { Header } from "@/components/nv/Header";
-import { Hero } from "@/components/nv/Hero";
 import { Sections } from "@/components/nv/Sections";
 import { Magazine } from "@/components/nv/Magazine";
 import { Featured } from "@/components/nv/Featured";
@@ -23,9 +22,8 @@ const Index = () => {
   return (
     <main className="font-body bg-background text-foreground antialiased">
       <Header />
-      <Hero />
-      <Sections />
       <Magazine />
+      <Sections />
       <Featured />
       <Footer />
     </main>
