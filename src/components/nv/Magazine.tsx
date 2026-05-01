@@ -61,7 +61,7 @@ export const Magazine = () => {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/magazine/may-2026" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
+              <Link to="/magazine/may-2026#contents" className="inline-flex items-center gap-2 bg-nv-red-bright text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red transition-colors">
                 Read this edition <ArrowRight className="h-4 w-4" />
               </Link>
               <a href="#" className="inline-flex items-center gap-2 border-2 border-nv-paper/40 text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-paper hover:text-nv-ink hover:border-nv-paper transition-colors">
