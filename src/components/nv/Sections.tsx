@@ -13,19 +13,19 @@ type Tile = {
 };
 
 const services: Tile[] = [
-  { name: "NV Tradies", tag: "Services", desc: "Sparkies, plumbers, painters & more — vetted local pros.", icon: Wrench, tone: "bg-terracotta/15", iconColor: "text-terracotta" },
-  { name: "NV Homes", tag: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-eucalyptus/15", iconColor: "text-eucalyptus" },
-  { name: "NV Eats", tag: "Food & Drink", desc: "Restaurants, cafés, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-ochre/20", iconColor: "text-ochre" },
-  { name: "NV Parties", tag: "Celebrate", desc: "Caterers, entertainers, hire and venues for any do.", icon: PartyPopper, tone: "bg-jacaranda/15", iconColor: "text-jacaranda" },
-  { name: "NV Wellness", tag: "Body & mind", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-eucalyptus-soft/40", iconColor: "text-eucalyptus" },
-  { name: "NV Local Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-terracotta-soft/30", iconColor: "text-terracotta" },
+  { name: "NV Tradies", tag: "Services", desc: "Sparkies, plumbers, painters & more — vetted local pros.", icon: Wrench, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Homes", tag: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { name: "NV Eats", tag: "Food & Drink", desc: "Restaurants, cafés, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Parties", tag: "Celebrate", desc: "Caterers, entertainers, hire and venues for any do.", icon: PartyPopper, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { name: "NV Wellness", tag: "Body & mind", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Local Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const discovery: Tile[] = [
-  { name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-terracotta/15", iconColor: "text-terracotta" },
-  { name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-jacaranda/15", iconColor: "text-jacaranda" },
-  { name: "NV Directory", tag: "Find", desc: "Every local business — home, shopfront and service.", icon: BookOpen, tone: "bg-eucalyptus/15", iconColor: "text-eucalyptus" },
-  { name: "NV Magazine", tag: "Read", desc: "Your monthly edition, digital and downloadable.", icon: Newspaper, tone: "bg-ochre/20", iconColor: "text-ochre" },
+  { name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { name: "NV Directory", tag: "Find", desc: "Every local business — home, shopfront and service.", icon: BookOpen, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Magazine", tag: "Read", desc: "Your monthly edition, digital and downloadable.", icon: Newspaper, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const TileCard = ({ t }: { t: Tile }) => {
@@ -72,10 +72,10 @@ export const Sections = () => {
       <div className="container mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">Choose your intent</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl font-medium tracking-tight text-balance">
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red">Choose your intent</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl tracking-tight text-balance leading-[0.95]">
               Ten focused sections.<br/>
-              <span className="italic text-muted-foreground">One neighbourhood.</span>
+              <span className="font-script font-semibold text-nv-red text-5xl sm:text-6xl md:text-7xl">One neighbourhood.</span>
             </h2>
           </div>
           <p className="text-muted-foreground max-w-sm text-pretty">
@@ -87,7 +87,7 @@ export const Sections = () => {
         <div className="mb-16">
           <div className="flex items-baseline gap-3 mb-6">
             <span className="h-px flex-1 bg-border" />
-            <span className="font-display italic text-lg text-muted-foreground">Services</span>
+            <span className="font-script text-2xl text-nv-red">Services</span>
             <span className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -99,7 +99,7 @@ export const Sections = () => {
         <div>
           <div className="flex items-baseline gap-3 mb-6">
             <span className="h-px flex-1 bg-border" />
-            <span className="font-display italic text-lg text-muted-foreground">Discovery</span>
+            <span className="font-script text-2xl text-nv-red">Discovery</span>
             <span className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">

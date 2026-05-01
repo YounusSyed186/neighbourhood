@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -10,55 +10,64 @@
 
 @layer base {
   :root {
-    /* Core palette */
-    --background: 38 40% 96%;          /* warm sandstone cream */
-    --foreground: 220 40% 12%;         /* deep ink navy */
+    /* Core palette — Neighbourhood Voice magazine brand */
+    --background: 30 25% 96%;          /* off-white paper */
+    --foreground: 0 0% 10%;            /* near-black ink */
 
-    --card: 38 50% 98%;
-    --card-foreground: 220 40% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
 
-    --popover: 38 50% 98%;
-    --popover-foreground: 220 40% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
 
-    --primary: 220 45% 14%;            /* ink navy */
-    --primary-foreground: 38 50% 97%;
+    --primary: 357 75% 38%;            /* magazine red */
+    --primary-foreground: 30 25% 96%;
 
-    --secondary: 38 30% 90%;           /* paper */
-    --secondary-foreground: 220 40% 12%;
+    --secondary: 30 18% 92%;
+    --secondary-foreground: 0 0% 10%;
 
-    --muted: 38 25% 88%;
-    --muted-foreground: 220 15% 38%;
+    --muted: 30 15% 90%;
+    --muted-foreground: 0 0% 38%;
 
-    --accent: 14 78% 52%;              /* terracotta */
-    --accent-foreground: 38 50% 98%;
+    --accent: 357 75% 38%;             /* magazine red as primary accent */
+    --accent-foreground: 30 25% 96%;
 
-    --terracotta: 14 78% 52%;
-    --terracotta-soft: 18 70% 70%;
-    --eucalyptus: 145 22% 32%;         /* deep eucalyptus green */
-    --eucalyptus-soft: 140 20% 75%;
-    --ochre: 38 75% 55%;               /* sun ochre */
-    --jacaranda: 268 35% 55%;          /* jacaranda purple */
-    --ink: 220 45% 14%;
-    --paper: 38 40% 96%;
+    /* Brand tokens */
+    --nv-red: 357 75% 38%;             /* deep magazine red */
+    --nv-red-deep: 357 80% 28%;        /* darker red (top banner) */
+    --nv-red-soft: 357 65% 92%;        /* tint */
+    --nv-ink: 0 0% 10%;                /* black headline ink */
+    --nv-paper: 30 25% 96%;            /* off-white */
+    --nv-cream: 30 30% 94%;            /* warm cream */
 
-    --destructive: 0 75% 50%;
-    --destructive-foreground: 38 50% 98%;
+    /* Legacy aliases — keep names so existing code compiles, retuned to brand */
+    --terracotta: 357 75% 38%;
+    --terracotta-soft: 357 65% 92%;
+    --eucalyptus: 0 0% 10%;
+    --eucalyptus-soft: 30 18% 88%;
+    --ochre: 357 80% 28%;
+    --jacaranda: 0 0% 18%;
+    --ink: 0 0% 10%;
+    --paper: 30 25% 96%;
 
-    --border: 220 15% 86%;
-    --input: 220 15% 86%;
-    --ring: 14 78% 52%;
+    --destructive: 0 75% 45%;
+    --destructive-foreground: 30 25% 96%;
+
+    --border: 30 15% 84%;
+    --input: 30 15% 84%;
+    --ring: 357 75% 38%;
 
     --radius: 0.75rem;
 
     /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(14 78% 52%) 0%, hsl(38 75% 55%) 100%);
-    --gradient-dusk: linear-gradient(160deg, hsl(220 45% 14%) 0%, hsl(268 35% 35%) 100%);
-    --gradient-paper: linear-gradient(180deg, hsl(38 40% 96%) 0%, hsl(38 30% 90%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(357 80% 28%) 0%, hsl(357 75% 45%) 100%);
+    --gradient-dusk: linear-gradient(160deg, hsl(0 0% 10%) 0%, hsl(357 80% 22%) 100%);
+    --gradient-paper: linear-gradient(180deg, hsl(30 25% 96%) 0%, hsl(30 20% 90%) 100%);
 
     /* Shadows */
-    --shadow-soft: 0 4px 20px -8px hsl(220 40% 12% / 0.12);
-    --shadow-tile: 0 8px 30px -12px hsl(220 40% 12% / 0.18);
-    --shadow-lift: 0 20px 50px -20px hsl(220 40% 12% / 0.25);
+    --shadow-soft: 0 4px 20px -8px hsl(0 0% 10% / 0.12);
+    --shadow-tile: 0 8px 30px -12px hsl(0 0% 10% / 0.18);
+    --shadow-lift: 0 20px 50px -20px hsl(357 80% 20% / 0.30);
 
     /* Motion */
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -74,23 +83,23 @@
   }
 
   .dark {
-    --background: 220 40% 8%;
-    --foreground: 38 40% 96%;
-    --card: 220 35% 11%;
-    --card-foreground: 38 40% 96%;
-    --popover: 220 35% 11%;
-    --popover-foreground: 38 40% 96%;
-    --primary: 38 40% 96%;
-    --primary-foreground: 220 40% 12%;
-    --secondary: 220 25% 18%;
-    --secondary-foreground: 38 40% 96%;
-    --muted: 220 25% 18%;
-    --muted-foreground: 38 15% 70%;
-    --accent: 14 78% 60%;
-    --accent-foreground: 220 40% 8%;
-    --border: 220 25% 20%;
-    --input: 220 25% 20%;
-    --ring: 14 78% 60%;
+    --background: 0 0% 8%;
+    --foreground: 30 25% 96%;
+    --card: 0 0% 11%;
+    --card-foreground: 30 25% 96%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 30 25% 96%;
+    --primary: 357 75% 50%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 30 25% 96%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 30 15% 70%;
+    --accent: 357 75% 50%;
+    --accent-foreground: 0 0% 8%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 357 75% 50%;
   }
 }
 
@@ -105,7 +114,8 @@
 }
 
 @layer utilities {
-  .font-display { font-family: 'Fraunces', Georgia, serif; font-optical-sizing: auto; }
+  .font-display { font-family: 'Archivo Black', 'Archivo', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .font-script { font-family: 'Caveat', cursive; }
   .font-body { font-family: 'Inter', system-ui, sans-serif; }
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }

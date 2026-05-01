@@ -14,7 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
+        display: ['Archivo Black', 'Archivo', 'system-ui', 'sans-serif'],
+        script: ['Caveat', 'cursive'],
         body: ['Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
@@ -35,6 +36,15 @@ export default {
         jacaranda: "hsl(var(--jacaranda))",
         ink: "hsl(var(--ink))",
         paper: "hsl(var(--paper))",
+        cream: "hsl(var(--nv-cream))",
+        nv: {
+          red: "hsl(var(--nv-red))",
+          "red-deep": "hsl(var(--nv-red-deep))",
+          "red-soft": "hsl(var(--nv-red-soft))",
+          ink: "hsl(var(--nv-ink))",
+          paper: "hsl(var(--nv-paper))",
+          cream: "hsl(var(--nv-cream))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
