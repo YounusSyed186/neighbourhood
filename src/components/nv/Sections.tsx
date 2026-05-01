@@ -13,19 +13,19 @@ type Tile = {
 };
 
 const services: Tile[] = [
-  { name: "NV Tradies", tag: "Services", desc: "Sparkies, plumbers, painters & more — vetted local pros.", icon: Wrench, tone: "bg-terracotta/15", iconColor: "text-terracotta" },
-  { name: "NV Homes", tag: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-eucalyptus/15", iconColor: "text-eucalyptus" },
-  { name: "NV Eats", tag: "Food & Drink", desc: "Restaurants, cafés, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-ochre/20", iconColor: "text-ochre" },
-  { name: "NV Parties", tag: "Celebrate", desc: "Caterers, entertainers, hire and venues for any do.", icon: PartyPopper, tone: "bg-jacaranda/15", iconColor: "text-jacaranda" },
-  { name: "NV Wellness", tag: "Body & mind", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-eucalyptus-soft/40", iconColor: "text-eucalyptus" },
-  { name: "NV Local Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-terracotta-soft/30", iconColor: "text-terracotta" },
+  { name: "NV Tradies", tag: "Services", desc: "Sparkies, plumbers, painters & more — vetted local pros.", icon: Wrench, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Homes", tag: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { name: "NV Eats", tag: "Food & Drink", desc: "Restaurants, cafés, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Parties", tag: "Celebrate", desc: "Caterers, entertainers, hire and venues for any do.", icon: PartyPopper, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { name: "NV Wellness", tag: "Body & mind", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Local Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const discovery: Tile[] = [
-  { name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-terracotta/15", iconColor: "text-terracotta" },
-  { name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-jacaranda/15", iconColor: "text-jacaranda" },
-  { name: "NV Directory", tag: "Find", desc: "Every local business — home, shopfront and service.", icon: BookOpen, tone: "bg-eucalyptus/15", iconColor: "text-eucalyptus" },
-  { name: "NV Magazine", tag: "Read", desc: "Your monthly edition, digital and downloadable.", icon: Newspaper, tone: "bg-ochre/20", iconColor: "text-ochre" },
+  { name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { name: "NV Directory", tag: "Find", desc: "Every local business — home, shopfront and service.", icon: BookOpen, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { name: "NV Magazine", tag: "Read", desc: "Your monthly edition, digital and downloadable.", icon: Newspaper, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const TileCard = ({ t }: { t: Tile }) => {
