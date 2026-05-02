@@ -5,6 +5,7 @@ import { Ollie } from "@/components/nv/Ollie";
 import { Featured } from "@/components/nv/Featured";
 import { Advertise } from "@/components/nv/Advertise";
 import { Contact } from "@/components/nv/Contact";
+import { Blogs } from "@/components/nv/Blogs";
 import { Subscribe } from "@/components/nv/Subscribe";
 import { Footer } from "@/components/nv/Footer";
 import { useEffect } from "react";
@@ -53,6 +54,7 @@ const Index = () => {
       <Featured />
       <Advertise />
       <Contact />
+      <Blogs />
       <Subscribe />
       <Footer />
     </main>
