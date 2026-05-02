@@ -1,50 +1,49 @@
 import {
-  Wrench, Home, UtensilsCrossed, PartyPopper, HeartPulse, Tent,
-  Tag, CalendarDays, BookOpen, Newspaper, ArrowUpRight,
+  Wrench, Home, UtensilsCrossed, HeartPulse, Tent,
+  Tag, CalendarDays, GraduationCap, HandHeart, TreePine, ArrowUpRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
+import type { CategorySlug } from "@/data/categories";
 
 type Tile = {
+  slug: CategorySlug;
   name: string;
   tag: string;
   desc: string;
   icon: React.ComponentType<{ className?: string }>;
-  tone: string; // bg color class for icon chip
+  tone: string;
   iconColor: string;
 };
 
 const services: Tile[] = [
-  { name: "NV Tradies", tag: "Services", desc: "Sparkies, plumbers, painters & more — vetted local pros.", icon: Wrench, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "NV Homes", tag: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
-  { name: "NV Eats", tag: "Food & Drink", desc: "Restaurants, cafés, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "NV Parties", tag: "Celebrate", desc: "Caterers, entertainers, hire and venues for any do.", icon: PartyPopper, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
-  { name: "NV Wellness", tag: "Body & mind", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "NV Local Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { slug: "tradies", name: "NV Tradies", tag: "Services", desc: "Sparkies, plumbers, painters & more — vetted local pros.", icon: Wrench, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { slug: "property", name: "NV Property", tag: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { slug: "eats", name: "NV Eats", tag: "Food & Drink", desc: "Restaurants, cafés, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { slug: "classes", name: "NV Classes", tag: "Learn", desc: "Music, art, dance, sport and learning for all ages.", icon: GraduationCap, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { slug: "wellness", name: "NV Wellness", tag: "Body & mind", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { slug: "charities", name: "NV Charities", tag: "Give back", desc: "Local causes, community groups and ways to help.", icon: HandHeart, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const discovery: Tile[] = [
-  { name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
-  { name: "NV Directory", tag: "Find", desc: "Every local business — home, shopfront and service.", icon: BookOpen, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "NV Magazine", tag: "Read", desc: "Your monthly edition, digital and downloadable.", icon: Newspaper, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { slug: "events", name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { slug: "markets", name: "NV Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { slug: "playgrounds", name: "NV Playgrounds", tag: "Outdoors", desc: "Parks, playgrounds and family spots worth the trip.", icon: TreePine, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { slug: "deals", name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const TileCard = ({ t }: { t: Tile }) => {
-  // Strip the "NV " prefix so the title can sit under a small "NV" eyebrow
   const title = t.name.replace(/^NV\s+/, "");
   return (
-    <a
-      href="#"
+    <Link
+      to={`/c/${t.slug}`}
       className="group relative block overflow-hidden rounded-2xl border border-border/70 bg-card p-7 pb-8 transition-all duration-500 hover:-translate-y-1 hover:shadow-tile hover:border-accent/40"
       style={{ transitionTimingFunction: "var(--ease-out-soft)" }}
     >
-      {/* Decorative blob — bottom right */}
       <div
         aria-hidden
         className={`pointer-events-none absolute -bottom-10 -right-10 h-36 w-36 rounded-full ${t.tone} opacity-60 blur-[2px] transition-all duration-700 group-hover:scale-125 group-hover:opacity-90`}
         style={{ transitionTimingFunction: "var(--ease-out-soft)" }}
       />
-
-      {/* Top row: icon chip + arrow button */}
       <div className="relative flex items-start justify-between">
         <div className={`flex h-11 w-11 items-center justify-center rounded-lg ${t.tone} transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105`}
           style={{ transitionTimingFunction: "var(--ease-out-soft)" }}
@@ -55,14 +54,12 @@ const TileCard = ({ t }: { t: Tile }) => {
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
-
-      {/* Title block — pushed down for breathing room like the reference */}
       <div className="relative mt-20">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">NV</p>
         <h3 className="mt-1.5 font-display text-3xl font-medium tracking-tight">{title}</h3>
         <p className="mt-3 text-sm text-muted-foreground text-pretty max-w-[26ch]">{t.desc}</p>
       </div>
-    </a>
+    </Link>
   );
 };
 
@@ -83,7 +80,6 @@ export const Sections = () => {
           </p>
         </div>
 
-        {/* Services */}
         <div className="mb-16">
           <div className="flex items-baseline gap-3 mb-6">
             <span className="h-px flex-1 bg-border" />
@@ -91,11 +87,10 @@ export const Sections = () => {
             <span className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {services.map((t) => <TileCard key={t.name} t={t} />)}
+            {services.map((t) => <TileCard key={t.slug} t={t} />)}
           </div>
         </div>
 
-        {/* Discovery */}
         <div>
           <div className="flex items-baseline gap-3 mb-6">
             <span className="h-px flex-1 bg-border" />
@@ -103,7 +98,7 @@ export const Sections = () => {
             <span className="h-px flex-1 bg-border" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {discovery.map((t) => <TileCard key={t.name} t={t} />)}
+            {discovery.map((t) => <TileCard key={t.slug} t={t} />)}
           </div>
         </div>
       </div>
