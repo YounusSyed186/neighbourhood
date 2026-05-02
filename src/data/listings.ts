@@ -30,6 +30,8 @@ export interface ListingItem {
   venue?: string;
   offer?: string;
   offerExpires?: string;
+  voucherUrl?: string; // optional downloadable voucher (PDF/image)
+  voucherLabel?: string; // optional CTA label override
 }
 
 // Trade bucket helpers
@@ -67,6 +69,7 @@ export const LISTINGS: ListingItem[] = [
     address: "12 Pine Ave, Little Bay",
     offer: "Tuesdays: 2-for-1 wood-fired pizzas",
     offerExpires: "Ongoing",
+    voucherUrl: "/vouchers/bay-pizzeria.pdf",
   },
   {
     id: "malabar-coffee-co",
@@ -91,6 +94,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.4,
     phone: "(02) 9344 5566",
     offer: "10% off whole-fish Wednesdays",
+    voucherUrl: "/vouchers/maroubra-fish-co.pdf",
+    voucherLabel: "Download 10% voucher",
   },
   {
     id: "chifley-bakehouse",
@@ -136,6 +141,7 @@ export const LISTINGS: ListingItem[] = [
     priceRange: "$$$",
     rating: 4.7,
     offer: "Half-price bottles every Sunday night",
+    voucherUrl: "/vouchers/coast-wine-bar.pdf",
   },
   {
     id: "malabar-greek-taverna",
@@ -269,6 +275,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.5,
     phone: "0488 110 332",
     offer: "$10 off first booking",
+    voucherUrl: "/vouchers/first-booking-10-off.pdf",
+    voucherLabel: "Download $10 voucher",
   },
   {
     id: "coastline-builders",
@@ -396,6 +404,7 @@ export const LISTINGS: ListingItem[] = [
     description: "Strength-focused PT studio and small-group training.",
     rating: 4.8,
     offer: "2 weeks unlimited for $49",
+    voucherUrl: "/vouchers/2-weeks-unlimited.pdf",
     website: "https://example.com/coaststrength",
   },
   {
