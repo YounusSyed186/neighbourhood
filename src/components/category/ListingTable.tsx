@@ -1,4 +1,4 @@
-import { ExternalLink, Star, Tag } from "lucide-react";
+import { Download, ExternalLink, Star, Tag } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import {
