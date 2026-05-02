@@ -75,9 +75,23 @@ export const ListingTable = ({ items, context }: Props) => {
               <TableCell className="text-sm">{detailFor(item, context)}</TableCell>
               <TableCell>
                 {item.offer ? (
-                  <span className="inline-flex items-center gap-1 text-nv-red text-sm">
-                    <Tag className="h-3 w-3" /> {item.offer}
-                  </span>
+                  <div className="flex flex-col gap-1">
+                    <span className="inline-flex items-center gap-1 text-nv-red text-sm">
+                      <Tag className="h-3 w-3" /> {item.offer}
+                    </span>
+                    {item.voucherUrl && (
+                      <a
+                        href={item.voucherUrl}
+                        download
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-nv-red hover:underline"
+                      >
+                        <Download className="h-3 w-3" />
+                        {item.voucherLabel ?? "Download voucher"}
+                      </a>
+                    )}
+                  </div>
                 ) : (
                   <span className="text-muted-foreground">—</span>
                 )}
