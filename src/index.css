@@ -20,7 +20,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 357 75% 38%;            /* magazine red */
+    --primary: 358 52% 36%;            /* muted magazine red */
     --primary-foreground: 30 25% 96%;
 
     --secondary: 30 18% 92%;
@@ -29,14 +29,14 @@
     --muted: 30 15% 90%;
     --muted-foreground: 0 0% 38%;
 
-    --accent: 357 75% 38%;             /* magazine red as primary accent */
+    --accent: 358 52% 36%;             /* muted red accent */
     --accent-foreground: 30 25% 96%;
 
-    /* Brand tokens */
-    --nv-red: 357 75% 38%;             /* deep magazine red (on light) */
-    --nv-red-deep: 357 80% 28%;        /* darker red (top banner) */
-    --nv-red-soft: 357 65% 92%;        /* tint */
-    --nv-red-bright: 357 78% 56%;      /* complementary brighter red for dark bg */
+    /* Brand tokens — toned down, refined burgundy */
+    --nv-red: 358 52% 36%;             /* muted magazine red (on light) */
+    --nv-red-deep: 358 58% 26%;        /* deeper burgundy (top banner) */
+    --nv-red-soft: 358 45% 93%;        /* soft tint */
+    --nv-red-bright: 358 55% 52%;      /* slightly brighter for dark bg */
     --nv-ink: 0 0% 10%;                /* black headline ink */
     --nv-paper: 30 25% 96%;            /* off-white */
     --nv-cream: 30 30% 94%;            /* warm cream */
