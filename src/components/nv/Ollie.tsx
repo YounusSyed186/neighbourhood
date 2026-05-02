@@ -1,4 +1,5 @@
 import { Sparkles, Search, Send } from "lucide-react";
+import ollieMascot from "@/assets/ollie-mascot.png";
 
 export const Ollie = () => {
   const suggestions = [
@@ -16,8 +17,9 @@ export const Ollie = () => {
           <div aria-hidden className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-nv-red-bright/20 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-nv-red/20 blur-3xl" />
 
-          <div className="relative">
-            <div className="flex flex-wrap items-center gap-3 mb-5">
+          <div className="relative grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <div className="flex flex-wrap items-center gap-3 mb-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-nv-paper/10 border border-nv-paper/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-nv-paper/80">
                 <Sparkles className="h-3.5 w-3.5 text-nv-red-bright" />
                 Coming soon
@@ -72,6 +74,18 @@ export const Ollie = () => {
                   {s}
                 </span>
               ))}
+            </div>
+            </div>
+
+            {/* Ollie mascot */}
+            <div className="relative hidden md:block self-end -mb-12 lg:-mb-16 -mr-2">
+              <div aria-hidden className="absolute inset-x-4 bottom-4 h-24 rounded-full bg-nv-red-bright/30 blur-2xl" />
+              <img
+                src={ollieMascot}
+                alt="Ollie, the Neighbourhood Voice concierge, waving in a red tee"
+                className="relative h-72 lg:h-80 w-auto object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
