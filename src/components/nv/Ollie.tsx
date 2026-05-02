@@ -75,6 +75,18 @@ export const Ollie = () => {
                 </span>
               ))}
             </div>
+            </div>
+
+            {/* Ollie mascot */}
+            <div className="relative hidden md:block self-end -mb-12 lg:-mb-16 -mr-2">
+              <div aria-hidden className="absolute inset-x-4 bottom-4 h-24 rounded-full bg-nv-red-bright/30 blur-2xl" />
+              <img
+                src={ollieMascot}
+                alt="Ollie, the Neighbourhood Voice concierge, waving in a red tee"
+                className="relative h-72 lg:h-80 w-auto object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </div>
