@@ -6,7 +6,7 @@ export interface ListingItem {
   suburb: string;
   categories: CategorySlug[];
   description?: string;
-  tags?: string[]; // e.g. "Kids", "Family"
+  tags?: string[];
   // Contact
   website?: string;
   phone?: string;
@@ -15,29 +15,44 @@ export interface ListingItem {
   instagram?: string;
   // Category-specific
   cuisine?: string;
-  priceRange?: string; // $, $$, $$$
+  priceRange?: string;
   rating?: number;
-  trade?: string; // e.g. "Plumber", "Electrician"
-  classType?: string; // e.g. "Music", "Art"
-  ageRange?: string; // e.g. "3-5 yrs"
-  propertyType?: string; // e.g. "House", "Apartment"
+  trade?: string;
+  classType?: string;
+  ageRange?: string;
+  propertyType?: string;
   propertyStatus?: "For sale" | "For rent" | "Sold" | "Off-market";
-  price?: string; // formatted price string
+  price?: string;
   bedrooms?: number;
   bathrooms?: number;
-  // Events / markets
   date?: string;
   time?: string;
   venue?: string;
-  // Deals
-  offer?: string; // triggers Deal listing
+  offer?: string;
   offerExpires?: string;
 }
 
-const SUBURBS = ["Little Bay", "Malabar", "Maroubra", "Chifley", "Phillip Bay"];
+// Trade bucket helpers
+export const TRADE_BUCKETS: { key: string; label: string; matches: string[] }[] = [
+  { key: "plumbing", label: "Plumbing", matches: ["Plumber", "Gas Fitter"] },
+  { key: "electric", label: "Electric", matches: ["Electrician"] },
+  { key: "painting", label: "Painting", matches: ["Painter"] },
+  { key: "building", label: "Building & Carpentry", matches: ["Builder", "Carpenter", "Handyman"] },
+  { key: "garden", label: "Garden & Outdoor", matches: ["Landscaper", "Arborist", "Gardener", "Pool"] },
+  { key: "cleaning", label: "Cleaning", matches: ["Cleaner", "Carpet Cleaner"] },
+  { key: "other", label: "Other Services", matches: [] },
+];
+
+export function bucketForTrade(trade?: string): string {
+  if (!trade) return "other";
+  for (const b of TRADE_BUCKETS) {
+    if (b.matches.some((m) => trade.toLowerCase().includes(m.toLowerCase()))) return b.key;
+  }
+  return "other";
+}
 
 export const LISTINGS: ListingItem[] = [
-  // EATS
+  // ============ EATS ============
   {
     id: "the-bay-pizzeria",
     name: "The Bay Pizzeria",
@@ -77,7 +92,107 @@ export const LISTINGS: ListingItem[] = [
     phone: "(02) 9344 5566",
     offer: "10% off whole-fish Wednesdays",
   },
-  // TRADIES
+  {
+    id: "chifley-bakehouse",
+    name: "Chifley Bakehouse",
+    suburb: "Chifley",
+    categories: ["eats"],
+    description: "Sourdough loaves, croissants and weekend pies from the wood oven.",
+    cuisine: "Bakery",
+    priceRange: "$",
+    rating: 4.7,
+    instagram: "@chifleybakehouse",
+  },
+  {
+    id: "phillip-bay-thai",
+    name: "Phillip Bay Thai",
+    suburb: "Phillip Bay",
+    categories: ["eats", "deals"],
+    description: "Family-run Thai with proper green curry and crispy barramundi.",
+    cuisine: "Thai",
+    priceRange: "$$",
+    rating: 4.5,
+    phone: "(02) 9311 7700",
+    offer: "Free pad thai with orders over $60 (pickup)",
+  },
+  {
+    id: "headland-burger-bar",
+    name: "Headland Burger Bar",
+    suburb: "Little Bay",
+    categories: ["eats"],
+    description: "Smashed patties, loaded fries and milkshakes with a cliff-top view.",
+    cuisine: "Burgers",
+    priceRange: "$$",
+    rating: 4.3,
+    website: "https://example.com/headlandburger",
+  },
+  {
+    id: "the-coast-wine-bar",
+    name: "The Coast Wine Bar",
+    suburb: "Maroubra",
+    categories: ["eats", "deals"],
+    description: "Natural wine, share plates and a tiny back garden.",
+    cuisine: "Wine bar",
+    priceRange: "$$$",
+    rating: 4.7,
+    offer: "Half-price bottles every Sunday night",
+  },
+  {
+    id: "malabar-greek-taverna",
+    name: "Malabar Greek Taverna",
+    suburb: "Malabar",
+    categories: ["eats"],
+    description: "Charcoal lamb, saganaki and house-made pita.",
+    cuisine: "Greek",
+    priceRange: "$$",
+    rating: 4.6,
+    phone: "(02) 9311 4422",
+  },
+  {
+    id: "chifley-dumpling-house",
+    name: "Chifley Dumpling House",
+    suburb: "Chifley",
+    categories: ["eats"],
+    description: "Hand-folded xiao long bao and chilli wontons.",
+    cuisine: "Chinese",
+    priceRange: "$",
+    rating: 4.5,
+  },
+
+  // ============ TRADIES ============
+  // Plumbing
+  {
+    id: "south-coast-plumbing",
+    name: "South Coast Plumbing",
+    suburb: "Maroubra",
+    categories: ["tradies"],
+    description: "Emergency plumbing, hot water and gas fitting.",
+    trade: "Plumber",
+    rating: 4.7,
+    phone: "0411 222 333",
+  },
+  {
+    id: "bay-plumb-and-gas",
+    name: "Bay Plumb & Gas",
+    suburb: "Little Bay",
+    categories: ["tradies", "deals"],
+    description: "Local plumber & gas fitter — same-day callouts.",
+    trade: "Plumber / Gas Fitter",
+    rating: 4.8,
+    phone: "0422 887 110",
+    offer: "$0 callout for locals (Mon–Fri)",
+  },
+  {
+    id: "drainmaster-eastside",
+    name: "Drainmaster Eastside",
+    suburb: "Chifley",
+    categories: ["tradies"],
+    description: "Blocked drains, CCTV inspection and pipe relining.",
+    trade: "Plumber",
+    rating: 4.6,
+    phone: "0433 998 211",
+  },
+  // Electric
   {
     id: "headland-electric",
     name: "Headland Electric",
@@ -90,15 +205,27 @@ export const LISTINGS: ListingItem[] = [
     website: "https://example.com/headland-electric",
   },
   {
-    id: "south-coast-plumbing",
-    name: "South Coast Plumbing",
+    id: "sparks-coastal",
+    name: "Sparks Coastal Electrical",
     suburb: "Maroubra",
     categories: ["tradies"],
-    description: "Emergency plumbing, hot water and gas fitting.",
-    trade: "Plumber",
+    description: "Switchboards, smoke alarms, EV chargers.",
+    trade: "Electrician",
     rating: 4.7,
-    phone: "0411 222 333",
+    phone: "0455 220 100",
   },
+  {
+    id: "phillip-bay-electrics",
+    name: "Phillip Bay Electrics",
+    suburb: "Phillip Bay",
+    categories: ["tradies", "deals"],
+    description: "Lighting design, ceiling fans and renovations.",
+    trade: "Electrician",
+    rating: 4.5,
+    phone: "0466 110 220",
+    offer: "Free safety check with any booking",
+  },
+  // Painting
   {
     id: "bay-paint-co",
     name: "Bay Paint Co.",
@@ -110,7 +237,126 @@ export const LISTINGS: ListingItem[] = [
     phone: "0400 111 222",
     offer: "Free colour consultation in May",
   },
-  // WELLNESS
+  {
+    id: "eastside-painters",
+    name: "Eastside Painters",
+    suburb: "Maroubra",
+    categories: ["tradies"],
+    description: "Heritage and feature wall specialists.",
+    trade: "Painter",
+    rating: 4.8,
+    phone: "0407 332 998",
+  },
+  // Building & carpentry
+  {
+    id: "headland-carpentry",
+    name: "Headland Carpentry",
+    suburb: "Little Bay",
+    categories: ["tradies"],
+    description: "Decks, pergolas, built-ins and renovations.",
+    trade: "Carpenter",
+    rating: 4.9,
+    phone: "0418 776 554",
+    website: "https://example.com/headland-carpentry",
+  },
+  {
+    id: "fix-it-handy",
+    name: "Fix-It Handy",
+    suburb: "Chifley",
+    categories: ["tradies", "deals"],
+    description: "Odd jobs, flat-pack assembly and small repairs.",
+    trade: "Handyman",
+    rating: 4.5,
+    phone: "0488 110 332",
+    offer: "$10 off first booking",
+  },
+  {
+    id: "coastline-builders",
+    name: "Coastline Builders",
+    suburb: "Maroubra",
+    categories: ["tradies"],
+    description: "Renovations, extensions and full builds.",
+    trade: "Builder",
+    rating: 4.7,
+    website: "https://example.com/coastline",
+  },
+  // Garden & outdoor
+  {
+    id: "salt-air-landscapes",
+    name: "Salt Air Landscapes",
+    suburb: "Little Bay",
+    categories: ["tradies"],
+    description: "Coastal-tough gardens, irrigation and turf.",
+    trade: "Landscaper",
+    rating: 4.8,
+    phone: "0414 553 221",
+  },
+  {
+    id: "tree-team-east",
+    name: "Tree Team East",
+    suburb: "Malabar",
+    categories: ["tradies"],
+    description: "Pruning, removals and stump grinding.",
+    trade: "Arborist",
+    rating: 4.6,
+    phone: "0422 119 887",
+  },
+  {
+    id: "blue-water-pools",
+    name: "Blue Water Pool Care",
+    suburb: "Maroubra",
+    categories: ["tradies", "deals"],
+    description: "Weekly pool servicing and equipment repairs.",
+    trade: "Pool Servicing",
+    rating: 4.7,
+    phone: "0477 220 110",
+    offer: "First service free for new customers",
+  },
+  // Cleaning
+  {
+    id: "bayside-cleaners",
+    name: "Bayside Cleaners",
+    suburb: "Little Bay",
+    categories: ["tradies"],
+    description: "Domestic and end-of-lease cleans.",
+    trade: "Cleaner",
+    rating: 4.6,
+    phone: "0432 887 221",
+  },
+  {
+    id: "fresh-step-carpets",
+    name: "Fresh Step Carpet Cleaning",
+    suburb: "Chifley",
+    categories: ["tradies"],
+    description: "Steam cleaning for carpets, rugs and upholstery.",
+    trade: "Carpet Cleaner",
+    rating: 4.5,
+    phone: "0455 332 110",
+  },
+  // Other
+  {
+    id: "east-locks-locksmith",
+    name: "East Locks Locksmith",
+    suburb: "Maroubra",
+    categories: ["tradies"],
+    description: "24/7 lockouts, rekeying and security upgrades.",
+    trade: "Locksmith",
+    rating: 4.8,
+    phone: "0400 332 887",
+  },
+  {
+    id: "coastal-removals",
+    name: "Coastal Removals",
+    suburb: "Phillip Bay",
+    categories: ["tradies", "deals"],
+    description: "Local moves, packing and storage.",
+    trade: "Removalist",
+    rating: 4.5,
+    phone: "0411 887 220",
+    offer: "10% off mid-week moves",
+  },
+
+  // ============ WELLNESS ============
   {
     id: "saltair-yoga",
     name: "Saltair Yoga",
@@ -132,7 +378,37 @@ export const LISTINGS: ListingItem[] = [
     phone: "(02) 9311 9988",
     website: "https://example.com/headlandphysio",
   },
-  // CLASSES
+  {
+    id: "the-pilates-room",
+    name: "The Pilates Room",
+    suburb: "Malabar",
+    categories: ["wellness", "classes"],
+    description: "Reformer pilates in small group settings.",
+    classType: "Pilates",
+    rating: 4.7,
+    website: "https://example.com/pilatesroom",
+  },
+  {
+    id: "coast-strength-co",
+    name: "Coast Strength Co.",
+    suburb: "Maroubra",
+    categories: ["wellness", "deals"],
+    description: "Strength-focused PT studio and small-group training.",
+    rating: 4.8,
+    offer: "2 weeks unlimited for $49",
+    website: "https://example.com/coaststrength",
+  },
+  {
+    id: "little-bay-osteo",
+    name: "Little Bay Osteopathy",
+    suburb: "Little Bay",
+    categories: ["wellness"],
+    description: "Osteo and dry needling — sports & pregnancy care.",
+    rating: 4.9,
+    phone: "(02) 9311 0080",
+  },
+
+  // ============ CLASSES ============
   {
     id: "little-bay-music-school",
     name: "Little Bay Music School",
@@ -166,7 +442,37 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.8,
     website: "https://example.com/maroubrasurf",
   },
-  // PROPERTY
+  {
+    id: "coastal-dance-academy",
+    name: "Coastal Dance Academy",
+    suburb: "Chifley",
+    categories: ["classes"],
+    description: "Ballet, jazz, hip-hop and adult dance fitness.",
+    classType: "Dance",
+    ageRange: "3+ yrs",
+    tags: ["Kids"],
+    website: "https://example.com/coastaldance",
+  },
+  {
+    id: "code-club-east",
+    name: "Code Club East",
+    suburb: "Little Bay",
+    categories: ["classes"],
+    description: "Coding and robotics for primary & high school kids.",
+    classType: "STEM",
+    ageRange: "8-15 yrs",
+    tags: ["Kids"],
+  },
+  {
+    id: "headland-language-school",
+    name: "Headland Language School",
+    suburb: "Maroubra",
+    categories: ["classes"],
+    description: "French, Spanish and Mandarin — all levels.",
+    classType: "Languages",
+  },
+
+  // ============ PROPERTY ============
   {
     id: "12-pine-ave",
     name: "12 Pine Avenue",
@@ -204,7 +510,45 @@ export const LISTINGS: ListingItem[] = [
     bedrooms: 4,
     bathrooms: 2,
   },
-  // CHARITIES
+  {
+    id: "21-coast-pde",
+    name: "21 Coast Parade",
+    suburb: "Maroubra",
+    categories: ["property"],
+    description: "Off-market 5-bed family home, pool & view.",
+    propertyType: "House",
+    propertyStatus: "Off-market",
+    price: "Price on request",
+    bedrooms: 5,
+    bathrooms: 3,
+  },
+  {
+    id: "3-headland-ct",
+    name: "3 Headland Court",
+    suburb: "Little Bay",
+    categories: ["property"],
+    description: "Brand-new townhouse with rooftop terrace.",
+    propertyType: "Townhouse",
+    propertyStatus: "For sale",
+    price: "$1.95m guide",
+    bedrooms: 3,
+    bathrooms: 2.5 as unknown as number,
+    website: "https://example.com/3-headland",
+  },
+  {
+    id: "9-bay-view-ave",
+    name: "9 Bay View Avenue",
+    suburb: "Phillip Bay",
+    categories: ["property"],
+    description: "Light-filled 2-bed unit, close to transport.",
+    propertyType: "Apartment",
+    propertyStatus: "For rent",
+    price: "$780 / wk",
+    bedrooms: 2,
+    bathrooms: 1,
+  },
+
+  // ============ CHARITIES ============
   {
     id: "little-bay-community-garden",
     name: "Little Bay Community Garden",
@@ -221,7 +565,34 @@ export const LISTINGS: ListingItem[] = [
     description: "Local volunteer surf rescue — donations and new members welcome.",
     website: "https://example.com/csr",
   },
-  // EVENTS (incl. kids)
+  {
+    id: "eastside-foodbank",
+    name: "Eastside Foodbank",
+    suburb: "Chifley",
+    categories: ["charities"],
+    description: "Weekly food relief for local families. Donate or volunteer.",
+    website: "https://example.com/eastfoodbank",
+    phone: "(02) 9311 0099",
+  },
+  {
+    id: "malabar-mens-shed",
+    name: "Malabar Men's Shed",
+    suburb: "Malabar",
+    categories: ["charities"],
+    description: "Community workshop for connection and skill-sharing.",
+    address: "Malabar Community Hall",
+  },
+  {
+    id: "paws-rescue-east",
+    name: "Paws Rescue East",
+    suburb: "Maroubra",
+    categories: ["charities"],
+    description: "Foster-based dog & cat rescue — adopt or sponsor.",
+    instagram: "@pawsrescueeast",
+    website: "https://example.com/paws",
+  },
+
+  // ============ EVENTS ============
   {
     id: "vivid-kids-night",
     name: "Vivid Kids — Family Light Walk",
@@ -258,7 +629,51 @@ export const LISTINGS: ListingItem[] = [
     offer: "$65pp incl. glass of bubbles",
     website: "https://example.com/mday",
   },
-  // MARKETS
+  {
+    id: "headland-trivia-night",
+    name: "Headland Trivia Night",
+    suburb: "Little Bay",
+    categories: ["events"],
+    description: "Weekly pub trivia with prizes and bar snacks.",
+    date: "Every Thu",
+    time: "7:00pm",
+    venue: "The Coast Hotel",
+  },
+  {
+    id: "kids-storytime",
+    name: "Storytime at the Library",
+    suburb: "Maroubra",
+    categories: ["events"],
+    description: "Free weekly storytime for under-5s.",
+    date: "Every Fri",
+    time: "10:30am",
+    venue: "Maroubra Library",
+    tags: ["Kids"],
+  },
+  {
+    id: "winter-jazz-festival",
+    name: "Winter Jazz Festival",
+    suburb: "Malabar",
+    categories: ["events"],
+    description: "Three nights of live jazz in the bandstand.",
+    date: "Fri 12 – Sun 14 Jun 2026",
+    time: "From 6pm",
+    venue: "Malabar Bandstand",
+    website: "https://example.com/winterjazz",
+  },
+  {
+    id: "kids-easter-egg-hunt",
+    name: "Easter Egg Hunt",
+    suburb: "Chifley",
+    categories: ["events"],
+    description: "Annual egg hunt with face painting and a petting zoo.",
+    date: "Sat 4 Apr 2026",
+    time: "9:30am",
+    venue: "Chifley Reserve",
+    tags: ["Kids"],
+  },
+
+  // ============ MARKETS ============
   {
     id: "little-bay-makers-market",
     name: "Little Bay Makers Market",
@@ -280,7 +695,28 @@ export const LISTINGS: ListingItem[] = [
     time: "8am – 1pm",
     venue: "Maroubra Public School",
   },
-  // PLAYGROUNDS
+  {
+    id: "chifley-night-market",
+    name: "Chifley Night Market",
+    suburb: "Chifley",
+    categories: ["markets", "events"],
+    description: "Street food, live music and local makers.",
+    date: "Last Fri of month",
+    time: "5pm – 9pm",
+    venue: "Chifley Reserve",
+  },
+  {
+    id: "malabar-vintage-fair",
+    name: "Malabar Vintage Fair",
+    suburb: "Malabar",
+    categories: ["markets"],
+    description: "Vintage clothing, vinyl and homewares.",
+    date: "Sun 18 May 2026",
+    time: "10am – 3pm",
+    venue: "Malabar Hall",
+  },
+
+  // ============ PLAYGROUNDS ============
   {
     id: "pine-park-playground",
     name: "Pine Park Playground",
@@ -298,6 +734,33 @@ export const LISTINGS: ListingItem[] = [
     description: "Beachside reserve — large playground, skate park, café.",
     tags: ["Kids"],
     address: "Marine Pde, Maroubra",
+  },
+  {
+    id: "heffron-park",
+    name: "Heffron Park",
+    suburb: "Maroubra",
+    categories: ["playgrounds"],
+    description: "Huge park with multiple playgrounds, walking loops and sports fields.",
+    tags: ["Kids"],
+    address: "Robey St, Maroubra",
+  },
+  {
+    id: "chifley-reserve",
+    name: "Chifley Reserve Playground",
+    suburb: "Chifley",
+    categories: ["playgrounds"],
+    description: "Family-favourite with water play in summer.",
+    tags: ["Kids"],
+    address: "Mitchell St, Chifley",
+  },
+  {
+    id: "phillip-bay-foreshore",
+    name: "Phillip Bay Foreshore Park",
+    suburb: "Phillip Bay",
+    categories: ["playgrounds"],
+    description: "Quiet bayside park with playground and picnic tables.",
+    tags: ["Kids"],
+    address: "Endeavour Ave, Phillip Bay",
   },
 ];
 
