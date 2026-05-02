@@ -30,6 +30,8 @@ export interface ListingItem {
   venue?: string;
   offer?: string;
   offerExpires?: string;
+  voucherUrl?: string; // optional downloadable voucher (PDF/image)
+  voucherLabel?: string; // optional CTA label override
 }
 
 // Trade bucket helpers
