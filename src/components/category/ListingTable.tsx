@@ -1,0 +1,122 @@
+import { ExternalLink, Star, Tag } from "lucide-react";
+import type { ListingItem } from "@/data/listings";
+import type { CategorySlug } from "@/data/categories";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+
+interface Props {
+  items: ListingItem[];
+  context: CategorySlug;
+}
+
+const detailFor = (item: ListingItem, ctx: CategorySlug): string => {
+  if (ctx === "property")
+    return [
+      item.propertyStatus,
+      item.price,
+      item.bedrooms != null ? `${item.bedrooms} bed` : null,
+      item.bathrooms != null ? `${item.bathrooms} bath` : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  if (ctx === "events" || ctx === "markets")
+    return [item.date, item.time, item.venue].filter(Boolean).join(" · ");
+  if (ctx === "tradies") return item.trade ?? "";
+  if (ctx === "classes")
+    return [item.classType, item.ageRange ? `Ages ${item.ageRange}` : null]
+      .filter(Boolean)
+      .join(" · ");
+  if (ctx === "eats")
+    return [item.cuisine, item.priceRange].filter(Boolean).join(" · ");
+  if (ctx === "deals") return item.offer ?? "";
+  return item.description ?? "";
+};
+
+export const ListingTable = ({ items, context }: Props) => {
+  return (
+    <div className="rounded-2xl border border-border overflow-hidden bg-card">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Suburb</TableHead>
+            <TableHead>Details</TableHead>
+            <TableHead>Offer</TableHead>
+            <TableHead className="text-right">Rating</TableHead>
+            <TableHead className="text-right">Link</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {items.map((item) => (
+            <TableRow key={item.id}>
+              <TableCell className="font-semibold">
+                <div className="flex items-center gap-2">
+                  {item.name}
+                  {item.tags?.includes("Kids") && (
+                    <Badge className="bg-nv-red/10 text-nv-red border-transparent hover:bg-nv-red/15">
+                      Kids
+                    </Badge>
+                  )}
+                </div>
+                {item.description && (
+                  <p className="text-xs text-muted-foreground font-normal mt-0.5 line-clamp-1">
+                    {item.description}
+                  </p>
+                )}
+              </TableCell>
+              <TableCell className="text-muted-foreground">{item.suburb}</TableCell>
+              <TableCell className="text-sm">{detailFor(item, context)}</TableCell>
+              <TableCell>
+                {item.offer ? (
+                  <span className="inline-flex items-center gap-1 text-nv-red text-sm">
+                    <Tag className="h-3 w-3" /> {item.offer}
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </TableCell>
+              <TableCell className="text-right">
+                {item.rating ? (
+                  <span className="inline-flex items-center gap-1 text-sm font-semibold">
+                    <Star className="h-3 w-3 fill-nv-red text-nv-red" />
+                    {item.rating.toFixed(1)}
+                  </span>
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </TableCell>
+              <TableCell className="text-right">
+                {item.website ? (
+                  <a
+                    href={item.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sm text-nv-red hover:underline"
+                  >
+                    Visit <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : item.phone ? (
+                  <a
+                    href={`tel:${item.phone.replace(/\s/g, "")}`}
+                    className="text-sm text-nv-red hover:underline"
+                  >
+                    {item.phone}
+                  </a>
+                ) : (
+                  <span className="text-muted-foreground">—</span>
+                )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+};
