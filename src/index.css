@@ -20,7 +20,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 357 75% 38%;            /* magazine red */
+    --primary: 358 52% 36%;            /* muted magazine red */
     --primary-foreground: 30 25% 96%;
 
     --secondary: 30 18% 92%;
@@ -29,46 +29,46 @@
     --muted: 30 15% 90%;
     --muted-foreground: 0 0% 38%;
 
-    --accent: 357 75% 38%;             /* magazine red as primary accent */
+    --accent: 358 52% 36%;             /* muted red accent */
     --accent-foreground: 30 25% 96%;
 
-    /* Brand tokens */
-    --nv-red: 357 75% 38%;             /* deep magazine red (on light) */
-    --nv-red-deep: 357 80% 28%;        /* darker red (top banner) */
-    --nv-red-soft: 357 65% 92%;        /* tint */
-    --nv-red-bright: 357 78% 56%;      /* complementary brighter red for dark bg */
+    /* Brand tokens — toned down, refined burgundy */
+    --nv-red: 358 52% 36%;             /* muted magazine red (on light) */
+    --nv-red-deep: 358 58% 26%;        /* deeper burgundy (top banner) */
+    --nv-red-soft: 358 45% 93%;        /* soft tint */
+    --nv-red-bright: 358 55% 52%;      /* slightly brighter for dark bg */
     --nv-ink: 0 0% 10%;                /* black headline ink */
     --nv-paper: 30 25% 96%;            /* off-white */
     --nv-cream: 30 30% 94%;            /* warm cream */
 
     /* Legacy aliases — keep names so existing code compiles, retuned to brand */
-    --terracotta: 357 75% 38%;
-    --terracotta-soft: 357 65% 92%;
+    --terracotta: 358 52% 36%;
+    --terracotta-soft: 358 45% 93%;
     --eucalyptus: 0 0% 10%;
     --eucalyptus-soft: 30 18% 88%;
-    --ochre: 357 80% 28%;
+    --ochre: 358 58% 26%;
     --jacaranda: 0 0% 18%;
     --ink: 0 0% 10%;
     --paper: 30 25% 96%;
 
-    --destructive: 0 75% 45%;
+    --destructive: 0 65% 42%;
     --destructive-foreground: 30 25% 96%;
 
     --border: 30 15% 84%;
     --input: 30 15% 84%;
-    --ring: 357 75% 38%;
+    --ring: 358 52% 36%;
 
     --radius: 0.75rem;
 
     /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(357 80% 28%) 0%, hsl(357 75% 45%) 100%);
-    --gradient-dusk: linear-gradient(160deg, hsl(0 0% 10%) 0%, hsl(357 80% 22%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(358 58% 26%) 0%, hsl(358 52% 42%) 100%);
+    --gradient-dusk: linear-gradient(160deg, hsl(0 0% 10%) 0%, hsl(358 55% 22%) 100%);
     --gradient-paper: linear-gradient(180deg, hsl(30 25% 96%) 0%, hsl(30 20% 90%) 100%);
 
     /* Shadows */
     --shadow-soft: 0 4px 20px -8px hsl(0 0% 10% / 0.12);
     --shadow-tile: 0 8px 30px -12px hsl(0 0% 10% / 0.18);
-    --shadow-lift: 0 20px 50px -20px hsl(357 80% 20% / 0.30);
+    --shadow-lift: 0 20px 50px -20px hsl(358 55% 20% / 0.25);
 
     /* Motion */
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -90,17 +90,17 @@
     --card-foreground: 30 25% 96%;
     --popover: 0 0% 11%;
     --popover-foreground: 30 25% 96%;
-    --primary: 357 75% 50%;
+    --primary: 358 55% 48%;
     --primary-foreground: 0 0% 8%;
     --secondary: 0 0% 16%;
     --secondary-foreground: 30 25% 96%;
     --muted: 0 0% 16%;
     --muted-foreground: 30 15% 70%;
-    --accent: 357 75% 50%;
+    --accent: 358 55% 48%;
     --accent-foreground: 0 0% 8%;
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 357 75% 50%;
+    --ring: 358 55% 48%;
   }
 }
 

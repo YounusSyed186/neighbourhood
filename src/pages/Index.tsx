@@ -1,6 +1,7 @@
 import { Header } from "@/components/nv/Header";
 import { Sections } from "@/components/nv/Sections";
 import { Magazine } from "@/components/nv/Magazine";
+import { Ollie } from "@/components/nv/Ollie";
 import { Featured } from "@/components/nv/Featured";
 import { Advertise } from "@/components/nv/Advertise";
 import { Contact } from "@/components/nv/Contact";
@@ -48,6 +49,7 @@ const Index = () => {
       <Header />
       <Magazine />
       <Sections />
+      <Ollie />
       <Featured />
       <Advertise />
       <Contact />
