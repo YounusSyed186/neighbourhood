@@ -42,21 +42,21 @@
     --nv-cream: 30 30% 94%;            /* warm cream */
 
     /* Legacy aliases — keep names so existing code compiles, retuned to brand */
-    --terracotta: 357 75% 38%;
-    --terracotta-soft: 357 65% 92%;
+    --terracotta: 358 52% 36%;
+    --terracotta-soft: 358 45% 93%;
     --eucalyptus: 0 0% 10%;
     --eucalyptus-soft: 30 18% 88%;
-    --ochre: 357 80% 28%;
+    --ochre: 358 58% 26%;
     --jacaranda: 0 0% 18%;
     --ink: 0 0% 10%;
     --paper: 30 25% 96%;
 
-    --destructive: 0 75% 45%;
+    --destructive: 0 65% 42%;
     --destructive-foreground: 30 25% 96%;
 
     --border: 30 15% 84%;
     --input: 30 15% 84%;
-    --ring: 357 75% 38%;
+    --ring: 358 52% 36%;
 
     --radius: 0.75rem;
 
