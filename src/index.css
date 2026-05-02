@@ -90,17 +90,17 @@
     --card-foreground: 30 25% 96%;
     --popover: 0 0% 11%;
     --popover-foreground: 30 25% 96%;
-    --primary: 357 75% 50%;
+    --primary: 358 55% 48%;
     --primary-foreground: 0 0% 8%;
     --secondary: 0 0% 16%;
     --secondary-foreground: 30 25% 96%;
     --muted: 0 0% 16%;
     --muted-foreground: 30 15% 70%;
-    --accent: 357 75% 50%;
+    --accent: 358 55% 48%;
     --accent-foreground: 0 0% 8%;
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 357 75% 50%;
+    --ring: 358 55% 48%;
   }
 }
 
