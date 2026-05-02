@@ -49,6 +49,7 @@ const Index = () => {
       <Header />
       <Magazine />
       <Sections />
+      <Ollie />
       <Featured />
       <Advertise />
       <Contact />
