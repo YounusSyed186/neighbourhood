@@ -68,7 +68,7 @@
     /* Shadows */
     --shadow-soft: 0 4px 20px -8px hsl(0 0% 10% / 0.12);
     --shadow-tile: 0 8px 30px -12px hsl(0 0% 10% / 0.18);
-    --shadow-lift: 0 20px 50px -20px hsl(357 80% 20% / 0.30);
+    --shadow-lift: 0 20px 50px -20px hsl(358 55% 20% / 0.25);
 
     /* Motion */
     --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
