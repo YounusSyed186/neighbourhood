@@ -532,7 +532,7 @@ export const LISTINGS: ListingItem[] = [
     propertyStatus: "For sale",
     price: "$1.95m guide",
     bedrooms: 3,
-    bathrooms: 2.5 as unknown as number,
+    bathrooms: 3,
     website: "https://example.com/3-headland",
   },
   {
