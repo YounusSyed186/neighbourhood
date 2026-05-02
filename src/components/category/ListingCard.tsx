@@ -1,5 +1,5 @@
 import {
-  MapPin, Phone, Globe, Mail, Instagram, Star, Tag, Calendar, Bed, Bath,
+  MapPin, Phone, Globe, Mail, Instagram, Star, Tag, Calendar, Bed, Bath, Download,
 } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
@@ -117,6 +117,20 @@ export const ListingCard = ({ item, context }: Props) => {
             )}
           </div>
         </div>
+      )}
+
+      {/* Downloadable voucher */}
+      {item.voucherUrl && (
+        <a
+          href={item.voucherUrl}
+          download
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg border border-nv-red bg-background px-3 py-2 text-sm font-semibold text-nv-red transition-colors hover:bg-nv-red hover:text-nv-paper"
+        >
+          <Download className="h-3.5 w-3.5" />
+          {item.voucherLabel ?? "Download voucher"}
+        </a>
       )}
 
       {/* Misc category-specific meta */}
