@@ -275,6 +275,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.5,
     phone: "0488 110 332",
     offer: "$10 off first booking",
+    voucherUrl: "/vouchers/first-booking-10-off.pdf",
+    voucherLabel: "Download $10 voucher",
   },
   {
     id: "coastline-builders",
@@ -402,6 +404,7 @@ export const LISTINGS: ListingItem[] = [
     description: "Strength-focused PT studio and small-group training.",
     rating: 4.8,
     offer: "2 weeks unlimited for $49",
+    voucherUrl: "/vouchers/2-weeks-unlimited.pdf",
     website: "https://example.com/coaststrength",
   },
   {
