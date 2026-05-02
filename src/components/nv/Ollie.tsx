@@ -1,4 +1,5 @@
 import { Sparkles, Search, Send } from "lucide-react";
+import ollieMascot from "@/assets/ollie-mascot.png";
 
 export const Ollie = () => {
   const suggestions = [
