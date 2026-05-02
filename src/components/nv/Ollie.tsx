@@ -12,7 +12,7 @@ export const Ollie = () => {
   return (
     <section id="ollie" className="relative py-20 sm:py-28">
       <div className="container mx-auto">
-        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-br from-nv-ink to-[hsl(358_55%_18%)] p-8 sm:p-12 text-nv-paper shadow-lift">
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-br from-nv-ink to-[hsl(358_55%_18%)] p-8 sm:p-12 lg:p-16 text-nv-paper shadow-lift">
           {/* decorative blobs */}
           <div aria-hidden className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-nv-red-bright/20 blur-3xl" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-nv-red/20 blur-3xl" />
@@ -53,14 +53,12 @@ export const Ollie = () => {
                   className="flex-1 bg-transparent border-0 outline-none text-base text-nv-paper placeholder:text-nv-paper/40 py-2.5 disabled:cursor-not-allowed"
                   aria-label="Ask Ollie"
                 />
-                <button
-                  type="button"
-                  disabled
-                  className="inline-flex items-center gap-2 rounded-xl bg-nv-red-bright/90 hover:bg-nv-red-bright text-nv-paper px-4 py-2.5 text-sm font-bold uppercase tracking-wider transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                <div
+                  aria-hidden
+                  className="inline-flex items-center justify-center rounded-xl bg-nv-red-bright/90 text-nv-paper h-10 w-10 shrink-0"
                 >
-                  <span className="hidden sm:inline">Notify me</span>
                   <Send className="h-4 w-4" />
-                </button>
+                </div>
               </div>
             </div>
 
@@ -77,13 +75,22 @@ export const Ollie = () => {
             </div>
             </div>
 
-            {/* Ollie mascot */}
-            <div className="relative hidden md:block self-end -mb-12 lg:-mb-16 -mr-2">
-              <div aria-hidden className="absolute inset-x-4 bottom-4 h-24 rounded-full bg-nv-red-bright/30 blur-2xl" />
+            {/* Ollie mascot - blended into banner */}
+            <div className="relative hidden md:block self-end -mb-8 sm:-mb-12 lg:-mb-16 -mr-8 lg:-mr-16">
+              <div aria-hidden className="absolute inset-x-6 bottom-6 h-28 rounded-full bg-nv-red-bright/40 blur-3xl" />
+              {/* feathered fade into banner background */}
+              <div
+                aria-hidden
+                className="absolute inset-0 pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(ellipse at 50% 40%, transparent 55%, hsl(358 55% 18% / 0.85) 95%)",
+                }}
+              />
               <img
                 src={ollieMascot}
                 alt="Ollie, the Neighbourhood Voice concierge, waving in a red tee"
-                className="relative h-72 lg:h-80 w-auto object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]"
+                className="relative h-80 lg:h-96 w-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)] [mask-image:radial-gradient(ellipse_at_50%_45%,black_60%,transparent_92%)]"
                 loading="lazy"
               />
             </div>
