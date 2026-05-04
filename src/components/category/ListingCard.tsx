@@ -4,6 +4,7 @@ import {
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import { Badge } from "@/components/ui/badge";
+import { ListingLogo } from "./ListingLogo";
 
 interface Props {
   item: ListingItem;
