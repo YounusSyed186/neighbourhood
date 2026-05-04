@@ -32,6 +32,9 @@ export interface ListingItem {
   offerExpires?: string;
   voucherUrl?: string; // optional downloadable voucher (PDF/image)
   voucherLabel?: string; // optional CTA label override
+  // Branding / media
+  logoUrl?: string; // square business logo (preferred for tradies)
+  imageUrl?: string; // wider hero/cover image
 }
 
 // Trade bucket helpers
@@ -187,6 +190,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.8,
     phone: "0422 887 110",
     offer: "$0 callout for locals (Mon–Fri)",
+    logoUrl: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=900&h=400&fit=crop",
   },
   {
     id: "drainmaster-eastside",
@@ -209,6 +214,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.9,
     phone: "0412 345 678",
     website: "https://example.com/headland-electric",
+    logoUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&h=400&fit=crop",
   },
   {
     id: "sparks-coastal",
@@ -219,6 +226,7 @@ export const LISTINGS: ListingItem[] = [
     trade: "Electrician",
     rating: 4.7,
     phone: "0455 220 100",
+    logoUrl: "https://images.unsplash.com/photo-1473042904451-00171c69419d?w=240&h=240&fit=crop",
   },
   {
     id: "phillip-bay-electrics",
@@ -242,6 +250,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.6,
     phone: "0400 111 222",
     offer: "Free colour consultation in May",
+    logoUrl: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=900&h=400&fit=crop",
   },
   {
     id: "eastside-painters",
@@ -264,6 +274,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.9,
     phone: "0418 776 554",
     website: "https://example.com/headland-carpentry",
+    logoUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&h=400&fit=crop",
   },
   {
     id: "fix-it-handy",
@@ -298,6 +310,8 @@ export const LISTINGS: ListingItem[] = [
     trade: "Landscaper",
     rating: 4.8,
     phone: "0414 553 221",
+    logoUrl: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=900&h=400&fit=crop",
   },
   {
     id: "tree-team-east",
@@ -330,6 +344,7 @@ export const LISTINGS: ListingItem[] = [
     trade: "Cleaner",
     rating: 4.6,
     phone: "0432 887 221",
+    logoUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=240&h=240&fit=crop",
   },
   {
     id: "fresh-step-carpets",
