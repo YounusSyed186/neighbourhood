@@ -32,6 +32,9 @@ export interface ListingItem {
   offerExpires?: string;
   voucherUrl?: string; // optional downloadable voucher (PDF/image)
   voucherLabel?: string; // optional CTA label override
+  // Branding / media
+  logoUrl?: string; // square business logo (preferred for tradies)
+  imageUrl?: string; // wider hero/cover image
 }
 
 // Trade bucket helpers
