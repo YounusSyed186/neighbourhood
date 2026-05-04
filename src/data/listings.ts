@@ -289,6 +289,7 @@ export const LISTINGS: ListingItem[] = [
     offer: "$10 off first booking",
     voucherUrl: "/vouchers/first-booking-10-off.pdf",
     voucherLabel: "Download $10 voucher",
+    logoUrl: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=240&h=240&fit=crop",
   },
   {
     id: "coastline-builders",
@@ -299,6 +300,17 @@ export const LISTINGS: ListingItem[] = [
     trade: "Builder",
     rating: 4.7,
     website: "https://example.com/coastline",
+    imageUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&h=400&fit=crop",
+  },
+  {
+    id: "odd-jobs-eastside",
+    name: "Odd Jobs Eastside",
+    suburb: "Maroubra",
+    categories: ["tradies"],
+    description: "Small fixes, mounting, assembly and patch-ups.",
+    trade: "Handyman",
+    rating: 4.4,
+    phone: "0422 884 110",
   },
   // Garden & outdoor
   {
