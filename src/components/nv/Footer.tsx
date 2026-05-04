@@ -2,6 +2,7 @@ import { Instagram, Facebook, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/logo.png";
 
+
 const cols = [
   { title: "Services", links: ["NV Tradies", "NV Homes", "NV Eats", "NV Parties", "NV Wellness", "NV Local Markets"] },
   { title: "Discovery", links: ["NV Deals", "NV Events", "NV Directory", "NV Magazine"] },
