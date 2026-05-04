@@ -50,6 +50,7 @@ const Index = () => {
     <main className="font-body bg-background text-foreground antialiased">
       <Header />
       <Magazine />
+      <SponsorStrip />
       <Sections />
       <Ollie />
       <Featured />
