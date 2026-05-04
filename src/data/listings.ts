@@ -226,6 +226,7 @@ export const LISTINGS: ListingItem[] = [
     trade: "Electrician",
     rating: 4.7,
     phone: "0455 220 100",
+    logoUrl: "https://images.unsplash.com/photo-1473042904451-00171c69419d?w=240&h=240&fit=crop",
   },
   {
     id: "phillip-bay-electrics",
