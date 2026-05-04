@@ -250,6 +250,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.6,
     phone: "0400 111 222",
     offer: "Free colour consultation in May",
+    logoUrl: "https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=900&h=400&fit=crop",
   },
   {
     id: "eastside-painters",
