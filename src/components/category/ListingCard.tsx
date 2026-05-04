@@ -32,14 +32,23 @@ export const ListingCard = ({ item, context }: Props) => {
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-nv-red/40 hover:shadow-tile">
       {/* Optional cover image */}
       {item.imageUrl && (
-        <div className="relative -mb-6 h-36 w-full overflow-hidden bg-muted">
+        <div className="relative h-40 w-full overflow-hidden bg-muted">
           <img
             src={item.imageUrl}
             alt={`${item.name} cover`}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
+          {item.logoUrl && (
+            <div className="absolute bottom-3 left-4">
+              <ListingLogo
+                name={item.name}
+                logoUrl={item.logoUrl}
+                size="md"
+                className="ring-2 ring-card shadow-md"
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -47,12 +56,14 @@ export const ListingCard = ({ item, context }: Props) => {
         {/* Header row */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            <ListingLogo
-              name={item.name}
-              logoUrl={item.logoUrl}
-              size="md"
-              className={item.imageUrl ? "-mt-10 ring-2 ring-card shadow-sm" : ""}
-            />
+            {/* Inline logo (or initials fallback) only when no cover image */}
+            {!item.imageUrl && (
+              <ListingLogo
+                name={item.name}
+                logoUrl={item.logoUrl}
+                size="md"
+              />
+            )}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 {item.categories.map((c) => (
