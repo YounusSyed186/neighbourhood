@@ -10,19 +10,19 @@ export const HeroSponsorCard = ({ sponsor }: Props) => {
   return (
     <aside
       aria-label={`Sponsored by ${sponsor.name}`}
-      className="relative rounded-2xl border border-border p-5 shadow-sm bg-red-400 px-[40px] py-[40px] pr-[40px]"
+      className="relative rounded-2xl border p-5 shadow-sm px-[40px] py-[40px] pr-[40px] border-inherit bg-red-950"
     >
-      <span className="absolute top-3 right-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+      <span className="absolute top-3 right-3 text-[9px] font-bold uppercase tracking-[0.2em] text-slate-500">
         Sponsor
       </span>
       <div className="flex items-start gap-3">
         <ListingLogo name={sponsor.name} logoUrl={sponsor.logoUrl} size="md" />
         <div className="min-w-0">
-          <p className="font-display text-xl tracking-tight leading-tight">
+          <p className="font-display text-xl tracking-tight leading-tight text-slate-50">
             {sponsor.name}
           </p>
           {sponsor.blurb && (
-            <p className="mt-1 text-sm text-muted-foreground text-pretty">
+            <p className="mt-1 text-sm text-pretty text-slate-500">
               {sponsor.blurb}
             </p>
           )}
