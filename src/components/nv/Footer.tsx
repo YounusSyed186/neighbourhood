@@ -1,4 +1,6 @@
 import { Instagram, Facebook, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import logo from "@/assets/logo.png";
 
 const cols = [
   { title: "Services", links: ["NV Tradies", "NV Homes", "NV Eats", "NV Parties", "NV Wellness", "NV Local Markets"] },
@@ -13,10 +15,9 @@ export const Footer = () => {
       <div className="container mx-auto">
         <div className="grid lg:grid-cols-12 gap-12 pb-16 border-b border-nv-paper/10">
           <div className="lg:col-span-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-nv-red-bright text-nv-paper font-display text-lg">N</span>
-              <span className="font-display text-2xl tracking-tight"><span className="text-nv-red-bright">Neighbourhood</span> Voice</span>
-            </div>
+            <Link to="/" className="inline-block">
+              <img src={logo} alt="The Neighbourhood Voice" className="h-16 w-auto" />
+            </Link>
             <p className="mt-5 text-paper/70 max-w-sm text-pretty">
               The local hub for Sydney — built by neighbours, for neighbours.
               Stories, services and the small businesses we love.
