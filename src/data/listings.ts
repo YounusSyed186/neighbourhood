@@ -35,14 +35,14 @@ export interface ListingItem {
 }
 
 // Trade bucket helpers
-export const TRADE_BUCKETS: { key: string; label: string; matches: string[] }[] = [
-  { key: "plumbing", label: "Plumbing", matches: ["Plumber", "Gas Fitter"] },
-  { key: "electric", label: "Electric", matches: ["Electrician"] },
-  { key: "painting", label: "Painting", matches: ["Painter"] },
-  { key: "building", label: "Building & Carpentry", matches: ["Builder", "Carpenter", "Handyman"] },
-  { key: "garden", label: "Garden & Outdoor", matches: ["Landscaper", "Arborist", "Gardener", "Pool"] },
-  { key: "cleaning", label: "Cleaning", matches: ["Cleaner", "Carpet Cleaner"] },
-  { key: "other", label: "Other Services", matches: [] },
+export const TRADE_BUCKETS: { key: string; label: string; matches: string[]; blurb: string; icon: string }[] = [
+  { key: "plumbing", label: "Plumbing", matches: ["Plumber", "Gas Fitter"], blurb: "Leaks, hot water, gas — local plumbers on call.", icon: "🔧" },
+  { key: "electric", label: "Electric", matches: ["Electrician"], blurb: "Licensed sparkies for homes and small businesses.", icon: "⚡" },
+  { key: "painting", label: "Painting", matches: ["Painter"], blurb: "Interior, exterior and feature walls done right.", icon: "🎨" },
+  { key: "building", label: "Building & Carpentry", matches: ["Builder", "Carpenter", "Handyman"], blurb: "Renos, decks, fit-outs and the odd-job heroes.", icon: "🔨" },
+  { key: "garden", label: "Garden & Outdoor", matches: ["Landscaper", "Arborist", "Gardener", "Pool"], blurb: "Landscaping, tree care, lawns and pools.", icon: "🌿" },
+  { key: "cleaning", label: "Cleaning", matches: ["Cleaner", "Carpet Cleaner"], blurb: "Homes, end-of-lease, carpets and upholstery.", icon: "🧼" },
+  { key: "other", label: "Other Services", matches: [], blurb: "Locksmiths, removalists, pest control and more.", icon: "🛠️" },
 ];
 
 export function bucketForTrade(trade?: string): string {
