@@ -274,6 +274,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.9,
     phone: "0418 776 554",
     website: "https://example.com/headland-carpentry",
+    logoUrl: "https://images.unsplash.com/photo-1504148455328-c376907d081c?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=900&h=400&fit=crop",
   },
   {
     id: "fix-it-handy",
