@@ -116,7 +116,11 @@ const CategoryPage = () => {
   return (
     <main className="font-body bg-background text-foreground antialiased min-h-screen">
       <Header />
-      <CategoryMasthead category={category} count={scoped.length} />
+      <CategoryMasthead
+        category={category}
+        count={scoped.length}
+        sponsor={getCategorySponsor(category.slug)}
+      />
       <section className="container mx-auto py-8 sm:py-10">
         {showBucketIndex ? (
           <>
@@ -149,6 +153,10 @@ const CategoryPage = () => {
                   {activeBucket.blurb}
                 </p>
               </div>
+            )}
+
+            {activeBucket && getBucketSponsor(activeBucket.key) && (
+              <BucketSponsorAd sponsor={getBucketSponsor(activeBucket.key)!} />
             )}
 
             <div className="flex flex-wrap items-start justify-between gap-4">
