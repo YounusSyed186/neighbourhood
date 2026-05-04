@@ -190,6 +190,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.8,
     phone: "0422 887 110",
     offer: "$0 callout for locals (Mon–Fri)",
+    logoUrl: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=900&h=400&fit=crop",
   },
   {
     id: "drainmaster-eastside",
