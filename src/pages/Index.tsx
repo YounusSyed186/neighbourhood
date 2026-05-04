@@ -2,7 +2,6 @@ import { Header } from "@/components/nv/Header";
 import { Sections } from "@/components/nv/Sections";
 import { Magazine } from "@/components/nv/Magazine";
 import { SponsorStrip } from "@/components/nv/SponsorStrip";
-import { Magazine } from "@/components/nv/Magazine";
 import { Ollie } from "@/components/nv/Ollie";
 import { Featured } from "@/components/nv/Featured";
 import { Advertise } from "@/components/nv/Advertise";
