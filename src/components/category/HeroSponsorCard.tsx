@@ -10,7 +10,7 @@ export const HeroSponsorCard = ({ sponsor }: Props) => {
   return (
     <aside
       aria-label={`Sponsored by ${sponsor.name}`}
-      className="relative rounded-2xl border border-border bg-card p-5 shadow-sm"
+      className="relative rounded-2xl border border-border p-5 shadow-sm bg-red-400 px-[40px] py-[40px] pr-[40px]"
     >
       <span className="absolute top-3 right-3 text-[9px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
         Sponsor
