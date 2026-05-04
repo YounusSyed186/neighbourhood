@@ -58,19 +58,24 @@ export const ListingTable = ({ items, context }: Props) => {
           {items.map((item) => (
             <TableRow key={item.id}>
               <TableCell className="font-semibold">
-                <div className="flex items-center gap-2">
-                  {item.name}
-                  {item.tags?.includes("Kids") && (
-                    <Badge className="bg-nv-red/10 text-nv-red border-transparent hover:bg-nv-red/15">
-                      Kids
-                    </Badge>
-                  )}
+                <div className="flex items-start gap-3">
+                  <ListingLogo name={item.name} logoUrl={item.logoUrl} size="sm" />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      {item.name}
+                      {item.tags?.includes("Kids") && (
+                        <Badge className="bg-nv-red/10 text-nv-red border-transparent hover:bg-nv-red/15">
+                          Kids
+                        </Badge>
+                      )}
+                    </div>
+                    {item.description && (
+                      <p className="text-xs text-muted-foreground font-normal mt-0.5 line-clamp-1">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
                 </div>
-                {item.description && (
-                  <p className="text-xs text-muted-foreground font-normal mt-0.5 line-clamp-1">
-                    {item.description}
-                  </p>
-                )}
               </TableCell>
               <TableCell className="text-muted-foreground">{item.suburb}</TableCell>
               <TableCell className="text-sm">{detailFor(item, context)}</TableCell>
