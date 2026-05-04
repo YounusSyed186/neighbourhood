@@ -29,42 +29,64 @@ export const ListingCard = ({ item, context }: Props) => {
   const isKids = item.tags?.includes("Kids");
 
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-nv-red/40 hover:shadow-tile">
-      {/* Header row */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            {item.categories.map((c) => (
-              <span
-                key={c}
-                className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
-                  c === context ? "text-nv-red" : "text-muted-foreground"
-                }`}
-              >
-                {c}
-              </span>
-            ))}
-            {isKids && (
-              <Badge className="bg-nv-red/10 text-nv-red border-transparent hover:bg-nv-red/15">
-                Kids
-              </Badge>
-            )}
-          </div>
-          <h3 className="font-display text-2xl tracking-tight leading-tight">
-            {item.name}
-          </h3>
-          <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
-            <MapPin className="h-3 w-3" />
-            {item.suburb}
-          </p>
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-nv-red/40 hover:shadow-tile">
+      {/* Optional cover image */}
+      {item.imageUrl && (
+        <div className="relative -mb-6 h-36 w-full overflow-hidden bg-muted">
+          <img
+            src={item.imageUrl}
+            alt={`${item.name} cover`}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent" />
         </div>
-        {item.rating && (
-          <div className="flex shrink-0 items-center gap-1 rounded-full bg-nv-ink/5 px-2.5 py-1 text-xs font-semibold">
-            <Star className="h-3 w-3 fill-nv-red text-nv-red" />
-            {item.rating.toFixed(1)}
+      )}
+
+      <div className="flex flex-col p-6">
+        {/* Header row */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            <ListingLogo
+              name={item.name}
+              logoUrl={item.logoUrl}
+              size="md"
+              className={item.imageUrl ? "-mt-10 ring-2 ring-card shadow-sm" : ""}
+            />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2 mb-1">
+                {item.categories.map((c) => (
+                  <span
+                    key={c}
+                    className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
+                      c === context ? "text-nv-red" : "text-muted-foreground"
+                    }`}
+                  >
+                    {c}
+                  </span>
+                ))}
+                {isKids && (
+                  <Badge className="bg-nv-red/10 text-nv-red border-transparent hover:bg-nv-red/15">
+                    Kids
+                  </Badge>
+                )}
+              </div>
+              <h3 className="font-display text-2xl tracking-tight leading-tight">
+                {item.name}
+              </h3>
+              <p className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground">
+                <MapPin className="h-3 w-3" />
+                {item.suburb}
+              </p>
+            </div>
           </div>
-        )}
-      </div>
+          {item.rating && (
+            <div className="flex shrink-0 items-center gap-1 rounded-full bg-nv-ink/5 px-2.5 py-1 text-xs font-semibold">
+              <Star className="h-3 w-3 fill-nv-red text-nv-red" />
+              {item.rating.toFixed(1)}
+            </div>
+          )}
+        </div>
 
       {item.description && (
         <p className="mt-3 text-sm text-muted-foreground text-pretty">{item.description}</p>
