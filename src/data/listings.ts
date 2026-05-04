@@ -214,6 +214,8 @@ export const LISTINGS: ListingItem[] = [
     rating: 4.9,
     phone: "0412 345 678",
     website: "https://example.com/headland-electric",
+    logoUrl: "https://images.unsplash.com/photo-1521791136064-7986c2920216?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&h=400&fit=crop",
   },
   {
     id: "sparks-coastal",
