@@ -22,7 +22,7 @@ export const BucketSponsorAd = ({ sponsor }: Props) => {
             />
           </div>
         )}
-        <div className="sm:col-span-3 p-6 sm:p-8 flex flex-col justify-center">
+        <div className="sm:col-span-3 p-6 sm:p-8 flex flex-col justify-center bg-inherit border border-nv-red shadow">
           <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-muted-foreground">
             Sponsored
           </span>
