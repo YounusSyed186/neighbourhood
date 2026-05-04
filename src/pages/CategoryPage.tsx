@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/nv/Header";
 import { Footer } from "@/components/nv/Footer";
 import { CATEGORIES, type CategorySlug } from "@/data/categories";
@@ -10,6 +11,7 @@ import { ListingCard } from "@/components/category/ListingCard";
 import { ListingTable } from "@/components/category/ListingTable";
 import { InlineAdvertiseBanner } from "@/components/category/InlineAdvertiseBanner";
 import { ViewToggle, type ViewMode } from "@/components/category/ViewToggle";
+import { TradeBuckets } from "@/components/category/TradeBuckets";
 import NotFound from "./NotFound";
 
 // Number of cards per row at the lg breakpoint (matches grid-cols-3)
