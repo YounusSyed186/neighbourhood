@@ -201,6 +201,7 @@ export const ListingCard = ({ item, context }: Props) => {
           </span>
         )}
       </div>
+      </div>
     </article>
   );
 };
