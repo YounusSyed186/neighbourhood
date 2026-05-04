@@ -10,60 +10,60 @@
 
 @layer base {
   :root {
-    /* Core palette — Neighbourhood Voice magazine brand */
-    --background: 30 25% 96%;          /* off-white paper */
-    --foreground: 0 0% 10%;            /* near-black ink */
+    /* Core palette — Neighbourhood Voice (light) — bold magazine red on warm paper */
+    --background: 28 62% 96%;          /* nv-page #FBF4EE */
+    --foreground: 0 0% 10%;            /* nv-ink #1A1A1A */
 
-    --card: 0 0% 100%;
+    --card: 0 0% 100%;                 /* white card */
     --card-foreground: 0 0% 10%;
 
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 10%;
 
-    --primary: 358 52% 36%;            /* muted magazine red */
-    --primary-foreground: 30 25% 96%;
+    --primary: 358 80% 44%;            /* nv-red #C8161D */
+    --primary-foreground: 22 100% 98%; /* nv-paper */
 
-    --secondary: 30 18% 92%;
+    --secondary: 20 83% 91%;           /* nv-blush #FBE1D4 */
     --secondary-foreground: 0 0% 10%;
 
-    --muted: 30 15% 90%;
-    --muted-foreground: 0 0% 38%;
+    --muted: 28 40% 92%;
+    --muted-foreground: 0 0% 30%;
 
-    --accent: 358 52% 36%;             /* muted red accent */
-    --accent-foreground: 30 25% 96%;
+    --accent: 358 80% 44%;             /* bold red accent */
+    --accent-foreground: 22 100% 98%;
 
-    /* Brand tokens — toned down, refined burgundy */
-    --nv-red: 358 52% 36%;             /* muted magazine red (on light) */
-    --nv-red-deep: 358 58% 26%;        /* deeper burgundy (top banner) */
-    --nv-red-soft: 358 45% 93%;        /* soft tint */
-    --nv-red-bright: 358 55% 52%;      /* slightly brighter for dark bg */
-    --nv-ink: 0 0% 10%;                /* black headline ink */
-    --nv-paper: 30 25% 96%;            /* off-white */
-    --nv-cream: 30 30% 94%;            /* warm cream */
+    /* Brand tokens */
+    --nv-red: 358 80% 44%;             /* #C8161D */
+    --nv-red-deep: 357 82% 31%;        /* #8E0E14 */
+    --nv-red-soft: 20 83% 91%;         /* blush #FBE1D4 */
+    --nv-red-bright: 358 100% 61%;     /* #FF3A41 — for dark bg overlays */
+    --nv-ink: 0 0% 10%;                /* #1A1A1A */
+    --nv-paper: 22 100% 98%;           /* #FFF8F4 */
+    --nv-cream: 22 100% 98%;           /* warm cream */
 
     /* Legacy aliases — keep names so existing code compiles, retuned to brand */
-    --terracotta: 358 52% 36%;
-    --terracotta-soft: 358 45% 93%;
+    --terracotta: 358 80% 44%;
+    --terracotta-soft: 20 83% 91%;
     --eucalyptus: 0 0% 10%;
-    --eucalyptus-soft: 30 18% 88%;
-    --ochre: 358 58% 26%;
+    --eucalyptus-soft: 28 40% 92%;
+    --ochre: 357 82% 31%;
     --jacaranda: 0 0% 18%;
     --ink: 0 0% 10%;
-    --paper: 30 25% 96%;
+    --paper: 22 100% 98%;
 
-    --destructive: 0 65% 42%;
-    --destructive-foreground: 30 25% 96%;
+    --destructive: 358 80% 44%;
+    --destructive-foreground: 22 100% 98%;
 
-    --border: 30 15% 84%;
-    --input: 30 15% 84%;
-    --ring: 358 52% 36%;
+    --border: 28 25% 86%;
+    --input: 28 25% 86%;
+    --ring: 358 80% 44%;
 
     --radius: 0.75rem;
 
     /* Gradients */
-    --gradient-warm: linear-gradient(135deg, hsl(358 58% 26%) 0%, hsl(358 52% 42%) 100%);
-    --gradient-dusk: linear-gradient(160deg, hsl(0 0% 10%) 0%, hsl(358 55% 22%) 100%);
-    --gradient-paper: linear-gradient(180deg, hsl(30 25% 96%) 0%, hsl(30 20% 90%) 100%);
+    --gradient-warm: linear-gradient(160deg, hsl(20 60% 75%) 0%, hsl(358 80% 44%) 60%, hsl(0 86% 26%) 100%);
+    --gradient-dusk: linear-gradient(160deg, hsl(0 0% 10%) 0%, hsl(358 82% 22%) 100%);
+    --gradient-paper: linear-gradient(180deg, hsl(22 100% 98%) 0%, hsl(28 62% 96%) 100%);
 
     /* Shadows */
     --shadow-soft: 0 4px 20px -8px hsl(0 0% 10% / 0.12);
@@ -84,23 +84,35 @@
   }
 
   .dark {
-    --background: 0 0% 8%;
-    --foreground: 30 25% 96%;
-    --card: 0 0% 11%;
-    --card-foreground: 30 25% 96%;
-    --popover: 0 0% 11%;
-    --popover-foreground: 30 25% 96%;
-    --primary: 358 55% 48%;
-    --primary-foreground: 0 0% 8%;
-    --secondary: 0 0% 16%;
-    --secondary-foreground: 30 25% 96%;
-    --muted: 0 0% 16%;
-    --muted-foreground: 30 15% 70%;
-    --accent: 358 55% 48%;
-    --accent-foreground: 0 0% 8%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 358 55% 48%;
+    --background: 240 8% 5%;           /* nv-page #0B0B0D */
+    --foreground: 27 35% 94%;          /* nv-ink-on-dark #F5EFEA */
+    --card: 240 8% 9%;                 /* #16161A */
+    --card-foreground: 27 35% 94%;
+    --popover: 240 9% 9%;
+    --popover-foreground: 27 35% 94%;
+    --primary: 358 100% 61%;           /* #FF3A41 */
+    --primary-foreground: 240 17% 2%;
+    --secondary: 240 7% 12%;           /* #1C1C20 */
+    --secondary-foreground: 27 35% 94%;
+    --muted: 240 7% 12%;
+    --muted-foreground: 27 15% 72%;
+    --accent: 358 100% 61%;
+    --accent-foreground: 240 17% 2%;
+
+    --nv-red: 358 100% 61%;            /* #FF3A41 */
+    --nv-red-deep: 358 79% 39%;        /* #B0151B */
+    --nv-red-soft: 358 50% 18%;
+    --nv-red-bright: 358 100% 71%;     /* #FF6A6F */
+    --nv-ink: 240 17% 2%;              /* deepest dark for footers */
+    --nv-paper: 27 35% 94%;            /* light cream */
+    --nv-cream: 27 35% 94%;
+
+    --destructive: 358 100% 61%;
+    --destructive-foreground: 240 17% 2%;
+
+    --border: 27 10% 18%;
+    --input: 27 10% 18%;
+    --ring: 358 100% 61%;
   }
 }
 
