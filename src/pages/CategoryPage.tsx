@@ -12,6 +12,8 @@ import { ListingTable } from "@/components/category/ListingTable";
 import { InlineAdvertiseBanner } from "@/components/category/InlineAdvertiseBanner";
 import { ViewToggle, type ViewMode } from "@/components/category/ViewToggle";
 import { TradeBuckets } from "@/components/category/TradeBuckets";
+import { BucketSponsorAd } from "@/components/category/BucketSponsorAd";
+import { getCategorySponsor, getBucketSponsor } from "@/data/sponsors";
 import NotFound from "./NotFound";
 
 // Number of cards per row at the lg breakpoint (matches grid-cols-3)
