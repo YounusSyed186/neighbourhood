@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Sponsor } from "@/data/sponsors";
-import { ListingLogo } from "./ListingLogo";
+import { ListingLogo } from "@/components/category/ListingLogo";
 
 interface Props {
   sponsor: Sponsor;

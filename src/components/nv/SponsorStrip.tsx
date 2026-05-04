@@ -1,5 +1,6 @@
 import { HOMEPAGE_SPONSORS } from "@/data/sponsors";
 
+
 export const SponsorStrip = () => {
   // Duplicate list so the marquee loop is seamless
   const loop = [...HOMEPAGE_SPONSORS, ...HOMEPAGE_SPONSORS];
