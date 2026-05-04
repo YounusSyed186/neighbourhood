@@ -310,6 +310,8 @@ export const LISTINGS: ListingItem[] = [
     trade: "Landscaper",
     rating: 4.8,
     phone: "0414 553 221",
+    logoUrl: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=240&h=240&fit=crop",
+    imageUrl: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=900&h=400&fit=crop",
   },
   {
     id: "tree-team-east",
