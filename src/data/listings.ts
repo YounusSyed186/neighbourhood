@@ -344,6 +344,7 @@ export const LISTINGS: ListingItem[] = [
     trade: "Cleaner",
     rating: 4.6,
     phone: "0432 887 221",
+    logoUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=240&h=240&fit=crop",
   },
   {
     id: "fresh-step-carpets",
