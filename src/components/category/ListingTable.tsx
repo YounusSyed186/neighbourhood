@@ -41,6 +41,7 @@ const detailFor = (item: ListingItem, ctx: CategorySlug): string => {
 };
 
 export const ListingTable = ({ items, context }: Props) => {
+  const isTradies = context === "tradies";
   return (
     <div className="rounded-2xl border border-border overflow-hidden bg-card">
       <Table>
@@ -49,6 +50,7 @@ export const ListingTable = ({ items, context }: Props) => {
             <TableHead>Name</TableHead>
             <TableHead>Suburb</TableHead>
             <TableHead>Details</TableHead>
+            {isTradies && <TableHead>Pricing</TableHead>}
             <TableHead>Offer</TableHead>
             <TableHead className="text-right">Rating</TableHead>
             <TableHead className="text-right">Link</TableHead>
