@@ -118,10 +118,17 @@ export const ListingTable = ({ items, context }: Props) => {
               </TableCell>
               <TableCell className="text-right">
                 {item.rating ? (
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold">
-                    <Star className="h-3 w-3 fill-nv-red text-nv-red" />
-                    {item.rating.toFixed(1)}
-                  </span>
+                  <div className="inline-flex flex-col items-end gap-0.5">
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold">
+                      <Star className="h-3 w-3 fill-nv-red text-nv-red" />
+                      {item.rating.toFixed(1)}
+                    </span>
+                    {item.googleReviewCount != null && (
+                      <span className="text-[10px] text-muted-foreground">
+                        {item.googleReviewCount} Google
+                      </span>
+                    )}
+                  </div>
                 ) : (
                   <span className="text-muted-foreground">—</span>
                 )}
