@@ -17,11 +17,7 @@ const categoryIcon: Record<SectionCategory, LucideIcon> = {
   Business: Store,
 };
 
-type Props = {
-  onJump: (id: string) => void;
-};
-
-export const ContentsGrid = ({ onJump }: Props) => {
+export const ContentsGrid = () => {
   return (
     <section id="contents" className="bg-nv-paper text-nv-ink">
       <div className="container mx-auto py-20 sm:py-24">
@@ -33,49 +29,62 @@ export const ContentsGrid = ({ onJump }: Props) => {
             </h2>
           </div>
           <p className="hidden sm:block text-sm text-nv-ink/60 max-w-xs text-right">
-            Tap any card to jump to that story. {sections.length} pieces in this issue.
+            Tap any card to read the story. {sections.length} pieces in this issue.
           </p>
         </div>
 
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {sections.map((s) => (
-            <li key={s.id}>
-              <button
-                type="button"
-                onClick={() => onJump(s.id)}
-                className="group relative w-full text-left bg-white border border-nv-ink/10 hover:border-nv-red-bright/60 hover:-translate-y-0.5 transition-all duration-300 p-6 h-full flex flex-col"
-              >
-                <span
-                  aria-hidden
-                  className="absolute left-0 top-0 bottom-0 w-1 bg-nv-red-bright scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300"
-                />
-                <div className="flex items-center justify-between gap-3">
+          {sections.map((s) => {
+            const Icon = categoryIcon[s.category];
+            return (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  className="group relative w-full text-left bg-white border border-nv-ink/10 hover:border-nv-red-bright/60 hover:-translate-y-0.5 transition-all duration-300 h-full flex flex-col overflow-hidden"
+                >
                   <span
-                    className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] ${categoryColor[s.category]}`}
-                  >
-                    {(() => {
-                      const Icon = categoryIcon[s.category];
-                      return <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />;
-                    })()}
-                    {s.category}
-                  </span>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-nv-ink/40">
-                    {String(s.number).padStart(2, "0")} · p.{s.page}
-                  </span>
-                </div>
+                    aria-hidden
+                    className="absolute left-0 top-0 bottom-0 w-1 bg-nv-red-bright scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300 z-10"
+                  />
+                  {s.image && (
+                    <div className="relative w-full aspect-[16/9] overflow-hidden bg-nv-ink/5">
+                      <img
+                        src={s.image}
+                        alt={s.title}
+                        loading="lazy"
+                        width={800}
+                        height={450}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] ${categoryColor[s.category]}`}
+                      >
+                        <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />
+                        {s.category}
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-nv-ink/40">
+                        {String(s.number).padStart(2, "0")} · p.{s.page}
+                      </span>
+                    </div>
 
-                <h3 className="mt-4 font-display text-xl sm:text-2xl tracking-tight leading-[1.1] text-nv-ink">
-                  {s.title}
-                </h3>
-                <p className="mt-3 text-sm text-nv-ink/70 text-pretty flex-1">{s.blurb}</p>
+                    <h3 className="mt-4 font-display text-xl sm:text-2xl tracking-tight leading-[1.1] text-nv-ink">
+                      {s.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-nv-ink/70 text-pretty flex-1">{s.blurb}</p>
 
-                <div className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-nv-ink/60 group-hover:text-nv-red-bright transition-colors">
-                  Read story
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </div>
-              </button>
-            </li>
-          ))}
+                    <div className="mt-5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-nv-ink/60 group-hover:text-nv-red-bright transition-colors">
+                      Read story
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -1,3 +1,12 @@
+import toddlersImg from "@/assets/mag/toddlers.jpg";
+import vividImg from "@/assets/mag/vivid.jpg";
+import eventsImg from "@/assets/mag/events.jpg";
+import foodImg from "@/assets/mag/food.jpg";
+import communityImg from "@/assets/mag/community.jpg";
+import propertyImg from "@/assets/mag/property.jpg";
+import businessImg from "@/assets/mag/business.jpg";
+import bakerImg from "@/assets/mag/baker.jpg";
+
 export type SectionCategory = "Events" | "Food" | "Community" | "Property" | "Business";
 
 export type MagazineSection = {
@@ -7,6 +16,7 @@ export type MagazineSection = {
   title: string;
   blurb: string;
   page: number;
+  image?: string;
 };
 
 export const mayEdition = {
@@ -28,6 +38,7 @@ export const sections: MagazineSection[] = [
     title: "Toddler Activities Guide — May",
     blurb: "Storytime, rhymes and play sessions across local libraries and reserves.",
     page: 3,
+    image: toddlersImg,
   },
   {
     id: "vivid-sydney-kids",
@@ -36,6 +47,7 @@ export const sections: MagazineSection[] = [
     title: "Vivid Sydney 2026 — Kids Picks",
     blurb: "The family-friendly highlights of this year's Vivid program.",
     page: 6,
+    image: vividImg,
   },
   {
     id: "mothers-events",
@@ -44,6 +56,7 @@ export const sections: MagazineSection[] = [
     title: "May Mother's Events Guide",
     blurb: "High teas, workshops and gatherings to celebrate the mums in our lives.",
     page: 7,
+    image: eventsImg,
   },
   {
     id: "mothers-day-dining",
@@ -52,6 +65,7 @@ export const sections: MagazineSection[] = [
     title: "Mother's Day Dining Offers",
     blurb: "Local restaurant menus, set lunches and bookings worth grabbing early.",
     page: 8,
+    image: foodImg,
   },
   {
     id: "weekly-lunch-special",
@@ -68,6 +82,7 @@ export const sections: MagazineSection[] = [
     title: "Local Food Guide — Little Bay",
     blurb: "From Little Henry to neighbourhood favourites — where to eat this month.",
     page: 10,
+    image: foodImg,
   },
   {
     id: "man-behind-the-oven",
@@ -76,6 +91,7 @@ export const sections: MagazineSection[] = [
     title: "The Man Behind the Oven",
     blurb: "A community spotlight on a much-loved local baker.",
     page: 11,
+    image: bakerImg,
   },
   {
     id: "local-markets-guide",
@@ -84,6 +100,7 @@ export const sections: MagazineSection[] = [
     title: "Local Markets Guide",
     blurb: "Weekend markets, weeknight food trucks and growers' stalls within reach.",
     page: 14,
+    image: communityImg,
   },
   {
     id: "little-bay-market",
@@ -92,6 +109,7 @@ export const sections: MagazineSection[] = [
     title: "Little Bay Market Spotlight",
     blurb: "Inside the new Little Bay market — stallholders, hours and what to try.",
     page: 15,
+    image: communityImg,
   },
   {
     id: "young-entrepreneur",
@@ -100,6 +118,7 @@ export const sections: MagazineSection[] = [
     title: "Young Entrepreneur Turns Bin Cleaning Into a Business",
     blurb: "Meet Dylan, the 12-year-old cleaning up the neighbourhood — one bin at a time.",
     page: 16,
+    image: businessImg,
   },
   {
     id: "tradies-cleaners",
@@ -116,6 +135,7 @@ export const sections: MagazineSection[] = [
     title: "Recent Property Sales",
     blurb: "What sold this month, by suburb, agent and agency.",
     page: 20,
+    image: propertyImg,
   },
   {
     id: "top-sales-by-agent",
@@ -124,6 +144,7 @@ export const sections: MagazineSection[] = [
     title: "Top Sales by Agent",
     blurb: "The agents moving the most stock across our patch.",
     page: 22,
+    image: propertyImg,
   },
   {
     id: "property-market-activity",
@@ -132,6 +153,7 @@ export const sections: MagazineSection[] = [
     title: "Property Market Activity",
     blurb: "A snapshot of listings, days on market and buyer demand.",
     page: 23,
+    image: propertyImg,
   },
   {
     id: "top-sales-by-agency",
@@ -148,5 +170,6 @@ export const sections: MagazineSection[] = [
     title: "Free Business Advertise",
     blurb: "How local businesses can feature in next month's edition — for free.",
     page: 25,
+    image: businessImg,
   },
 ];

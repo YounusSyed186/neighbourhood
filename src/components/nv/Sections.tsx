@@ -27,8 +27,8 @@ const services: Tile[] = [
 const discovery: Tile[] = [
   { slug: "events", name: "NV Events", tag: "What's on", desc: "Family, kids and citywide highlights — all on one calendar.", icon: CalendarDays, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
   { slug: "markets", name: "NV Markets", tag: "Weekends", desc: "Farmers, artisan and night markets across Sydney.", icon: Tent, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
-  { slug: "playgrounds", name: "NV Playgrounds", tag: "Outdoors", desc: "Parks, playgrounds and family spots worth the trip.", icon: TreePine, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { slug: "deals", name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
+  { slug: "deals", name: "NV Deals", tag: "Save", desc: "Coupons, vouchers and limited-quantity local offers.", icon: Tag, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
+  { slug: "playgrounds", name: "NV Playgrounds", tag: "Outdoors", desc: "Parks, playgrounds and family spots worth the trip.", icon: TreePine, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
 ];
 
 const TileCard = ({ t }: { t: Tile }) => {
