@@ -17,6 +17,8 @@ export interface ListingItem {
   cuisine?: string;
   priceRange?: string;
   rating?: number;
+  googleReviewCount?: number; // number of Google reviews
+  priceTransparency?: string; // e.g. "Upfront pricing", "Fixed quotes", "Free quotes"
   trade?: string;
   classType?: string;
   ageRange?: string;
