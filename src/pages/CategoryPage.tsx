@@ -7,27 +7,31 @@ import { CATEGORIES, type CategorySlug } from "@/data/categories";
 import { listingsForCategory, TRADE_BUCKETS, bucketForTrade, type ListingItem } from "@/data/listings";
 import { CategoryMasthead } from "@/components/category/CategoryMasthead";
 import { CategoryFilters } from "@/components/category/CategoryFilters";
+import { PropertyFilters, type PropertyStatusFilter } from "@/components/category/PropertyFilters";
 import { ListingCard } from "@/components/category/ListingCard";
 import { ListingTable } from "@/components/category/ListingTable";
 import { InlineAdvertiseBanner } from "@/components/category/InlineAdvertiseBanner";
+import { InlineAdCard } from "@/components/category/InlineAdCard";
 import { ViewToggle, type ViewMode } from "@/components/category/ViewToggle";
 import { TradeBuckets } from "@/components/category/TradeBuckets";
 import { BucketSponsorAd } from "@/components/category/BucketSponsorAd";
 import { getCategorySponsor, getBucketSponsor } from "@/data/sponsors";
 import NotFound from "./NotFound";
 
-// Number of cards per row at the lg breakpoint (matches grid-cols-3)
 const CARDS_PER_ROW = 3;
 const BANNER_AFTER_ROWS = 2;
+const PROPERTY_AD_AT = 5; // 6th card
 
 const Grid = ({
   items,
   context,
   withBanner = true,
+  adAt = -1,
 }: {
   items: ListingItem[];
   context: CategorySlug;
   withBanner?: boolean;
+  adAt?: number;
 }) => {
   if (items.length === 0) {
     return (
@@ -38,29 +42,54 @@ const Grid = ({
   }
 
   const splitAt = CARDS_PER_ROW * BANNER_AFTER_ROWS;
-  const showInlineBanner =
-    withBanner && items.length > splitAt;
+  const showInlineBanner = withBanner && items.length > splitAt;
   const first = showInlineBanner ? items.slice(0, splitAt) : items;
   const rest = showInlineBanner ? items.slice(splitAt) : [];
+
+  const renderCards = (list: ListingItem[], offset: number) =>
+    list.map((item, i) => {
+      const globalIdx = offset + i;
+      // Place ad before this index
+      if (adAt >= 0 && globalIdx === adAt) {
+        return (
+          <>
+            <InlineAdCard key="ad-card" />
+            <ListingCard key={item.id} item={item} context={context} />
+          </>
+        );
+      }
+      return <ListingCard key={item.id} item={item} context={context} />;
+    });
+
+  // If ad position is beyond items length, append it
+  const appendAd = adAt >= 0 && adAt >= items.length;
 
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {first.map((item) => (
-          <ListingCard key={item.id} item={item} context={context} />
-        ))}
+        {renderCards(first, 0)}
+        {appendAd && rest.length === 0 && <InlineAdCard key="ad-card" />}
       </div>
       {showInlineBanner && <InlineAdvertiseBanner />}
       {rest.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {rest.map((item) => (
-            <ListingCard key={item.id} item={item} context={context} />
-          ))}
+          {renderCards(rest, splitAt)}
+          {appendAd && <InlineAdCard key="ad-card" />}
         </div>
       )}
       {withBanner && !showInlineBanner && <InlineAdvertiseBanner />}
     </>
   );
+};
+
+const parsePrice = (p?: string): number | null => {
+  if (!p) return null;
+  const m = p.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(m|k)?/i);
+  if (!m) return null;
+  let n = parseFloat(m[1]);
+  if (m[2]?.toLowerCase() === "m") n *= 1_000_000;
+  else if (m[2]?.toLowerCase() === "k") n *= 1_000;
+  return n;
 };
 
 const CategoryPage = () => {
@@ -73,10 +102,10 @@ const CategoryPage = () => {
   );
 
   const isTradies = category && category.slug === "tradies";
+  const isProperty = category && category.slug === "property";
   const activeBucket = isTradies && bucket ? TRADE_BUCKETS.find((b) => b.key === bucket) : null;
   const showBucketIndex = isTradies && !bucket;
 
-  // For tradie sub-pages, narrow the listing pool to that bucket
   const scoped = useMemo(() => {
     if (activeBucket) return all.filter((l) => bucketForTrade(l.trade) === activeBucket.key);
     return all;
@@ -92,6 +121,13 @@ const CategoryPage = () => {
   const [kidsOnly, setKidsOnly] = useState(false);
   const [view, setView] = useState<ViewMode>("grid");
 
+  // Property filters
+  const [propStatus, setPropStatus] = useState<PropertyStatusFilter>("all");
+  const [propBeds, setPropBeds] = useState<number | null>(null);
+  const [propBaths, setPropBaths] = useState<number | null>(null);
+  const [priceMin, setPriceMin] = useState("");
+  const [priceMax, setPriceMax] = useState("");
+
   useEffect(() => {
     if (!category) return;
     const subTitle = activeBucket ? ` · ${activeBucket.label}` : "";
@@ -102,6 +138,11 @@ const CategoryPage = () => {
     setActiveSuburb(null);
     setKidsOnly(false);
     setView("grid");
+    setPropStatus("all");
+    setPropBeds(null);
+    setPropBaths(null);
+    setPriceMin("");
+    setPriceMax("");
   }, [category, activeBucket]);
 
   if (!category) return <NotFound />;
@@ -110,6 +151,14 @@ const CategoryPage = () => {
   const filtered = scoped.filter((l) => {
     if (activeSuburb && l.suburb !== activeSuburb) return false;
     if (kidsOnly && !l.tags?.includes("Kids")) return false;
+    if (isProperty) {
+      if (propStatus !== "all" && l.propertyStatus !== propStatus) return false;
+      if (propBeds != null && (l.bedrooms ?? 0) < propBeds) return false;
+      if (propBaths != null && (l.bathrooms ?? 0) < propBaths) return false;
+      const n = parsePrice(l.price);
+      if (priceMin && (n ?? 0) < Number(priceMin)) return false;
+      if (priceMax && (n ?? Infinity) > Number(priceMax)) return false;
+    }
     return true;
   });
 
@@ -173,17 +222,36 @@ const CategoryPage = () => {
               </div>
             </div>
 
+            {isProperty && (
+              <PropertyFilters
+                status={propStatus}
+                onStatusChange={setPropStatus}
+                beds={propBeds}
+                onBedsChange={setPropBeds}
+                baths={propBaths}
+                onBathsChange={setPropBaths}
+                priceMin={priceMin}
+                priceMax={priceMax}
+                onPriceMinChange={setPriceMin}
+                onPriceMaxChange={setPriceMax}
+              />
+            )}
+
             {filtered.length === 0 ? (
               <p className="py-16 text-center text-muted-foreground">
                 No listings yet — check back soon.
               </p>
             ) : view === "table" ? (
               <>
-                <ListingTable items={filtered} context={category.slug} />
+                <ListingTable items={filtered} context={category.slug} showAdRow={isProperty} />
                 <InlineAdvertiseBanner />
               </>
             ) : (
-              <Grid items={filtered} context={category.slug} />
+              <Grid
+                items={filtered}
+                context={category.slug}
+                adAt={isProperty ? PROPERTY_AD_AT : -1}
+              />
             )}
           </>
         )}
