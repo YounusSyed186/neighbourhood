@@ -1,11 +1,14 @@
+import { useState } from "react";
 import {
-  MapPin, Phone, Globe, Mail, Instagram, Star, Tag, Calendar, Bed, Bath, Download, BadgeCheck,
+  MapPin, Phone, Globe, Mail, Instagram, Star, Tag, Calendar, Bed, Bath, Download, BadgeCheck, Pencil,
 } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import { Badge } from "@/components/ui/badge";
+
 import { ListingLogo } from "./ListingLogo";
 import { LatestReviewPopover } from "./LatestReviewPopover";
+import { UpdatePriceModal } from "./UpdatePriceModal";
 
 interface Props {
   item: ListingItem;
@@ -33,12 +36,14 @@ const ContactLink = ({
 );
 
 export const ListingCard = ({ item, context }: Props) => {
+  const [updateOpen, setUpdateOpen] = useState(false);
   const isDealContext = context === "deals";
   const isPropertyContext = context === "property";
   const isEventContext = context === "events" || context === "markets";
   const isTradieContext = context === "tradies";
   const isEatsContext = context === "eats";
   const isKids = item.tags?.includes("Kids");
+  
 
   const showPricingZone =
     isTradieContext ||
@@ -47,6 +52,7 @@ export const ListingCard = ({ item, context }: Props) => {
     (isEatsContext && !!item.priceRange);
 
   return (
+    <>
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-nv-red/40 hover:shadow-tile">
       {/* Media zone */}
       {item.imageUrl ? (
@@ -179,7 +185,17 @@ export const ListingCard = ({ item, context }: Props) => {
                   {item.propertyStatus}
                 </span>
               )}
-              {item.price && <span className="font-semibold">{item.price}</span>}
+              {item.price ? (
+                <span className="font-semibold">{item.price}</span>
+              ) : isPropertyContext ? (
+                <button
+                  type="button"
+                  onClick={() => setUpdateOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-full border border-dashed border-nv-red/50 px-2 py-0.5 text-[11px] font-semibold text-nv-red hover:bg-nv-red hover:text-nv-paper transition-colors"
+                >
+                  <Pencil className="h-3 w-3" /> Add price
+                </button>
+              ) : null}
               {item.bedrooms != null && (
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
                   <Bed className="h-3.5 w-3.5" /> {item.bedrooms}
@@ -321,5 +337,9 @@ export const ListingCard = ({ item, context }: Props) => {
         </div>
       </div>
     </article>
+    {isPropertyContext && (
+      <UpdatePriceModal listing={item} open={updateOpen} onOpenChange={setUpdateOpen} />
+    )}
+    </>
   );
 };

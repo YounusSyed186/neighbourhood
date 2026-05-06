@@ -83,22 +83,22 @@ export const Sections = () => {
         <div className="mb-16">
           <div className="flex items-baseline gap-3 mb-6">
             <span className="h-px flex-1 bg-border" />
-            <span className="font-script text-2xl text-nv-red">Services</span>
+            <span className="font-script text-2xl text-nv-red">Discovery</span>
             <span className="h-px flex-1 bg-border" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {services.map((t) => <TileCard key={t.slug} t={t} />)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {discovery.map((t) => <TileCard key={t.slug} t={t} />)}
           </div>
         </div>
 
         <div>
           <div className="flex items-baseline gap-3 mb-6">
             <span className="h-px flex-1 bg-border" />
-            <span className="font-script text-2xl text-nv-red">Discovery</span>
+            <span className="font-script text-2xl text-nv-red">Services</span>
             <span className="h-px flex-1 bg-border" />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {discovery.map((t) => <TileCard key={t.slug} t={t} />)}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {services.map((t) => <TileCard key={t.slug} t={t} />)}
           </div>
         </div>
       </div>

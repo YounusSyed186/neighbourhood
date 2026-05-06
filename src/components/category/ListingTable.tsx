@@ -1,5 +1,5 @@
-import { Fragment } from "react";
-import { Download, ExternalLink, Star, Tag, BadgeCheck, Bed, Bath } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Download, ExternalLink, Star, Tag, BadgeCheck, Bed, Bath, Pencil } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import {
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { ListingLogo } from "./ListingLogo";
 import { LatestReviewPopover } from "./LatestReviewPopover";
 import { InlineAdTableRow } from "./InlineAdCard";
+import { UpdatePriceModal } from "./UpdatePriceModal";
 
 interface Props {
   items: ListingItem[];
@@ -56,11 +57,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
   const isTradies = context === "tradies";
   const isProperty = context === "property";
   const isEvents = context === "events" || context === "markets";
+  const [updateListing, setUpdateListing] = useState<ListingItem | null>(null);
 
   const adIndex = showAdRow ? Math.min(5, items.length) : -1;
   const totalCols = isProperty ? 8 : isEvents ? 7 : isTradies ? 7 : 6;
 
   return (
+    <>
     <div className="rounded-2xl border border-border overflow-hidden bg-card">
       <Table>
         <TableHeader>
@@ -122,7 +125,19 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                 {isProperty ? (
                   <>
                     <TableCell><StatusPill status={item.propertyStatus} /></TableCell>
-                    <TableCell className="font-semibold">{item.price ?? "—"}</TableCell>
+                    <TableCell className="font-semibold">
+                      {item.price ? (
+                        item.price
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setUpdateListing(item)}
+                          className="inline-flex items-center gap-1 rounded-full border border-dashed border-nv-red/50 px-2 py-0.5 text-[11px] font-semibold text-nv-red hover:bg-nv-red hover:text-nv-paper transition-colors"
+                        >
+                          <Pencil className="h-3 w-3" /> Update info
+                        </button>
+                      )}
+                    </TableCell>
                     <TableCell className="text-sm text-muted-foreground">
                       <span className="inline-flex items-center gap-3">
                         {item.bedrooms != null && (
@@ -247,5 +262,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
         </TableBody>
       </Table>
     </div>
+    {isProperty && (
+      <UpdatePriceModal
+        listing={updateListing}
+        open={!!updateListing}
+        onOpenChange={(o) => !o && setUpdateListing(null)}
+      />
+    )}
+    </>
   );
 };
