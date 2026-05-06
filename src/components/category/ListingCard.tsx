@@ -92,12 +92,26 @@ export const ListingCard = ({ item, context }: Props) => {
             </div>
           </div>
           {item.rating && (
-            <div className="flex shrink-0 items-center gap-1 rounded-full bg-nv-ink/5 px-2.5 py-1 text-xs font-semibold">
-              <Star className="h-3 w-3 fill-nv-red text-nv-red" />
-              {item.rating.toFixed(1)}
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <div className="flex items-center gap-1 rounded-full bg-nv-ink/5 px-2.5 py-1 text-xs font-semibold">
+                <Star className="h-3 w-3 fill-nv-red text-nv-red" />
+                {item.rating.toFixed(1)}
+              </div>
+              {item.googleReviewCount != null && (
+                <span className="text-[10px] text-muted-foreground">
+                  {item.googleReviewCount} Google reviews
+                </span>
+              )}
             </div>
           )}
         </div>
+
+        {item.priceTransparency && (
+          <div className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-nv-red/20 bg-nv-red/5 px-2.5 py-1 text-[11px] font-semibold text-nv-red">
+            <BadgeCheck className="h-3 w-3" />
+            {item.priceTransparency}
+          </div>
+        )}
 
       {item.description && (
         <p className="mt-3 text-sm text-muted-foreground text-pretty">{item.description}</p>
