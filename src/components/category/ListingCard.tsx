@@ -36,12 +36,14 @@ const ContactLink = ({
 );
 
 export const ListingCard = ({ item, context }: Props) => {
+  const [updateOpen, setUpdateOpen] = useState(false);
   const isDealContext = context === "deals";
   const isPropertyContext = context === "property";
   const isEventContext = context === "events" || context === "markets";
   const isTradieContext = context === "tradies";
   const isEatsContext = context === "eats";
   const isKids = item.tags?.includes("Kids");
+  const showUpdatePrice = isPropertyContext && !item.price;
 
   const showPricingZone =
     isTradieContext ||
