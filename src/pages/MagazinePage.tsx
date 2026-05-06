@@ -38,7 +38,20 @@ const MagazinePage = () => {
     const meta = document.querySelector('meta[name="description"]');
     const content = `Read the ${mayEdition.month} ${mayEdition.year} edition of The Neighbourhood Voice — local events, food, community stories and property in Malabar, Maroubra and Little Bay.`;
     if (meta) meta.setAttribute("content", content);
-    window.scrollTo({ top: 0, behavior: "auto" });
+
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      const tryScroll = () => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const top = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: "smooth" });
+        return true;
+      };
+      setTimeout(() => { if (!tryScroll()) setTimeout(tryScroll, 200); }, 80);
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
   }, [slug]);
 
   if (slug !== mayEdition.slug) {
