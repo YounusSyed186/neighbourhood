@@ -5,6 +5,7 @@ import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import { Badge } from "@/components/ui/badge";
 import { ListingLogo } from "./ListingLogo";
+import { LatestReviewPopover } from "./LatestReviewPopover";
 
 interface Props {
   item: ListingItem;
