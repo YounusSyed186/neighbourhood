@@ -145,6 +145,21 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                       )}
                     </TableCell>
                   </>
+                ) : isEvents ? (
+                  <>
+                    <TableCell>
+                      {item.eventCategory ? (
+                        <span className="inline-flex rounded-full border border-nv-red/20 bg-nv-red/5 px-2 py-0.5 text-[11px] font-semibold text-nv-red">
+                          {item.eventCategory}
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-sm font-medium">{item.date ?? "—"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{item.time ?? "—"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{item.venue ?? "—"}</TableCell>
+                  </>
                 ) : (
                   <>
                     <TableCell className="text-sm">{detailFor(item, context)}</TableCell>
