@@ -439,6 +439,40 @@ export const LISTINGS: ListingItem[] = [
     phone: "0411 887 220",
     offer: "10% off mid-week moves",
   },
+  // Tradies without published quotes (community can submit)
+  {
+    id: "eastside-tiling-co",
+    name: "Eastside Tiling Co",
+    suburb: "Maroubra",
+    categories: ["tradies"],
+    description: "Bathroom and kitchen tiling — residential specialists.",
+    trade: "Tiler",
+    rating: 4.6,
+    googleReviewCount: 41,
+    phone: "0466 102 884",
+  },
+  {
+    id: "headland-glazing",
+    name: "Headland Glazing",
+    suburb: "Little Bay",
+    categories: ["tradies"],
+    description: "Window replacement, splashbacks and shopfronts.",
+    trade: "Glazier",
+    rating: 4.4,
+    googleReviewCount: 28,
+    phone: "0419 553 770",
+  },
+  {
+    id: "bay-roof-and-gutter",
+    name: "Bay Roof & Gutter",
+    suburb: "Phillip Bay",
+    categories: ["tradies"],
+    description: "Roof repairs, gutter cleaning and leaf guards.",
+    trade: "Roofer",
+    rating: 4.7,
+    googleReviewCount: 64,
+    phone: "0488 221 905",
+  },
 
   // ============ WELLNESS ============
   {

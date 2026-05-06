@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { ListingLogo } from "./ListingLogo";
 import { LatestReviewPopover } from "./LatestReviewPopover";
 import { UpdatePriceModal } from "./UpdatePriceModal";
+import { SubmitQuoteModal } from "./SubmitQuoteModal";
 
 interface Props {
   item: ListingItem;
@@ -37,6 +38,7 @@ const ContactLink = ({
 
 export const ListingCard = ({ item, context }: Props) => {
   const [updateOpen, setUpdateOpen] = useState(false);
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const isDealContext = context === "deals";
   const isPropertyContext = context === "property";
   const isEventContext = context === "events" || context === "markets";
@@ -151,7 +153,17 @@ export const ListingCard = ({ item, context }: Props) => {
               <span className="font-semibold">{item.priceRange}</span>
             )}
             {!item.priceTransparency && !item.priceRange && (
-              <span className="text-muted-foreground">On request</span>
+              isTradieContext ? (
+                <button
+                  type="button"
+                  onClick={() => setQuoteOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-full border border-dashed border-nv-red/50 px-2 py-0.5 text-[11px] font-semibold text-nv-red hover:bg-nv-red hover:text-nv-paper transition-colors"
+                >
+                  <Pencil className="h-3 w-3" /> Submit quote
+                </button>
+              ) : (
+                <span className="text-muted-foreground">On request</span>
+              )
             )}
           </div>
         )}
@@ -339,6 +351,9 @@ export const ListingCard = ({ item, context }: Props) => {
     </article>
     {isPropertyContext && (
       <UpdatePriceModal listing={item} open={updateOpen} onOpenChange={setUpdateOpen} />
+    )}
+    {isTradieContext && (
+      <SubmitQuoteModal listing={item} open={quoteOpen} onOpenChange={setQuoteOpen} />
     )}
     </>
   );
