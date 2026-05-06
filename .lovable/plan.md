@@ -1,67 +1,61 @@
-## Tiered Sponsor / Advertisement Placements
+## Redesign ListingCard for consistent layout
 
-Add three placement tiers across the site, all driven by a single small data file so sponsors can be swapped without touching components.
+Restructure the card so every tile is the same height with clearly designated zones, regardless of which optional fields a listing has.
 
-### 1. Sponsor data source
+### New card anatomy (top → bottom)
 
-Create `src/data/sponsors.ts` exporting:
+```text
+┌──────────────────────────────────────────┐
+│  [cover image OR colored header strip]   │  ← fixed-height media zone
+│                              [logo chip] │
+├──────────────────────────────────────────┤
+│  CATEGORY · CATEGORY              ★ 4.8  │  ← meta row (rating top-right)
+│  Full-width headline, no truncation,     │  ← title spans full width
+│  wraps as needed                          │
+│  📍 Suburb                                │
+│                                            │
+│  Short description (clamped to 2 lines)  │  ← fixed slot, even if empty
+├──────────────────────────────────────────┤
+│  PRICING            TRANSPARENCY          │  ← dedicated pricing strip
+│  $$ / Upfront pricing / Fixed quotes     │     (shown only for tradies/eats;
+│                                            │      reserves space when absent)
+├──────────────────────────────────────────┤
+│  [Offer pill]   (if any)                  │  ← optional, fixed slot
+│  [Voucher CTA]  (if any)                  │
+├──────────────────────────────────────────┤
+│  mt-auto pushes footer down               │
+│  ─────────────────────────────────────    │
+│  🌐 Website   📞 Call   ✉ Email   💬 IG   │  ← contact row
+│  ─────────────────────────────────────    │
+│  ★ 4.8  · 246 Google reviews  · "Latest"  │  ← reviews row (own zone)
+└──────────────────────────────────────────┘
+```
 
-- `Sponsor` type: `{ id, name, blurb?, logoUrl?, imageUrl?, url?, ctaLabel? }`
-- `HOMEPAGE_SPONSORS: Sponsor[]` — the names that scroll in the strip
-- `CATEGORY_SPONSORS: Partial<Record<CategorySlug, Sponsor>>` — one hero sponsor per service page (10 entries, all optional)
-- `BUCKET_SPONSORS: Partial<Record<TradeBucketKey, Sponsor>>` — one in-page ad per tradie sub-page (Plumbing, Electric, Painting, Building, Garden, Cleaning, Other)
+Key principles:
+- `article` becomes `flex flex-col h-full`; the parent grid already gives equal columns, so `h-full` makes every card the same height in a row.
+- Headline moves below the meta row and spans the full card width (no longer competes with the rating chip beside it).
+- Rating chip moves up to the category meta row (top-right), out of the title row.
+- Reviews get their own bottom zone, visually separated from the contact row by a divider — same treatment as Website/Call.
+- Pricing zone is rendered only when `priceTransparency` (tradies) or `priceRange` (eats) exists; for tradies sub-pages it's always rendered (with em-dash if missing) so cards stay aligned.
+- Description gets `line-clamp-2` and a `min-h` so cards with/without descriptions still align.
+- Footer (`mt-auto`) ensures contact + reviews always sit at the bottom edge.
 
-Seed with placeholder local-business names + Unsplash images so every slot renders something believable. A single helper `getSponsor(slug)` / `getBucketSponsor(key)` keeps consumers tidy.
+### Files to change
 
-### 2. Homepage sponsor strip (Tier 1)
+1. **`src/components/category/ListingCard.tsx`** — full restructure per layout above:
+   - Add `h-full flex flex-col` to root.
+   - Move rating chip into the categories row (top-right).
+   - Make the title `<h3>` full-width on its own line.
+   - Add a new `Pricing` zone block (between description and offer) that renders `priceTransparency` and/or `priceRange`/`price`. For tradie context, reserve space even when empty.
+   - Wrap description in `min-h-[2.5rem] line-clamp-2`.
+   - Group contact links into a compact row (Website / Call / Email / Instagram) with consistent icon-only-on-mobile, label-on-desktop styling.
+   - Add a separate **reviews row** below the contact row containing: star rating + Google review count + `LatestReviewPopover`. Separated by a `border-t`.
+   - Use `mt-auto` on the footer wrapper so reviews always anchor at the bottom.
 
-New component `src/components/nv/SponsorStrip.tsx`:
+2. **`src/components/category/LatestReviewPopover.tsx`** — small tweak so the trigger fits inline in the new bottom row (text-style link, not chip).
 
-- Thin full-width strip, dark background to bridge the dark Magazine hero into the light Sections area (uses `bg-nv-ink` top border + `bg-nv-paper` body, or a single `bg-secondary` band — final pick during build).
-- Left label: small uppercase "Proudly sponsored by".
-- Right side: horizontally scrolling/marquee row of sponsor logos + names (CSS-only marquee with `animation: marquee Xs linear infinite` defined inline or in `index.css`). Pauses on hover. Each item links to the sponsor URL in a new tab.
-- Mobile: same marquee, smaller logos, single line.
-
-Mounted in `src/pages/Index.tsx` directly after `<Magazine />` and before `<Sections />`.
-
-### 3. Category hero sponsor slot (Tier 2)
-
-Update `src/components/category/CategoryMasthead.tsx`:
-
-- Convert the inner container to a 12-col grid: copy on `lg:col-span-8`, sponsor card on `lg:col-span-4`.
-- New right-side `<HeroSponsorCard sponsor={...} />` (small component co-located in masthead file or `src/components/category/HeroSponsorCard.tsx`):
-  - Compact card, `bg-card` with `border-border`, rounded.
-  - Tiny "Sponsor" eyebrow label.
-  - Sponsor logo + name + one-line blurb + CTA link ("Visit", opens in new tab).
-  - If no sponsor for this category: render nothing and let copy span all 12 cols (graceful fallback).
-- Pass the sponsor in from `CategoryPage` via `getSponsor(category.slug)`.
-- On mobile, sponsor stacks below the copy.
-
-### 4. Tradie sub-page service ad (Tier 3)
-
-Add a new `src/components/category/BucketSponsorAd.tsx`:
-
-- Larger banner-style ad tailored to that trade — e.g. on `/c/tradies/electric`, "Sparky Joe's — book a same-day electrician".
-- Layout: image on the left, copy + CTA on the right (mirrors `InlineAdvertiseBanner` styling but uses `bg-card`/border so it reads as a paid placement, with a small "Sponsored" tag).
-
-Wired into `src/pages/CategoryPage.tsx` inside the `activeBucket` branch, rendered between the bucket title block and the filters/grid (only when `getBucketSponsor(activeBucket.key)` returns something). Existing `InlineAdvertiseBanner` (the generic "advertise with us" CTA) stays where it is below the listings.
-
-### Files
-
-**New**
-- `src/data/sponsors.ts`
-- `src/components/nv/SponsorStrip.tsx`
-- `src/components/category/HeroSponsorCard.tsx`
-- `src/components/category/BucketSponsorAd.tsx`
-
-**Edited**
-- `src/pages/Index.tsx` — mount `<SponsorStrip />` after `<Magazine />`
-- `src/components/category/CategoryMasthead.tsx` — 12-col grid + optional sponsor card, accept `sponsor` prop
-- `src/pages/CategoryPage.tsx` — pass category sponsor to masthead, render `<BucketSponsorAd />` on tradie sub-pages
-- `src/index.css` — `@keyframes marquee` + `.animate-marquee` utility (paused on `:hover`)
+No data changes; uses existing `rating`, `googleReviewCount`, `priceTransparency`, `priceRange`/`price`, `latestReview` fields already in `ListingItem`.
 
 ### Out of scope
-
-- No CMS / admin UI for editing sponsors — values live in `sponsors.ts` and are edited there.
-- No analytics / click tracking.
-- No paid-tier logic; every slot is just a static placement.
+- ListingTable view (already updated previously).
+- Other category components (TradeBuckets, sponsors, etc.).
