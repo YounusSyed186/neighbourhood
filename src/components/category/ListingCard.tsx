@@ -43,7 +43,7 @@ export const ListingCard = ({ item, context }: Props) => {
   const isTradieContext = context === "tradies";
   const isEatsContext = context === "eats";
   const isKids = item.tags?.includes("Kids");
-  const showUpdatePrice = isPropertyContext && !item.price;
+  
 
   const showPricingZone =
     isTradieContext ||
