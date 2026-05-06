@@ -4,18 +4,7 @@ import { Header } from "@/components/nv/Header";
 import { Footer } from "@/components/nv/Footer";
 import { MagazineMasthead } from "@/components/magazine/MagazineMasthead";
 import { ContentsGrid } from "@/components/magazine/ContentsGrid";
-import { ArticleSection } from "@/components/magazine/ArticleSection";
-import { sections, mayEdition } from "@/data/magazine-may-2026";
-
-const HEADER_OFFSET = 80;
-
-const scrollToId = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
-  window.scrollTo({ top, behavior: "smooth" });
-  history.replaceState(null, "", `#${id}`);
-};
+import { mayEdition } from "@/data/magazine-may-2026";
 
 const ComingSoon = ({ slug }: { slug: string }) => (
   <main className="font-body bg-nv-paper text-nv-ink min-h-screen">
@@ -49,32 +38,22 @@ const MagazinePage = () => {
     const meta = document.querySelector('meta[name="description"]');
     const content = `Read the ${mayEdition.month} ${mayEdition.year} edition of The Neighbourhood Voice — local events, food, community stories and property in Malabar, Maroubra and Little Bay.`;
     if (meta) meta.setAttribute("content", content);
-
-    if (window.location.hash) {
-      const id = window.location.hash.slice(1);
-      setTimeout(() => scrollToId(id), 80);
-    } else {
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [slug]);
 
   if (slug !== mayEdition.slug) {
     return <ComingSoon slug={slug ?? ""} />;
   }
 
-  const handleBackToContents = () => scrollToId("contents");
-
   return (
     <main className="font-body bg-nv-paper text-nv-ink antialiased">
       <Header />
       <MagazineMasthead />
-      <ContentsGrid onJump={scrollToId} />
-      {sections.map((s) => (
-        <ArticleSection key={s.id} section={s} onBackToContents={handleBackToContents} />
-      ))}
+      <ContentsGrid />
       <Footer />
     </main>
   );
 };
 
 export default MagazinePage;
+
