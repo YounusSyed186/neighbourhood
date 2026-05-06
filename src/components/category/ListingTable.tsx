@@ -262,5 +262,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
         </TableBody>
       </Table>
     </div>
+    {isProperty && (
+      <UpdatePriceModal
+        listing={updateListing}
+        open={!!updateListing}
+        onOpenChange={(o) => !o && setUpdateListing(null)}
+      />
+    )}
+    </>
   );
 };
