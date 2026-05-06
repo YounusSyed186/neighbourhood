@@ -52,6 +52,7 @@ export const ListingCard = ({ item, context }: Props) => {
     (isEatsContext && !!item.priceRange);
 
   return (
+    <>
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-nv-red/40 hover:shadow-tile">
       {/* Media zone */}
       {item.imageUrl ? (
