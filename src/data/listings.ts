@@ -19,6 +19,12 @@ export interface ListingItem {
   rating?: number;
   googleReviewCount?: number; // number of Google reviews
   priceTransparency?: string; // e.g. "Upfront pricing", "Fixed quotes", "Free quotes"
+  latestReview?: {
+    author: string;
+    rating: number; // 1–5
+    date: string; // human-readable, e.g. "2 weeks ago"
+    text: string;
+  };
   trade?: string;
   classType?: string;
   ageRange?: string;
