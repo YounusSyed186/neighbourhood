@@ -1,5 +1,5 @@
-import { Fragment } from "react";
-import { Download, ExternalLink, Star, Tag, BadgeCheck, Bed, Bath } from "lucide-react";
+import { Fragment, useState } from "react";
+import { Download, ExternalLink, Star, Tag, BadgeCheck, Bed, Bath, Pencil } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import {
@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { ListingLogo } from "./ListingLogo";
 import { LatestReviewPopover } from "./LatestReviewPopover";
 import { InlineAdTableRow } from "./InlineAdCard";
+import { UpdatePriceModal } from "./UpdatePriceModal";
 
 interface Props {
   items: ListingItem[];
