@@ -33,6 +33,8 @@ export interface ListingItem {
   price?: string;
   bedrooms?: number;
   bathrooms?: number;
+  agent?: string;
+  agency?: string;
   date?: string;
   time?: string;
   venue?: string;
@@ -563,9 +565,11 @@ export const LISTINGS: ListingItem[] = [
     description: "Renovated 3-bed terrace, walk to beach.",
     propertyType: "Terrace",
     propertyStatus: "For sale",
-    price: "$2.45m guide",
+    price: "$2,450,000",
     bedrooms: 3,
     bathrooms: 2,
+    agent: "Sarah Whitman",
+    agency: "Coastal Property Co.",
     website: "https://example.com/12-pine",
   },
   {
@@ -576,9 +580,11 @@ export const LISTINGS: ListingItem[] = [
     description: "Ocean-view 2-bed apartment, recently sold.",
     propertyType: "Apartment",
     propertyStatus: "Sold",
-    price: "$1.62m",
+    price: "$1,620,000",
     bedrooms: 2,
     bathrooms: 1,
+    agent: "James Patel",
+    agency: "Headland Realty",
   },
   {
     id: "44-beach-st",
@@ -591,6 +597,8 @@ export const LISTINGS: ListingItem[] = [
     price: "$1,450 / wk",
     bedrooms: 4,
     bathrooms: 2,
+    agent: "Olivia Chen",
+    agency: "Eastside Estates",
   },
   {
     id: "21-coast-pde",
@@ -603,6 +611,8 @@ export const LISTINGS: ListingItem[] = [
     price: "Price on request",
     bedrooms: 5,
     bathrooms: 3,
+    agent: "Daniel Brooks",
+    agency: "Headland Realty",
   },
   {
     id: "3-headland-ct",
@@ -612,9 +622,11 @@ export const LISTINGS: ListingItem[] = [
     description: "Brand-new townhouse with rooftop terrace.",
     propertyType: "Townhouse",
     propertyStatus: "For sale",
-    price: "$1.95m guide",
+    price: "$1,950,000",
     bedrooms: 3,
     bathrooms: 3,
+    agent: "Priya Singh",
+    agency: "Coastal Property Co.",
     website: "https://example.com/3-headland",
   },
   {
@@ -624,10 +636,40 @@ export const LISTINGS: ListingItem[] = [
     categories: ["property"],
     description: "Light-filled 2-bed unit, close to transport.",
     propertyType: "Apartment",
-    propertyStatus: "For rent",
-    price: "$780 / wk",
+    propertyStatus: "Sold",
+    price: "$985,000",
     bedrooms: 2,
     bathrooms: 1,
+    agent: "Mark Reilly",
+    agency: "Bayline Property",
+  },
+  {
+    id: "27-seaview-rd",
+    name: "27 Seaview Road",
+    suburb: "Chifley",
+    categories: ["property"],
+    description: "Updated 4-bed family home with study and double garage.",
+    propertyType: "House",
+    propertyStatus: "For sale",
+    price: "$2,150,000",
+    bedrooms: 4,
+    bathrooms: 2,
+    agent: "Hannah Lewis",
+    agency: "Eastside Estates",
+  },
+  {
+    id: "5-dunes-cl",
+    name: "5 Dunes Close",
+    suburb: "Little Bay",
+    categories: ["property"],
+    description: "Sunny 3-bed semi sold under the hammer in May.",
+    propertyType: "Semi",
+    propertyStatus: "Sold",
+    price: "$1,880,000",
+    bedrooms: 3,
+    bathrooms: 2,
+    agent: "Tom Russo",
+    agency: "Bayline Property",
   },
 
   // ============ CHARITIES ============
