@@ -55,9 +55,10 @@ const StatusPill = ({ status }: { status?: ListingItem["propertyStatus"] }) => {
 export const ListingTable = ({ items, context, showAdRow }: Props) => {
   const isTradies = context === "tradies";
   const isProperty = context === "property";
+  const isEvents = context === "events" || context === "markets";
 
   const adIndex = showAdRow ? Math.min(5, items.length) : -1;
-  const totalCols = isProperty ? 8 : isTradies ? 7 : 6;
+  const totalCols = isProperty ? 8 : isEvents ? 7 : isTradies ? 7 : 6;
 
   return (
     <div className="rounded-2xl border border-border overflow-hidden bg-card">
@@ -72,6 +73,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                 <TableHead>Price</TableHead>
                 <TableHead>Beds / Baths</TableHead>
                 <TableHead>Agent / Agency</TableHead>
+              </>
+            ) : isEvents ? (
+              <>
+                <TableHead>Category</TableHead>
+                <TableHead>Day / Date</TableHead>
+                <TableHead>Time</TableHead>
+                <TableHead>Venue</TableHead>
               </>
             ) : (
               <>
@@ -136,6 +144,21 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                         <span className="text-muted-foreground">—</span>
                       )}
                     </TableCell>
+                  </>
+                ) : isEvents ? (
+                  <>
+                    <TableCell>
+                      {item.eventCategory ? (
+                        <span className="inline-flex rounded-full border border-nv-red/20 bg-nv-red/5 px-2 py-0.5 text-[11px] font-semibold text-nv-red">
+                          {item.eventCategory}
+                        </span>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-sm font-medium">{item.date ?? "—"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{item.time ?? "—"}</TableCell>
+                    <TableCell className="text-sm text-muted-foreground">{item.venue ?? "—"}</TableCell>
                   </>
                 ) : (
                   <>

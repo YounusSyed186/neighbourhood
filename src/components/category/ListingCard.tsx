@@ -205,14 +205,23 @@ export const ListingCard = ({ item, context }: Props) => {
         )}
 
         {/* Event highlight */}
-        {isEventContext && (item.date || item.venue) && (
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg bg-secondary/60 px-3 py-2 text-sm">
-            <span className="inline-flex items-center gap-1.5 font-semibold">
-              <Calendar className="h-3.5 w-3.5 text-nv-red" />
-              {item.date}
-            </span>
-            {item.time && <span className="text-muted-foreground">{item.time}</span>}
-            {item.venue && <span className="text-muted-foreground">· {item.venue}</span>}
+        {isEventContext && (item.date || item.venue || item.eventCategory) && (
+          <div className="mt-4 rounded-lg bg-secondary/60 px-3 py-2 text-sm">
+            {item.eventCategory && (
+              <span className="mb-1.5 inline-flex rounded-full border border-nv-red/20 bg-nv-red/5 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-nv-red">
+                {item.eventCategory}
+              </span>
+            )}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+              {item.date && (
+                <span className="inline-flex items-center gap-1.5 font-semibold">
+                  <Calendar className="h-3.5 w-3.5 text-nv-red" />
+                  {item.date}
+                </span>
+              )}
+              {item.time && <span className="text-muted-foreground">{item.time}</span>}
+              {item.venue && <span className="text-muted-foreground">· {item.venue}</span>}
+            </div>
           </div>
         )}
 
