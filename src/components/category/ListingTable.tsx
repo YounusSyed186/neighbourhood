@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Download, ExternalLink, Star, Tag, BadgeCheck, Bed, Bath } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
