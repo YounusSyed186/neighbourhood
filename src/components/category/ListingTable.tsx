@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { ListingLogo } from "./ListingLogo";
+import { LatestReviewPopover } from "./LatestReviewPopover";
 
 interface Props {
   items: ListingItem[];
