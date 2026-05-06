@@ -336,5 +336,9 @@ export const ListingCard = ({ item, context }: Props) => {
         </div>
       </div>
     </article>
+    {isPropertyContext && (
+      <UpdatePriceModal listing={item} open={updateOpen} onOpenChange={setUpdateOpen} />
+    )}
+    </>
   );
 };
