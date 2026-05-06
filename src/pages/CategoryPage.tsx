@@ -206,7 +206,7 @@ const CategoryPage = () => {
     }
     for (const f of genericFilters) {
       const v = genericValues[f.key];
-      if (v && v !== "all" && (l as Record<string, unknown>)[f.key] !== v) return false;
+      if (v && v !== "all" && (l as unknown as Record<string, unknown>)[f.key] !== v) return false;
     }
     return true;
   });
