@@ -55,9 +55,10 @@ const StatusPill = ({ status }: { status?: ListingItem["propertyStatus"] }) => {
 export const ListingTable = ({ items, context, showAdRow }: Props) => {
   const isTradies = context === "tradies";
   const isProperty = context === "property";
+  const isEvents = context === "events" || context === "markets";
 
   const adIndex = showAdRow ? Math.min(5, items.length) : -1;
-  const totalCols = isProperty ? 8 : isTradies ? 7 : 6;
+  const totalCols = isProperty ? 8 : isEvents ? 7 : isTradies ? 7 : 6;
 
   return (
     <div className="rounded-2xl border border-border overflow-hidden bg-card">
@@ -72,6 +73,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                 <TableHead>Price</TableHead>
                 <TableHead>Beds / Baths</TableHead>
                 <TableHead>Agent / Agency</TableHead>
+              </>
+            ) : isEvents ? (
+              <>
+                <TableHead>Category</TableHead>
+                <TableHead>Day / Date</TableHead>
+                <TableHead>Time</TableHead>
+                <TableHead>Venue</TableHead>
               </>
             ) : (
               <>
