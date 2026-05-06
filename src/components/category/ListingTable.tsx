@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { ListingLogo } from "./ListingLogo";
+import { LatestReviewPopover } from "./LatestReviewPopover";
 
 interface Props {
   items: ListingItem[];
@@ -128,6 +129,7 @@ export const ListingTable = ({ items, context }: Props) => {
                         {item.googleReviewCount} Google
                       </span>
                     )}
+                    {isTradies && <LatestReviewPopover listingId={item.id} variant="table" />}
                   </div>
                 ) : (
                   <span className="text-muted-foreground">—</span>
