@@ -114,7 +114,6 @@ export const ListingCard = ({ item, context }: Props) => {
             {item.priceTransparency}
           </div>
         )}
-        {/* sentinel */}
 
       {item.description && (
         <p className="mt-3 text-sm text-muted-foreground text-pretty">{item.description}</p>
