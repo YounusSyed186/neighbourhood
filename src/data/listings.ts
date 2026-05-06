@@ -33,6 +33,8 @@ export interface ListingItem {
   price?: string;
   bedrooms?: number;
   bathrooms?: number;
+  agent?: string;
+  agency?: string;
   date?: string;
   time?: string;
   venue?: string;
