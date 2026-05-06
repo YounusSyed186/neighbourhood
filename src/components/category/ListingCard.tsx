@@ -5,7 +5,7 @@ import {
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+
 import { ListingLogo } from "./ListingLogo";
 import { LatestReviewPopover } from "./LatestReviewPopover";
 import { UpdatePriceModal } from "./UpdatePriceModal";
