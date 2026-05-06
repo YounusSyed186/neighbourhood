@@ -1,3 +1,12 @@
+import toddlersImg from "@/assets/mag/toddlers.jpg";
+import vividImg from "@/assets/mag/vivid.jpg";
+import eventsImg from "@/assets/mag/events.jpg";
+import foodImg from "@/assets/mag/food.jpg";
+import communityImg from "@/assets/mag/community.jpg";
+import propertyImg from "@/assets/mag/property.jpg";
+import businessImg from "@/assets/mag/business.jpg";
+import bakerImg from "@/assets/mag/baker.jpg";
+
 export type SectionCategory = "Events" | "Food" | "Community" | "Property" | "Business";
 
 export type MagazineSection = {
@@ -7,6 +16,7 @@ export type MagazineSection = {
   title: string;
   blurb: string;
   page: number;
+  image?: string;
 };
 
 export const mayEdition = {
