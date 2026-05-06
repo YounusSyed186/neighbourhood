@@ -63,6 +63,7 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
   const totalCols = isProperty ? 8 : isEvents ? 7 : isTradies ? 7 : 6;
 
   return (
+    <>
     <div className="rounded-2xl border border-border overflow-hidden bg-card">
       <Table>
         <TableHeader>
