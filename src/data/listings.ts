@@ -38,6 +38,7 @@ export interface ListingItem {
   date?: string;
   time?: string;
   venue?: string;
+  eventCategory?: string; // e.g. "Family", "Music", "Food", "Community", "Trivia"
   offer?: string;
   offerExpires?: string;
   voucherUrl?: string; // optional downloadable voucher (PDF/image)
