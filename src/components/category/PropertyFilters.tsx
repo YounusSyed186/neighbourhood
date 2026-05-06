@@ -1,4 +1,10 @@
-import { cn } from "@/lib/utils";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export type PropertyStatusFilter = "all" | "For sale" | "Sold" | "For rent" | "Off-market";
 
@@ -15,26 +21,10 @@ interface Props {
   onPriceMaxChange: (v: string) => void;
 }
 
-const Chip = ({
-  label,
-  active,
-  onClick,
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) => (
-  <button
-    onClick={onClick}
-    className={cn(
-      "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
-      active
-        ? "border-nv-red bg-nv-red text-nv-paper"
-        : "border-border bg-card text-foreground hover:border-nv-red/40"
-    )}
-  >
-    {label}
-  </button>
+const Label = ({ children }: { children: React.ReactNode }) => (
+  <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+    {children}
+  </span>
 );
 
 export const PropertyFilters = ({
@@ -50,55 +40,84 @@ export const PropertyFilters = ({
   onPriceMaxChange,
 }: Props) => {
   const statuses: PropertyStatusFilter[] = ["all", "For sale", "Sold", "For rent", "Off-market"];
+
   return (
-    <div className="flex flex-wrap items-center gap-2 py-4">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mr-1">
-        Status
-      </span>
-      {statuses.map((s) => (
-        <Chip
-          key={s}
-          label={s === "all" ? "All" : s}
-          active={status === s}
-          onClick={() => onStatusChange(s)}
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
+      <div className="flex items-center gap-2">
+        <Label>Status</Label>
+        <Select value={status} onValueChange={(v) => onStatusChange(v as PropertyStatusFilter)}>
+          <SelectTrigger className="h-9 w-[140px] rounded-full text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {statuses.map((s) => (
+              <SelectItem key={s} value={s}>
+                {s === "all" ? "All statuses" : s}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Label>Beds</Label>
+        <Select
+          value={beds === null ? "any" : String(beds)}
+          onValueChange={(v) => onBedsChange(v === "any" ? null : Number(v))}
+        >
+          <SelectTrigger className="h-9 w-[110px] rounded-full text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any">Any</SelectItem>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <SelectItem key={n} value={String(n)}>
+                {n}+ beds
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Label>Baths</Label>
+        <Select
+          value={baths === null ? "any" : String(baths)}
+          onValueChange={(v) => onBathsChange(v === "any" ? null : Number(v))}
+        >
+          <SelectTrigger className="h-9 w-[110px] rounded-full text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="any">Any</SelectItem>
+            {[1, 2, 3].map((n) => (
+              <SelectItem key={n} value={String(n)}>
+                {n}+ baths
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Label>Price</Label>
+        <input
+          type="number"
+          inputMode="numeric"
+          placeholder="Min $"
+          value={priceMin}
+          onChange={(e) => onPriceMinChange(e.target.value)}
+          className="h-9 w-24 rounded-full border border-border bg-card px-3 text-xs focus:border-nv-red/60 focus:outline-none"
         />
-      ))}
-      <span className="mx-2 h-4 w-px bg-border" />
-      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mr-1">
-        Beds
-      </span>
-      <Chip label="Any" active={beds === null} onClick={() => onBedsChange(null)} />
-      {[1, 2, 3, 4, 5].map((n) => (
-        <Chip key={n} label={`${n}+`} active={beds === n} onClick={() => onBedsChange(n)} />
-      ))}
-      <span className="mx-2 h-4 w-px bg-border" />
-      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mr-1">
-        Baths
-      </span>
-      <Chip label="Any" active={baths === null} onClick={() => onBathsChange(null)} />
-      {[1, 2, 3].map((n) => (
-        <Chip key={n} label={`${n}+`} active={baths === n} onClick={() => onBathsChange(n)} />
-      ))}
-      <span className="mx-2 h-4 w-px bg-border" />
-      <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground mr-1">
-        Price
-      </span>
-      <input
-        type="number"
-        inputMode="numeric"
-        placeholder="Min $"
-        value={priceMin}
-        onChange={(e) => onPriceMinChange(e.target.value)}
-        className="w-24 rounded-full border border-border bg-card px-3 py-1.5 text-xs focus:border-nv-red/60 focus:outline-none"
-      />
-      <input
-        type="number"
-        inputMode="numeric"
-        placeholder="Max $"
-        value={priceMax}
-        onChange={(e) => onPriceMaxChange(e.target.value)}
-        className="w-24 rounded-full border border-border bg-card px-3 py-1.5 text-xs focus:border-nv-red/60 focus:outline-none"
-      />
+        <input
+          type="number"
+          inputMode="numeric"
+          placeholder="Max $"
+          value={priceMax}
+          onChange={(e) => onPriceMaxChange(e.target.value)}
+          className="h-9 w-24 rounded-full border border-border bg-card px-3 text-xs focus:border-nv-red/60 focus:outline-none"
+        />
+      </div>
     </div>
   );
 };
