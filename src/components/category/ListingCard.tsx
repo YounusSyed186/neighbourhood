@@ -152,23 +152,54 @@ export const ListingCard = ({ item, context }: Props) => {
 
         {/* Property highlight */}
         {isPropertyContext && (
-          <div className="mt-4 flex flex-wrap items-center gap-3 rounded-lg bg-secondary/60 px-3 py-2 text-sm">
-            {item.propertyStatus && (
-              <span className="font-semibold text-nv-red">{item.propertyStatus}</span>
-            )}
-            {item.price && <span className="font-semibold">{item.price}</span>}
-            {item.bedrooms != null && (
-              <span className="inline-flex items-center gap-1 text-muted-foreground">
-                <Bed className="h-3.5 w-3.5" /> {item.bedrooms}
-              </span>
-            )}
-            {item.bathrooms != null && (
-              <span className="inline-flex items-center gap-1 text-muted-foreground">
-                <Bath className="h-3.5 w-3.5" /> {item.bathrooms}
-              </span>
-            )}
-            {item.propertyType && (
-              <span className="text-muted-foreground">{item.propertyType}</span>
+          <div
+            className={`mt-4 rounded-lg border px-3 py-2.5 text-sm ${
+              item.propertyStatus === "Sold"
+                ? "border-muted bg-muted/40"
+                : item.propertyStatus === "For sale"
+                ? "border-nv-red/30 bg-nv-red/5"
+                : item.propertyStatus === "For rent"
+                ? "border-emerald-500/30 bg-emerald-500/5"
+                : "border-border bg-secondary/60"
+            }`}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              {item.propertyStatus && (
+                <span
+                  className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
+                    item.propertyStatus === "Sold"
+                      ? "bg-foreground text-background"
+                      : item.propertyStatus === "For sale"
+                      ? "bg-nv-red text-nv-paper"
+                      : item.propertyStatus === "For rent"
+                      ? "bg-emerald-600 text-white"
+                      : "bg-muted text-foreground"
+                  }`}
+                >
+                  {item.propertyStatus}
+                </span>
+              )}
+              {item.price && <span className="font-semibold">{item.price}</span>}
+              {item.bedrooms != null && (
+                <span className="inline-flex items-center gap-1 text-muted-foreground">
+                  <Bed className="h-3.5 w-3.5" /> {item.bedrooms}
+                </span>
+              )}
+              {item.bathrooms != null && (
+                <span className="inline-flex items-center gap-1 text-muted-foreground">
+                  <Bath className="h-3.5 w-3.5" /> {item.bathrooms}
+                </span>
+              )}
+              {item.propertyType && (
+                <span className="text-muted-foreground">· {item.propertyType}</span>
+              )}
+            </div>
+            {(item.agent || item.agency) && (
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                {item.agent}
+                {item.agent && item.agency ? " · " : ""}
+                {item.agency}
+              </p>
             )}
           </div>
         )}
