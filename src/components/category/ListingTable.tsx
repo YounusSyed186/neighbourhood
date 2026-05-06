@@ -128,6 +128,7 @@ export const ListingTable = ({ items, context }: Props) => {
                         {item.googleReviewCount} Google
                       </span>
                     )}
+                    {isTradies && <LatestReviewPopover listingId={item.id} variant="table" />}
                   </div>
                 ) : (
                   <span className="text-muted-foreground">—</span>
