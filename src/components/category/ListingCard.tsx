@@ -184,7 +184,17 @@ export const ListingCard = ({ item, context }: Props) => {
                   {item.propertyStatus}
                 </span>
               )}
-              {item.price && <span className="font-semibold">{item.price}</span>}
+              {item.price ? (
+                <span className="font-semibold">{item.price}</span>
+              ) : isPropertyContext ? (
+                <button
+                  type="button"
+                  onClick={() => setUpdateOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-full border border-dashed border-nv-red/50 px-2 py-0.5 text-[11px] font-semibold text-nv-red hover:bg-nv-red hover:text-nv-paper transition-colors"
+                >
+                  <Pencil className="h-3 w-3" /> Add price
+                </button>
+              ) : null}
               {item.bedrooms != null && (
                 <span className="inline-flex items-center gap-1 text-muted-foreground">
                   <Bed className="h-3.5 w-3.5" /> {item.bedrooms}
