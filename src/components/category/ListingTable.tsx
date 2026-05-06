@@ -86,9 +86,9 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
         </TableHeader>
         <TableBody>
           {items.map((item, idx) => (
-            <>
-              {idx === adIndex && <InlineAdTableRow key="ad-row" colSpan={totalCols} />}
-              <TableRow key={item.id} className={isProperty && item.propertyStatus === "Sold" ? "opacity-80" : ""}>
+            <Fragment key={item.id}>
+              {idx === adIndex && <InlineAdTableRow colSpan={totalCols} />}
+              <TableRow className={isProperty && item.propertyStatus === "Sold" ? "opacity-80" : ""}>
                 <TableCell className="font-semibold">
                   <div className="flex items-start gap-3">
                     <ListingLogo name={item.name} logoUrl={item.logoUrl} size="sm" />
