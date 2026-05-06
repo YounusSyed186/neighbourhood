@@ -1,5 +1,5 @@
 import {
-  MapPin, Phone, Globe, Mail, Instagram, Star, Tag, Calendar, Bed, Bath, Download,
+  MapPin, Phone, Globe, Mail, Instagram, Star, Tag, Calendar, Bed, Bath, Download, BadgeCheck,
 } from "lucide-react";
 import type { ListingItem } from "@/data/listings";
 import type { CategorySlug } from "@/data/categories";
