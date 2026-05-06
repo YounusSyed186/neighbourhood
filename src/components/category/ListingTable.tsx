@@ -218,7 +218,7 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                   )}
                 </TableCell>
               </TableRow>
-            </>
+            </Fragment>
           ))}
           {showAdRow && items.length <= adIndex && <InlineAdTableRow colSpan={totalCols} />}
         </TableBody>
