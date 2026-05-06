@@ -15,6 +15,7 @@ import { ListingLogo } from "./ListingLogo";
 import { LatestReviewPopover } from "./LatestReviewPopover";
 import { InlineAdTableRow } from "./InlineAdCard";
 import { UpdatePriceModal } from "./UpdatePriceModal";
+import { SubmitQuoteModal } from "./SubmitQuoteModal";
 
 interface Props {
   items: ListingItem[];
@@ -58,6 +59,7 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
   const isProperty = context === "property";
   const isEvents = context === "events" || context === "markets";
   const [updateListing, setUpdateListing] = useState<ListingItem | null>(null);
+  const [quoteListing, setQuoteListing] = useState<ListingItem | null>(null);
 
   const adIndex = showAdRow ? Math.min(5, items.length) : -1;
   const totalCols = isProperty ? 8 : isEvents ? 7 : isTradies ? 7 : 6;
@@ -186,7 +188,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                             {item.priceTransparency}
                           </span>
                         ) : (
-                          <span className="text-muted-foreground">—</span>
+                          <button
+                            type="button"
+                            onClick={() => setQuoteListing(item)}
+                            className="inline-flex items-center gap-1 rounded-full border border-dashed border-nv-red/50 px-2 py-0.5 text-[11px] font-semibold text-nv-red hover:bg-nv-red hover:text-nv-paper transition-colors"
+                          >
+                            <Pencil className="h-3 w-3" /> Submit quote
+                          </button>
                         )}
                       </TableCell>
                     )}
@@ -267,6 +275,13 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
         listing={updateListing}
         open={!!updateListing}
         onOpenChange={(o) => !o && setUpdateListing(null)}
+      />
+    )}
+    {isTradies && (
+      <SubmitQuoteModal
+        listing={quoteListing}
+        open={!!quoteListing}
+        onOpenChange={(o) => !o && setQuoteListing(null)}
       />
     )}
     </>
