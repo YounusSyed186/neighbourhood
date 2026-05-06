@@ -47,18 +47,15 @@ const Grid = ({
   const rest = showInlineBanner ? items.slice(splitAt) : [];
 
   const renderCards = (list: ListingItem[], offset: number) =>
-    list.map((item, i) => {
+    list.flatMap((item, i) => {
       const globalIdx = offset + i;
-      // Place ad before this index
       if (adAt >= 0 && globalIdx === adAt) {
-        return (
-          <>
-            <InlineAdCard key="ad-card" />
-            <ListingCard key={item.id} item={item} context={context} />
-          </>
-        );
+        return [
+          <InlineAdCard key="ad-card" />,
+          <ListingCard key={item.id} item={item} context={context} />,
+        ];
       }
-      return <ListingCard key={item.id} item={item} context={context} />;
+      return [<ListingCard key={item.id} item={item} context={context} />];
     });
 
   // If ad position is beyond items length, append it
