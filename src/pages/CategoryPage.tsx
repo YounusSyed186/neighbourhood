@@ -8,6 +8,7 @@ import { listingsForCategory, TRADE_BUCKETS, bucketForTrade, type ListingItem } 
 import { CategoryMasthead } from "@/components/category/CategoryMasthead";
 import { CategoryFilters } from "@/components/category/CategoryFilters";
 import { PropertyFilters, type PropertyStatusFilter } from "@/components/category/PropertyFilters";
+import { GenericFilters, type FilterDef } from "@/components/category/GenericFilters";
 import { ListingCard } from "@/components/category/ListingCard";
 import { ListingTable } from "@/components/category/ListingTable";
 import { InlineAdvertiseBanner } from "@/components/category/InlineAdvertiseBanner";
@@ -20,7 +21,7 @@ import NotFound from "./NotFound";
 
 const CARDS_PER_ROW = 3;
 const BANNER_AFTER_ROWS = 2;
-const PROPERTY_AD_AT = 5; // 6th card
+const AD_AT = 5; // 6th card
 
 const Grid = ({
   items,
@@ -58,7 +59,6 @@ const Grid = ({
       return [<ListingCard key={item.id} item={item} context={context} />];
     });
 
-  // If ad position is beyond items length, append it
   const appendAd = adAt >= 0 && adAt >= items.length;
 
   return (
@@ -87,6 +87,45 @@ const parsePrice = (p?: string): number | null => {
   if (m[2]?.toLowerCase() === "m") n *= 1_000_000;
   else if (m[2]?.toLowerCase() === "k") n *= 1_000;
   return n;
+};
+
+const uniq = (arr: (string | undefined)[]) =>
+  Array.from(new Set(arr.filter((x): x is string => Boolean(x)))).sort();
+
+// Build per-category dropdown filter definitions
+const buildGenericFilters = (slug: CategorySlug, items: ListingItem[]): FilterDef[] => {
+  switch (slug) {
+    case "eats":
+      return [
+        { key: "cuisine", label: "Cuisine", options: uniq(items.map((i) => i.cuisine)), width: "w-[150px]" },
+        { key: "priceRange", label: "Price", options: uniq(items.map((i) => i.priceRange)), width: "w-[120px]" },
+      ];
+    case "tradies":
+      return [
+        { key: "trade", label: "Trade", options: uniq(items.map((i) => i.trade)), width: "w-[170px]" },
+        { key: "priceTransparency", label: "Pricing", options: uniq(items.map((i) => i.priceTransparency)), width: "w-[170px]" },
+      ];
+    case "wellness":
+      return [
+        { key: "classType", label: "Type", options: uniq(items.map((i) => i.classType)), width: "w-[140px]" },
+      ];
+    case "classes":
+      return [
+        { key: "classType", label: "Type", options: uniq(items.map((i) => i.classType)), width: "w-[140px]" },
+        { key: "ageRange", label: "Ages", options: uniq(items.map((i) => i.ageRange)), width: "w-[130px]" },
+      ];
+    case "events":
+    case "markets":
+      return [
+        { key: "eventCategory", label: "Category", options: uniq(items.map((i) => i.eventCategory)), width: "w-[170px]" },
+      ];
+    case "deals":
+      return [];
+    case "charities":
+    case "playgrounds":
+    default:
+      return [];
+  }
 };
 
 const CategoryPage = () => {
@@ -125,6 +164,9 @@ const CategoryPage = () => {
   const [priceMin, setPriceMin] = useState("");
   const [priceMax, setPriceMax] = useState("");
 
+  // Generic dropdown filter values per slug
+  const [genericValues, setGenericValues] = useState<Record<string, string>>({});
+
   useEffect(() => {
     if (!category) return;
     const subTitle = activeBucket ? ` · ${activeBucket.label}` : "";
@@ -140,7 +182,13 @@ const CategoryPage = () => {
     setPropBaths(null);
     setPriceMin("");
     setPriceMax("");
+    setGenericValues({});
   }, [category, activeBucket]);
+
+  const genericFilters = useMemo(
+    () => (category ? buildGenericFilters(category.slug, scoped) : []),
+    [category, scoped]
+  );
 
   if (!category) return <NotFound />;
   if (isTradies && bucket && !activeBucket) return <NotFound />;
@@ -156,8 +204,14 @@ const CategoryPage = () => {
       if (priceMin && (n ?? 0) < Number(priceMin)) return false;
       if (priceMax && (n ?? Infinity) > Number(priceMax)) return false;
     }
+    for (const f of genericFilters) {
+      const v = genericValues[f.key];
+      if (v && v !== "all" && (l as Record<string, unknown>)[f.key] !== v) return false;
+    }
     return true;
   });
+
+  const adEnabled = !showBucketIndex;
 
   return (
     <main className="font-body bg-background text-foreground antialiased min-h-screen">
@@ -219,7 +273,7 @@ const CategoryPage = () => {
               </div>
             </div>
 
-            {isProperty && (
+            {isProperty ? (
               <PropertyFilters
                 status={propStatus}
                 onStatusChange={setPropStatus}
@@ -232,6 +286,12 @@ const CategoryPage = () => {
                 onPriceMinChange={setPriceMin}
                 onPriceMaxChange={setPriceMax}
               />
+            ) : (
+              <GenericFilters
+                filters={genericFilters}
+                values={genericValues}
+                onChange={(k, v) => setGenericValues((prev) => ({ ...prev, [k]: v }))}
+              />
             )}
 
             {filtered.length === 0 ? (
@@ -240,14 +300,14 @@ const CategoryPage = () => {
               </p>
             ) : view === "table" ? (
               <>
-                <ListingTable items={filtered} context={category.slug} showAdRow={isProperty} />
+                <ListingTable items={filtered} context={category.slug} showAdRow={adEnabled} />
                 <InlineAdvertiseBanner />
               </>
             ) : (
               <Grid
                 items={filtered}
                 context={category.slug}
-                adAt={isProperty ? PROPERTY_AD_AT : -1}
+                adAt={adEnabled ? AD_AT : -1}
               />
             )}
           </>
