@@ -727,6 +727,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Sat 23 May 2026",
     time: "5:30pm – 8:00pm",
     venue: "Maroubra Beach foreshore",
+    eventCategory: "Family",
     tags: ["Kids"],
     website: "https://example.com/vivid-kids",
   },
@@ -739,6 +740,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Every Wed",
     time: "10:00am",
     venue: "Little Bay Community Hall",
+    eventCategory: "Kids & Family",
     tags: ["Kids"],
     ageRange: "0-5 yrs",
   },
@@ -751,6 +753,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Sun 11 May 2026",
     time: "12:00pm",
     venue: "The Bay Pizzeria",
+    eventCategory: "Food & Drink",
     offer: "$65pp incl. glass of bubbles",
     website: "https://example.com/mday",
   },
@@ -763,6 +766,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Every Thu",
     time: "7:00pm",
     venue: "The Coast Hotel",
+    eventCategory: "Trivia",
   },
   {
     id: "kids-storytime",
@@ -773,6 +777,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Every Fri",
     time: "10:30am",
     venue: "Maroubra Library",
+    eventCategory: "Kids & Family",
     tags: ["Kids"],
   },
   {
@@ -784,6 +789,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Fri 12 – Sun 14 Jun 2026",
     time: "From 6pm",
     venue: "Malabar Bandstand",
+    eventCategory: "Music",
     website: "https://example.com/winterjazz",
   },
   {
@@ -795,6 +801,7 @@ export const LISTINGS: ListingItem[] = [
     date: "Sat 4 Apr 2026",
     time: "9:30am",
     venue: "Chifley Reserve",
+    eventCategory: "Kids & Family",
     tags: ["Kids"],
   },
 
