@@ -81,6 +81,18 @@ export const ListingTable = ({ items, context }: Props) => {
               </TableCell>
               <TableCell className="text-muted-foreground">{item.suburb}</TableCell>
               <TableCell className="text-sm">{detailFor(item, context)}</TableCell>
+              {isTradies && (
+                <TableCell>
+                  {item.priceTransparency ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-nv-red/20 bg-nv-red/5 px-2 py-0.5 text-[11px] font-semibold text-nv-red">
+                      <BadgeCheck className="h-3 w-3" />
+                      {item.priceTransparency}
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground">—</span>
+                  )}
+                </TableCell>
+              )}
               <TableCell>
                 {item.offer ? (
                   <div className="flex flex-col gap-1">
