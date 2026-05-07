@@ -22,7 +22,7 @@ const categoryIcon: Record<SectionCategory, LucideIcon> = {
 type ViewMode = "cards" | "magazine";
 
 export const ContentsGrid = () => {
-  const [view, setView] = useState<ViewMode>("cards");
+  const [view, setView] = useState<ViewMode>("magazine");
 
   return (
     <section id="contents" className="bg-nv-paper text-nv-ink">
