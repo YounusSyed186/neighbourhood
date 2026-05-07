@@ -607,6 +607,7 @@ export const LISTINGS: ListingItem[] = [
     agent: "Sarah Whitman",
     agency: "Coastal Property Co.",
     website: "https://example.com/12-pine",
+    listedDate: "2026-04-18",
   },
   {
     id: "8-cliff-rd",
@@ -621,6 +622,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 1,
     agent: "James Patel",
     agency: "Headland Realty",
+    listedDate: "2026-03-02",
   },
   {
     id: "44-beach-st",
@@ -635,6 +637,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 2,
     agent: "Olivia Chen",
     agency: "Eastside Estates",
+    listedDate: "2026-04-29",
   },
   {
     id: "21-coast-pde",
@@ -649,6 +652,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 3,
     agent: "Daniel Brooks",
     agency: "Headland Realty",
+    listedDate: "2026-02-14",
   },
   {
     id: "3-headland-ct",
@@ -664,6 +668,7 @@ export const LISTINGS: ListingItem[] = [
     agent: "Priya Singh",
     agency: "Coastal Property Co.",
     website: "https://example.com/3-headland",
+    listedDate: "2026-05-01",
   },
   {
     id: "9-bay-view-ave",
@@ -678,6 +683,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 1,
     agent: "Mark Reilly",
     agency: "Bayline Property",
+    listedDate: "2026-01-22",
   },
   {
     id: "27-seaview-rd",
@@ -692,6 +698,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 2,
     agent: "Hannah Lewis",
     agency: "Eastside Estates",
+    listedDate: "2026-04-10",
   },
   {
     id: "5-dunes-cl",
@@ -706,6 +713,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 2,
     agent: "Tom Russo",
     agency: "Bayline Property",
+    listedDate: "2026-05-03",
   },
   {
     id: "17-marine-pde",
@@ -720,6 +728,7 @@ export const LISTINGS: ListingItem[] = [
     agent: "Eleanor Ng",
     agency: "Headland Realty",
     website: "https://example.com/17-marine",
+    listedDate: "2026-04-25",
   },
   {
     id: "6-sandhill-st",
@@ -733,6 +742,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 2,
     agent: "Marcus Hale",
     agency: "Bayline Property",
+    listedDate: "2026-05-05",
   },
   {
     id: "33-clovelly-rd",
@@ -746,6 +756,7 @@ export const LISTINGS: ListingItem[] = [
     bathrooms: 1,
     agent: "Ava Thompson",
     agency: "Eastside Estates",
+    listedDate: "2026-05-06",
   },
 
   // ============ CHARITIES ============
