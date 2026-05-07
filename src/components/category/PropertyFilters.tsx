@@ -129,6 +129,22 @@ export const PropertyFilters = ({
           className="h-9 w-24 rounded-full border border-border bg-card px-3 text-xs focus:border-nv-red/60 focus:outline-none"
         />
       </div>
+
+      <div className="flex items-center gap-2">
+        <Label>Listed</Label>
+        <Select value={listedWithin} onValueChange={onListedWithinChange}>
+          <SelectTrigger className="h-9 w-[150px] rounded-full text-xs">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {listedOptions.map((o) => (
+              <SelectItem key={o.value} value={o.value}>
+                {o.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
     </div>
   );
 };
