@@ -222,11 +222,18 @@ export const ListingCard = ({ item, context }: Props) => {
                 <span className="text-muted-foreground">· {item.propertyType}</span>
               )}
             </div>
-            {(item.agent || item.agency) && (
+            {(item.agent || item.agency || item.listedDate) && (
               <p className="mt-1.5 text-xs text-muted-foreground">
                 {item.agent}
                 {item.agent && item.agency ? " · " : ""}
                 {item.agency}
+                {item.listedDate && (item.agent || item.agency) ? " · " : ""}
+                {item.listedDate && (
+                  <span className="inline-flex items-center gap-1">
+                    <Calendar className="h-3 w-3" />
+                    Listed {new Date(item.listedDate).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}
+                  </span>
+                )}
               </p>
             )}
           </div>

@@ -163,6 +163,7 @@ const CategoryPage = () => {
   const [propBaths, setPropBaths] = useState<number | null>(null);
   const [priceMin, setPriceMin] = useState("");
   const [priceMax, setPriceMax] = useState("");
+  const [listedWithin, setListedWithin] = useState("any");
 
   // Generic dropdown filter values per slug
   const [genericValues, setGenericValues] = useState<Record<string, string>>({});
@@ -182,6 +183,7 @@ const CategoryPage = () => {
     setPropBaths(null);
     setPriceMin("");
     setPriceMax("");
+    setListedWithin("any");
     setGenericValues({});
   }, [category, activeBucket]);
 
@@ -203,6 +205,11 @@ const CategoryPage = () => {
       const n = parsePrice(l.price);
       if (priceMin && (n ?? 0) < Number(priceMin)) return false;
       if (priceMax && (n ?? Infinity) > Number(priceMax)) return false;
+      if (listedWithin !== "any") {
+        if (!l.listedDate) return false;
+        const days = (Date.now() - new Date(l.listedDate).getTime()) / 86400000;
+        if (days > Number(listedWithin)) return false;
+      }
     }
     for (const f of genericFilters) {
       const v = genericValues[f.key];
@@ -285,6 +292,8 @@ const CategoryPage = () => {
                 priceMax={priceMax}
                 onPriceMinChange={setPriceMin}
                 onPriceMaxChange={setPriceMax}
+                listedWithin={listedWithin}
+                onListedWithinChange={setListedWithin}
               />
             ) : (
               <GenericFilters
