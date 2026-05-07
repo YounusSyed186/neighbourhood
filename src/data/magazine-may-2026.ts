@@ -196,5 +196,6 @@ export const sections: MagazineSection[] = [
     blurb: "How local businesses can feature in next month's edition — for free.",
     page: 25,
     image: businessImg,
+    cover: coverFreeBusiness,
   },
 ];
