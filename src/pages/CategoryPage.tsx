@@ -118,6 +118,7 @@ const buildGenericFilters = (slug: CategorySlug, items: ListingItem[]): FilterDe
     case "markets":
       return [
         { key: "eventCategory", label: "Category", options: uniq(items.map((i) => i.eventCategory)), width: "w-[170px]" },
+        { key: "_when", label: "When", options: ["Upcoming", "This week", "This month", "Next 3 months", "Recurring"], width: "w-[160px]" },
       ];
     case "deals":
       return [];
