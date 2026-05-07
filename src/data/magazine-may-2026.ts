@@ -7,6 +7,19 @@ import propertyImg from "@/assets/mag/property.jpg";
 import businessImg from "@/assets/mag/business.jpg";
 import bakerImg from "@/assets/mag/baker.jpg";
 
+import coverToddler from "@/assets/mag/covers/toddler-activities.jpg";
+import coverVivid from "@/assets/mag/covers/vivid-sydney-kids.jpg";
+import coverMothersEvents from "@/assets/mag/covers/mothers-events.jpg";
+import coverMothersDining from "@/assets/mag/covers/mothers-day-dining.jpg";
+import coverLocalFood from "@/assets/mag/covers/local-food-guide.jpg";
+import coverBaker from "@/assets/mag/covers/man-behind-the-oven.jpg";
+import coverMarkets from "@/assets/mag/covers/local-markets-guide.jpg";
+import coverLittleBayMarket from "@/assets/mag/covers/little-bay-market.jpg";
+import coverYoungEntrepreneur from "@/assets/mag/covers/young-entrepreneur.jpg";
+import coverRecentSales from "@/assets/mag/covers/recent-property-sales.jpg";
+import coverTopAgent from "@/assets/mag/covers/top-sales-by-agent.jpg";
+import coverFreeBusiness from "@/assets/mag/covers/free-business-advertise.jpg";
+
 export type SectionCategory = "Events" | "Food" | "Community" | "Property" | "Business";
 
 export type MagazineSection = {
@@ -17,6 +30,7 @@ export type MagazineSection = {
   blurb: string;
   page: number;
   image?: string;
+  cover?: string;
 };
 
 export const mayEdition = {
@@ -39,6 +53,7 @@ export const sections: MagazineSection[] = [
     blurb: "Storytime, rhymes and play sessions across local libraries and reserves.",
     page: 3,
     image: toddlersImg,
+    cover: coverToddler,
   },
   {
     id: "vivid-sydney-kids",
@@ -48,6 +63,7 @@ export const sections: MagazineSection[] = [
     blurb: "The family-friendly highlights of this year's Vivid program.",
     page: 6,
     image: vividImg,
+    cover: coverVivid,
   },
   {
     id: "mothers-events",
@@ -57,6 +73,7 @@ export const sections: MagazineSection[] = [
     blurb: "High teas, workshops and gatherings to celebrate the mums in our lives.",
     page: 7,
     image: eventsImg,
+    cover: coverMothersEvents,
   },
   {
     id: "mothers-day-dining",
@@ -66,6 +83,7 @@ export const sections: MagazineSection[] = [
     blurb: "Local restaurant menus, set lunches and bookings worth grabbing early.",
     page: 8,
     image: foodImg,
+    cover: coverMothersDining,
   },
   {
     id: "weekly-lunch-special",
@@ -83,6 +101,7 @@ export const sections: MagazineSection[] = [
     blurb: "From Little Henry to neighbourhood favourites — where to eat this month.",
     page: 10,
     image: foodImg,
+    cover: coverLocalFood,
   },
   {
     id: "man-behind-the-oven",
@@ -92,6 +111,7 @@ export const sections: MagazineSection[] = [
     blurb: "A community spotlight on a much-loved local baker.",
     page: 11,
     image: bakerImg,
+    cover: coverBaker,
   },
   {
     id: "local-markets-guide",
@@ -101,6 +121,7 @@ export const sections: MagazineSection[] = [
     blurb: "Weekend markets, weeknight food trucks and growers' stalls within reach.",
     page: 14,
     image: communityImg,
+    cover: coverMarkets,
   },
   {
     id: "little-bay-market",
@@ -110,6 +131,7 @@ export const sections: MagazineSection[] = [
     blurb: "Inside the new Little Bay market — stallholders, hours and what to try.",
     page: 15,
     image: communityImg,
+    cover: coverLittleBayMarket,
   },
   {
     id: "young-entrepreneur",
@@ -119,6 +141,7 @@ export const sections: MagazineSection[] = [
     blurb: "Meet Dylan, the 12-year-old cleaning up the neighbourhood — one bin at a time.",
     page: 16,
     image: businessImg,
+    cover: coverYoungEntrepreneur,
   },
   {
     id: "tradies-cleaners",
@@ -136,6 +159,7 @@ export const sections: MagazineSection[] = [
     blurb: "What sold this month, by suburb, agent and agency.",
     page: 20,
     image: propertyImg,
+    cover: coverRecentSales,
   },
   {
     id: "top-sales-by-agent",
@@ -145,6 +169,7 @@ export const sections: MagazineSection[] = [
     blurb: "The agents moving the most stock across our patch.",
     page: 22,
     image: propertyImg,
+    cover: coverTopAgent,
   },
   {
     id: "property-market-activity",
@@ -171,5 +196,6 @@ export const sections: MagazineSection[] = [
     blurb: "How local businesses can feature in next month's edition — for free.",
     page: 25,
     image: businessImg,
+    cover: coverFreeBusiness,
   },
 ];
