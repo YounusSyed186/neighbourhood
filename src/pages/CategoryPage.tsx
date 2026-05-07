@@ -120,7 +120,7 @@ const matchesWhen = (date: string | undefined, bucket: string): boolean => {
   return true;
 };
 
-const _parsePriceUnused = (p?: string): number | null => {
+const parsePrice = (p?: string): number | null => {
   if (!p) return null;
   const m = p.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(m|k)?/i);
   if (!m) return null;
