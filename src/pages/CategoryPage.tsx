@@ -79,8 +79,6 @@ const Grid = ({
   );
 };
 
-const parsePrice = (p?: string): number | null => {
-
 // Parse a listing's free-text date and check whether it matches the "When" filter.
 // Recurring strings ("Every Wed", "First Sun of month", "Last Fri of month") are
 // always treated as upcoming and only match the "Recurring" bucket otherwise.
