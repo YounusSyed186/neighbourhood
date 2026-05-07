@@ -1,9 +1,9 @@
 import { ArrowRight, Download, Library } from "lucide-react";
 import { Link } from "react-router-dom";
-import cover from "@/assets/mag-cover-hero.jpg";
-import april from "@/assets/mag-april.jpg";
-import march from "@/assets/mag-march.jpg";
-import feb from "@/assets/mag-feb.jpg";
+import cover from "@/assets/mag-cover-hero.webp";
+import april from "@/assets/mag-april.webp";
+import march from "@/assets/mag-march.webp";
+import feb from "@/assets/mag-feb.webp";
 
 const past = [
   { month: "April", year: "2026", img: april, slug: "april-2026" },

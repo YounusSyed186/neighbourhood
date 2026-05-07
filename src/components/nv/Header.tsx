@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MapPin, Menu } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.webp";
 
 export const Header = () => {
   const [scrolled, setScrolled] = useState(false);

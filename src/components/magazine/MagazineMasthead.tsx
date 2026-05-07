@@ -1,6 +1,6 @@
 import { Download, Share2, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import cover from "@/assets/mag-cover-hero.jpg";
+import cover from "@/assets/mag-cover-hero.webp";
 import { mayEdition } from "@/data/magazine-may-2026";
 
 export const MagazineMasthead = () => {
