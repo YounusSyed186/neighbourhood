@@ -48,6 +48,9 @@ export const Header = () => {
           <img
             src={logo}
             alt="The Neighbourhood Voice"
+            width={160}
+            height={48}
+            fetchPriority="high"
             className="h-11 sm:h-12 w-auto transition-transform duration-300 group-hover:-rotate-1"
           />
         </Link>
