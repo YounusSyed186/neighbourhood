@@ -35,6 +35,7 @@ export interface ListingItem {
   bathrooms?: number;
   agent?: string;
   agency?: string;
+  listedDate?: string; // ISO date (YYYY-MM-DD) for property listings
   date?: string;
   time?: string;
   venue?: string;
