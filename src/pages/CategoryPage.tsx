@@ -214,7 +214,12 @@ const CategoryPage = () => {
     }
     for (const f of genericFilters) {
       const v = genericValues[f.key];
-      if (v && v !== "all" && (l as unknown as Record<string, unknown>)[f.key] !== v) return false;
+      if (!v || v === "all") continue;
+      if (f.key === "_when") {
+        if (!matchesWhen(l.date, v)) return false;
+        continue;
+      }
+      if ((l as unknown as Record<string, unknown>)[f.key] !== v) return false;
     }
     return true;
   });
