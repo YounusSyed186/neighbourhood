@@ -1,61 +1,43 @@
-## Redesign ListingCard for consistent layout
+# Plan: Magazine view for the May 2026 contents
 
-Restructure the card so every tile is the same height with clearly designated zones, regardless of which optional fields a listing has.
+Add a second view to the magazine contents section so readers can switch between the existing **Cards** view and a new **Magazine** view that shows each section as a mini cover page.
 
-### New card anatomy (top → bottom)
+## What the user will see
+
+In `/magazine/may-2026#contents`, next to the "Inside this edition" heading, a small two-button toggle appears:
 
 ```text
-┌──────────────────────────────────────────┐
-│  [cover image OR colored header strip]   │  ← fixed-height media zone
-│                              [logo chip] │
-├──────────────────────────────────────────┤
-│  CATEGORY · CATEGORY              ★ 4.8  │  ← meta row (rating top-right)
-│  Full-width headline, no truncation,     │  ← title spans full width
-│  wraps as needed                          │
-│  📍 Suburb                                │
-│                                            │
-│  Short description (clamped to 2 lines)  │  ← fixed slot, even if empty
-├──────────────────────────────────────────┤
-│  PRICING            TRANSPARENCY          │  ← dedicated pricing strip
-│  $$ / Upfront pricing / Fixed quotes     │     (shown only for tradies/eats;
-│                                            │      reserves space when absent)
-├──────────────────────────────────────────┤
-│  [Offer pill]   (if any)                  │  ← optional, fixed slot
-│  [Voucher CTA]  (if any)                  │
-├──────────────────────────────────────────┤
-│  mt-auto pushes footer down               │
-│  ─────────────────────────────────────    │
-│  🌐 Website   📞 Call   ✉ Email   💬 IG   │  ← contact row
-│  ─────────────────────────────────────    │
-│  ★ 4.8  · 246 Google reviews  · "Latest"  │  ← reviews row (own zone)
-└──────────────────────────────────────────┘
+[ Cards ]  [ Magazine ]
 ```
 
-Key principles:
-- `article` becomes `flex flex-col h-full`; the parent grid already gives equal columns, so `h-full` makes every card the same height in a row.
-- Headline moves below the meta row and spans the full card width (no longer competes with the rating chip beside it).
-- Rating chip moves up to the category meta row (top-right), out of the title row.
-- Reviews get their own bottom zone, visually separated from the contact row by a divider — same treatment as Website/Call.
-- Pricing zone is rendered only when `priceTransparency` (tradies) or `priceRange` (eats) exists; for tradies sub-pages it's always rendered (with em-dash if missing) so cards stay aligned.
-- Description gets `line-clamp-2` and a `min-h` so cards with/without descriptions still align.
-- Footer (`mt-auto`) ensures contact + reviews always sit at the bottom edge.
+- **Cards** (default) — current grid of content cards with thumbnails, blurbs, "Read story".
+- **Magazine** — a grid of vertical, portrait-oriented mini "cover pages", one per section. Each mini cover is intentionally understated (less flashy than the main May 2026 cover):
+  - Portrait aspect ratio (3/4), cream/paper background, subtle border, soft shadow.
+  - Top: small red "THE NEIGHBOURHOOD VOICE" wordmark + thin red rule.
+  - Middle: large display title of the section (e.g. "Toddler Activities Guide", "Weekly Lunch Special").
+  - Bottom: category label + page number (e.g. `EVENTS · p.3`) and the edition tag ("May 2026 · Issue 08").
+  - No blurb, no thumbnail, no "Read story" button — just a clean cover.
+  - Hover: slight lift + red accent line, same affordance as current cards.
+  - Click: same behaviour as current cards (placeholder button — story pages aren't built yet).
 
-### Files to change
+Layout: 2 columns on mobile, 3 on small screens, 4–5 on large screens, so the cards read like a row of stacked magazines.
 
-1. **`src/components/category/ListingCard.tsx`** — full restructure per layout above:
-   - Add `h-full flex flex-col` to root.
-   - Move rating chip into the categories row (top-right).
-   - Make the title `<h3>` full-width on its own line.
-   - Add a new `Pricing` zone block (between description and offer) that renders `priceTransparency` and/or `priceRange`/`price`. For tradie context, reserve space even when empty.
-   - Wrap description in `min-h-[2.5rem] line-clamp-2`.
-   - Group contact links into a compact row (Website / Call / Email / Instagram) with consistent icon-only-on-mobile, label-on-desktop styling.
-   - Add a separate **reviews row** below the contact row containing: star rating + Google review count + `LatestReviewPopover`. Separated by a `border-t`.
-   - Use `mt-auto` on the footer wrapper so reviews always anchor at the bottom.
+## Files to change
 
-2. **`src/components/category/LatestReviewPopover.tsx`** — small tweak so the trigger fits inline in the new bottom row (text-style link, not chip).
+- `src/components/magazine/ContentsGrid.tsx`
+  - Add local `useState<"cards" | "magazine">` for the view mode.
+  - Add a small toggle (styled like the existing `ViewToggle` in `src/components/category/ViewToggle.tsx` for visual consistency) in the header row.
+  - Keep the existing cards rendering for `cards` mode.
+  - Add a new `MagazineCoversGrid` rendering for `magazine` mode (can live in the same file or a sibling `MagazineCovers.tsx` — will use a sibling file to keep `ContentsGrid` readable).
 
-No data changes; uses existing `rating`, `googleReviewCount`, `priceTransparency`, `priceRange`/`price`, `latestReview` fields already in `ListingItem`.
+- `src/components/magazine/MagazineCovers.tsx` (new)
+  - Renders the grid of mini cover-page cards from `sections` in `src/data/magazine-may-2026.ts`.
+  - Pulls edition info (`mayEdition.month`, `year`, `editionNumber`) for the footer line on each cover.
+  - Reuses the existing `categoryColor` mapping for the category label tint.
 
-### Out of scope
-- ListingTable view (already updated previously).
-- Other category components (TradeBuckets, sponsors, etc.).
+No data changes are needed — `sections` already has `title`, `category`, `page`, `number`. No new images required (mini covers are typographic).
+
+## Out of scope
+
+- No routing/story pages (click is still a no-op button, matching today's behaviour).
+- No changes to the main magazine hero or past editions.
