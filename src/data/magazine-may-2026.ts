@@ -53,6 +53,7 @@ export const sections: MagazineSection[] = [
     blurb: "Storytime, rhymes and play sessions across local libraries and reserves.",
     page: 3,
     image: toddlersImg,
+    cover: coverToddler,
   },
   {
     id: "vivid-sydney-kids",
@@ -62,6 +63,7 @@ export const sections: MagazineSection[] = [
     blurb: "The family-friendly highlights of this year's Vivid program.",
     page: 6,
     image: vividImg,
+    cover: coverVivid,
   },
   {
     id: "mothers-events",
@@ -71,6 +73,7 @@ export const sections: MagazineSection[] = [
     blurb: "High teas, workshops and gatherings to celebrate the mums in our lives.",
     page: 7,
     image: eventsImg,
+    cover: coverMothersEvents,
   },
   {
     id: "mothers-day-dining",
@@ -80,6 +83,7 @@ export const sections: MagazineSection[] = [
     blurb: "Local restaurant menus, set lunches and bookings worth grabbing early.",
     page: 8,
     image: foodImg,
+    cover: coverMothersDining,
   },
   {
     id: "weekly-lunch-special",
@@ -97,6 +101,7 @@ export const sections: MagazineSection[] = [
     blurb: "From Little Henry to neighbourhood favourites — where to eat this month.",
     page: 10,
     image: foodImg,
+    cover: coverLocalFood,
   },
   {
     id: "man-behind-the-oven",
@@ -106,6 +111,7 @@ export const sections: MagazineSection[] = [
     blurb: "A community spotlight on a much-loved local baker.",
     page: 11,
     image: bakerImg,
+    cover: coverBaker,
   },
   {
     id: "local-markets-guide",
@@ -115,6 +121,7 @@ export const sections: MagazineSection[] = [
     blurb: "Weekend markets, weeknight food trucks and growers' stalls within reach.",
     page: 14,
     image: communityImg,
+    cover: coverMarkets,
   },
   {
     id: "little-bay-market",
@@ -124,6 +131,7 @@ export const sections: MagazineSection[] = [
     blurb: "Inside the new Little Bay market — stallholders, hours and what to try.",
     page: 15,
     image: communityImg,
+    cover: coverLittleBayMarket,
   },
   {
     id: "young-entrepreneur",
@@ -133,6 +141,7 @@ export const sections: MagazineSection[] = [
     blurb: "Meet Dylan, the 12-year-old cleaning up the neighbourhood — one bin at a time.",
     page: 16,
     image: businessImg,
+    cover: coverYoungEntrepreneur,
   },
   {
     id: "tradies-cleaners",
@@ -150,6 +159,7 @@ export const sections: MagazineSection[] = [
     blurb: "What sold this month, by suburb, agent and agency.",
     page: 20,
     image: propertyImg,
+    cover: coverRecentSales,
   },
   {
     id: "top-sales-by-agent",
@@ -159,6 +169,7 @@ export const sections: MagazineSection[] = [
     blurb: "The agents moving the most stock across our patch.",
     page: 22,
     image: propertyImg,
+    cover: coverTopAgent,
   },
   {
     id: "property-market-activity",
