@@ -163,6 +163,7 @@ const CategoryPage = () => {
   const [propBaths, setPropBaths] = useState<number | null>(null);
   const [priceMin, setPriceMin] = useState("");
   const [priceMax, setPriceMax] = useState("");
+  const [listedWithin, setListedWithin] = useState("any");
 
   // Generic dropdown filter values per slug
   const [genericValues, setGenericValues] = useState<Record<string, string>>({});
@@ -182,6 +183,7 @@ const CategoryPage = () => {
     setPropBaths(null);
     setPriceMin("");
     setPriceMax("");
+    setListedWithin("any");
     setGenericValues({});
   }, [category, activeBucket]);
 
