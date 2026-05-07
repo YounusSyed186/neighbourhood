@@ -62,7 +62,7 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
   const [quoteListing, setQuoteListing] = useState<ListingItem | null>(null);
 
   const adIndex = showAdRow ? Math.min(5, items.length) : -1;
-  const totalCols = isProperty ? 8 : isEvents ? 7 : isTradies ? 7 : 6;
+  const totalCols = isProperty ? 9 : isEvents ? 7 : isTradies ? 7 : 6;
 
   return (
     <>
@@ -78,6 +78,7 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                 <TableHead>Price</TableHead>
                 <TableHead>Beds / Baths</TableHead>
                 <TableHead>Agent / Agency</TableHead>
+                <TableHead>Listed</TableHead>
               </>
             ) : isEvents ? (
               <>
@@ -160,6 +161,11 @@ export const ListingTable = ({ items, context, showAdRow }: Props) => {
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}
+                    </TableCell>
+                    <TableCell className="text-sm text-muted-foreground whitespace-nowrap">
+                      {item.listedDate
+                        ? new Date(item.listedDate).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })
+                        : "—"}
                     </TableCell>
                   </>
                 ) : isEvents ? (
