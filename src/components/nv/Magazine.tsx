@@ -40,6 +40,8 @@ export const Magazine = () => {
                 alt="Neighbourhood Voice May 2026 cover"
                 width={800}
                 height={1100}
+                fetchPriority="high"
+                decoding="async"
                 className="relative w-full max-w-md mx-auto shadow-lift transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
               />
             </Link>
