@@ -7,6 +7,19 @@ import propertyImg from "@/assets/mag/property.jpg";
 import businessImg from "@/assets/mag/business.jpg";
 import bakerImg from "@/assets/mag/baker.jpg";
 
+import coverToddler from "@/assets/mag/covers/toddler-activities.jpg";
+import coverVivid from "@/assets/mag/covers/vivid-sydney-kids.jpg";
+import coverMothersEvents from "@/assets/mag/covers/mothers-events.jpg";
+import coverMothersDining from "@/assets/mag/covers/mothers-day-dining.jpg";
+import coverLocalFood from "@/assets/mag/covers/local-food-guide.jpg";
+import coverBaker from "@/assets/mag/covers/man-behind-the-oven.jpg";
+import coverMarkets from "@/assets/mag/covers/local-markets-guide.jpg";
+import coverLittleBayMarket from "@/assets/mag/covers/little-bay-market.jpg";
+import coverYoungEntrepreneur from "@/assets/mag/covers/young-entrepreneur.jpg";
+import coverRecentSales from "@/assets/mag/covers/recent-property-sales.jpg";
+import coverTopAgent from "@/assets/mag/covers/top-sales-by-agent.jpg";
+import coverFreeBusiness from "@/assets/mag/covers/free-business-advertise.jpg";
+
 export type SectionCategory = "Events" | "Food" | "Community" | "Property" | "Business";
 
 export type MagazineSection = {
