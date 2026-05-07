@@ -17,7 +17,7 @@ export const Footer = () => {
         <div className="grid lg:grid-cols-12 gap-12 pb-16 border-b border-nv-paper/10">
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block">
-              <img src={logo} alt="The Neighbourhood Voice" className="h-16 w-auto" />
+              <img src={logo} alt="The Neighbourhood Voice" width={213} height={64} loading="lazy" className="h-16 w-auto" />
             </Link>
             <p className="mt-5 text-paper/70 max-w-sm text-pretty">
               The local hub for Sydney — built by neighbours, for neighbours.
