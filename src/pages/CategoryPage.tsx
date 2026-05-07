@@ -79,6 +79,45 @@ const Grid = ({
   );
 };
 
+// Parse a listing's free-text date and check whether it matches the "When" filter.
+// Recurring strings ("Every Wed", "First Sun of month", "Last Fri of month") are
+// always treated as upcoming and only match the "Recurring" bucket otherwise.
+const MONTHS: Record<string, number> = {
+  jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+  jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+};
+const parseListingDate = (s?: string): Date | null => {
+  if (!s) return null;
+  // Match the LAST "DD Mon YYYY" in the string (handles ranges like "Fri 12 – Sun 14 Jun 2026")
+  const re = /(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})/g;
+  let m: RegExpExecArray | null;
+  let last: RegExpExecArray | null = null;
+  while ((m = re.exec(s)) !== null) last = m;
+  if (!last) return null;
+  const month = MONTHS[last[2].slice(0, 3).toLowerCase()];
+  if (month === undefined) return null;
+  return new Date(Number(last[3]), month, Number(last[1]));
+};
+const isRecurring = (s?: string): boolean =>
+  !!s && /^(every|first|second|third|fourth|last)\b/i.test(s.trim());
+
+const matchesWhen = (date: string | undefined, bucket: string): boolean => {
+  if (!date) return false;
+  const recurring = isRecurring(date);
+  if (bucket === "Recurring") return recurring;
+  if (recurring) return bucket === "Upcoming";
+  const d = parseListingDate(date);
+  if (!d) return false;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = (d.getTime() - today.getTime()) / 86400000;
+  if (bucket === "Upcoming") return days >= 0;
+  if (bucket === "This week") return days >= 0 && days <= 7;
+  if (bucket === "This month") return days >= 0 && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  if (bucket === "Next 3 months") return days >= 0 && days <= 92;
+  return true;
+};
+
 const parsePrice = (p?: string): number | null => {
   if (!p) return null;
   const m = p.replace(/,/g, "").match(/(\d+(?:\.\d+)?)\s*(m|k)?/i);
@@ -118,6 +157,7 @@ const buildGenericFilters = (slug: CategorySlug, items: ListingItem[]): FilterDe
     case "markets":
       return [
         { key: "eventCategory", label: "Category", options: uniq(items.map((i) => i.eventCategory)), width: "w-[170px]" },
+        { key: "_when", label: "When", options: ["Upcoming", "This week", "This month", "Next 3 months", "Recurring"], width: "w-[160px]" },
       ];
     case "deals":
       return [];
@@ -213,7 +253,12 @@ const CategoryPage = () => {
     }
     for (const f of genericFilters) {
       const v = genericValues[f.key];
-      if (v && v !== "all" && (l as unknown as Record<string, unknown>)[f.key] !== v) return false;
+      if (!v || v === "all") continue;
+      if (f.key === "_when") {
+        if (!matchesWhen(l.date, v)) return false;
+        continue;
+      }
+      if ((l as unknown as Record<string, unknown>)[f.key] !== v) return false;
     }
     return true;
   });
