@@ -30,6 +30,7 @@ export type MagazineSection = {
   blurb: string;
   page: number;
   image?: string;
+  cover?: string;
 };
 
 export const mayEdition = {
