@@ -1,43 +1,53 @@
-# Plan: Magazine view for the May 2026 contents
+## Goal
 
-Add a second view to the magazine contents section so readers can switch between the existing **Cards** view and a new **Magazine** view that shows each section as a mini cover page.
+In the magazine view (the new toggle on `/magazine/may-2026#contents`), replace ~80% of the typographic mini covers with full-bleed mock cover images styled like the May 2026 hero cover (`mag-cover-hero.jpg`), each carrying its own section title. Keep ~20% as the current typographic cards so we still demonstrate the fallback.
 
-## What the user will see
+## What changes
 
-In `/magazine/may-2026#contents`, next to the "Inside this edition" heading, a small two-button toggle appears:
+### 1. Generate mock cover images
 
-```text
-[ Cards ]  [ Magazine ]
+Use the agent-side `generate_image` tool to create one portrait (3:4) mock cover per selected section. Each cover follows the May 2026 cover language:
+
+- Cream/paper background with subtle paper texture
+- Thin red top rule + small "THE NEIGHBOURHOOD VOICE" wordmark
+- A relevant illustrated/photographic visual for the section (e.g. toddlers at a library, Vivid lights, mother's-day high tea, plated lunch, baker at oven, market stalls, Little Bay coastline, sale signs, agency leaderboard, business storefront)
+- Large display section title overlaid near the bottom
+- Small "May 2026 · Issue 08 · p.X" line
+
+Sections that GET a cover image (12 of 16, 75%):
+toddler-activities, vivid-sydney-kids, mothers-events, mothers-day-dining, local-food-guide, man-behind-the-oven, local-markets-guide, little-bay-market, young-entrepreneur, recent-property-sales, top-sales-by-agent, free-business-advertise.
+
+Sections that stay typographic (4 of 16, 25%):
+weekly-lunch-special, tradies-cleaners, property-market-activity, top-sales-by-agency.
+
+Files saved to `src/assets/mag/covers/<id>.jpg`.
+
+### 2. Data update — `src/data/magazine-may-2026.ts`
+
+Add a new optional field on `MagazineSection`:
+
+```ts
+cover?: string; // imported portrait cover image
 ```
 
-- **Cards** (default) — current grid of content cards with thumbnails, blurbs, "Read story".
-- **Magazine** — a grid of vertical, portrait-oriented mini "cover pages", one per section. Each mini cover is intentionally understated (less flashy than the main May 2026 cover):
-  - Portrait aspect ratio (3/4), cream/paper background, subtle border, soft shadow.
-  - Top: small red "THE NEIGHBOURHOOD VOICE" wordmark + thin red rule.
-  - Middle: large display title of the section (e.g. "Toddler Activities Guide", "Weekly Lunch Special").
-  - Bottom: category label + page number (e.g. `EVENTS · p.3`) and the edition tag ("May 2026 · Issue 08").
-  - No blurb, no thumbnail, no "Read story" button — just a clean cover.
-  - Hover: slight lift + red accent line, same affordance as current cards.
-  - Click: same behaviour as current cards (placeholder button — story pages aren't built yet).
+Import the 12 new cover assets and assign `cover` on the matching sections. Leave `image` (the existing 16:9 thumbnail used by the Cards view) untouched.
 
-Layout: 2 columns on mobile, 3 on small screens, 4–5 on large screens, so the cards read like a row of stacked magazines.
+### 3. `src/components/magazine/MagazineCovers.tsx`
 
-## Files to change
+For each section:
 
-- `src/components/magazine/ContentsGrid.tsx`
-  - Add local `useState<"cards" | "magazine">` for the view mode.
-  - Add a small toggle (styled like the existing `ViewToggle` in `src/components/category/ViewToggle.tsx` for visual consistency) in the header row.
-  - Keep the existing cards rendering for `cards` mode.
-  - Add a new `MagazineCoversGrid` rendering for `magazine` mode (can live in the same file or a sibling `MagazineCovers.tsx` — will use a sibling file to keep `ContentsGrid` readable).
+- If `s.cover` exists → render a full-bleed `<img>` filling the 3/4 card, with a subtle bottom gradient and a small bottom-right `p.X` chip overlay. No extra title overlay (the title is baked into the image).
+- Else → render the existing typographic layout (masthead + title + footer) unchanged.
 
-- `src/components/magazine/MagazineCovers.tsx` (new)
-  - Renders the grid of mini cover-page cards from `sections` in `src/data/magazine-may-2026.ts`.
-  - Pulls edition info (`mayEdition.month`, `year`, `editionNumber`) for the footer line on each cover.
-  - Reuses the existing `categoryColor` mapping for the category label tint.
+Hover + click behaviour stays the same (lift, red accent line, no-op button).
 
-No data changes are needed — `sections` already has `title`, `category`, `page`, `number`. No new images required (mini covers are typographic).
+### 4. No changes
+
+- Cards view (existing thumbnails) is untouched.
+- `ContentsGrid.tsx` toggle stays as-is.
+- No routing changes.
 
 ## Out of scope
 
-- No routing/story pages (click is still a no-op button, matching today's behaviour).
-- No changes to the main magazine hero or past editions.
+- Real article pages.
+- Editing the main hero cover.
