@@ -19,6 +19,8 @@ interface Props {
   priceMax: string;
   onPriceMinChange: (v: string) => void;
   onPriceMaxChange: (v: string) => void;
+  listedWithin: string;
+  onListedWithinChange: (v: string) => void;
 }
 
 const Label = ({ children }: { children: React.ReactNode }) => (
@@ -38,8 +40,17 @@ export const PropertyFilters = ({
   priceMax,
   onPriceMinChange,
   onPriceMaxChange,
+  listedWithin,
+  onListedWithinChange,
 }: Props) => {
   const statuses: PropertyStatusFilter[] = ["all", "For sale", "Sold", "For rent", "Off-market"];
+  const listedOptions: { value: string; label: string }[] = [
+    { value: "any", label: "Any time" },
+    { value: "7", label: "Last 7 days" },
+    { value: "30", label: "Last 30 days" },
+    { value: "90", label: "Last 3 months" },
+    { value: "180", label: "Last 6 months" },
+  ];
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
