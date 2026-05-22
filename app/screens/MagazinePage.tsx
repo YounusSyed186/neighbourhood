@@ -1,0 +1,71 @@
+"use client";
+
+import { useEffect } from "react";
+import Link from "next/link";
+import { Header } from "@/components/nv/Header";
+import { Footer } from "@/components/nv/Footer";
+import { MagazineMasthead } from "@/components/magazine/MagazineMasthead";
+import { ContentsGrid } from "@/components/magazine/ContentsGrid";
+import type { MagazineIssue } from "@/data/magazine";
+
+const ComingSoon = ({ slug }: { slug: string }) => (
+  <main className="font-body bg-nv-paper text-nv-ink min-h-screen">
+    <Header />
+    <section className="container mx-auto py-20 text-center">
+      <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-nv-red">Archive</p>
+      <h1 className="mt-3 font-display text-4xl sm:text-5xl tracking-tight">
+        This edition is coming soon
+      </h1>
+      <p className="mt-4 text-nv-ink/70 max-w-md mx-auto">
+        We're still digitising <span className="font-semibold">{slug}</span>. In the meantime,
+        the May 2026 issue is live.
+      </p>
+      <Link
+        href="/magazine/may-2026"
+        className="mt-8 inline-flex items-center gap-2 bg-nv-ink text-nv-paper px-7 py-3.5 text-sm font-bold uppercase tracking-wider hover:bg-nv-red-bright transition-colors"
+      >
+        Read May 2026
+      </Link>
+    </section>
+    <Footer />
+  </main>
+);
+
+const MagazinePage = ({ slug, issue }: { slug: string; issue: MagazineIssue | null }) => {
+  useEffect(() => {
+    if (!issue) return;
+    document.title = `${issue.month} ${issue.year} · The Neighbourhood Voice`;
+    const meta = document.querySelector('meta[name="description"]');
+    const content = issue.description;
+    if (meta) meta.setAttribute("content", content);
+
+    if (window.location.hash) {
+      const id = window.location.hash.slice(1);
+      const tryScroll = () => {
+        const el = document.getElementById(id);
+        if (!el) return false;
+        const top = el.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: "smooth" });
+        return true;
+      };
+      setTimeout(() => { if (!tryScroll()) setTimeout(tryScroll, 200); }, 80);
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [issue]);
+
+  if (!issue) {
+    return <ComingSoon slug={slug} />;
+  }
+
+  return (
+    <main className="font-body bg-nv-paper text-nv-ink antialiased">
+      <Header />
+      <MagazineMasthead issue={issue} />
+      <ContentsGrid issue={issue} />
+      <Footer />
+    </main>
+  );
+};
+
+export default MagazinePage;

@@ -1,0 +1,185 @@
+/* Google Fonts moved to index.html for non-render-blocking load */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Neighbourhood Voice — Sydney local hub.
+   Editorial magazine meets coastal community.
+   All colors HSL. */
+
+@layer base {
+  :root {
+    /* Core palette — Neighbourhood Voice (light) — bold magazine red on warm paper */
+    --background: 28 62% 96%;          /* nv-page #FBF4EE */
+    --foreground: 0 0% 10%;            /* nv-ink #1A1A1A */
+
+    --card: 0 0% 100%;                 /* white card */
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 358 80% 44%;            /* nv-red #C8161D */
+    --primary-foreground: 22 100% 98%; /* nv-paper */
+
+    --secondary: 20 83% 91%;           /* nv-blush #FBE1D4 */
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 28 40% 92%;
+    --muted-foreground: 0 0% 30%;
+
+    --accent: 358 80% 44%;             /* bold red accent */
+    --accent-foreground: 22 100% 98%;
+
+    /* Brand tokens */
+    --nv-red: 358 80% 44%;             /* #C8161D */
+    --nv-red-deep: 357 82% 31%;        /* #8E0E14 */
+    --nv-red-soft: 20 83% 91%;         /* blush #FBE1D4 */
+    --nv-red-bright: 358 100% 61%;     /* #FF3A41 — for dark bg overlays */
+    --nv-ink: 0 0% 10%;                /* #1A1A1A */
+    --nv-paper: 22 100% 98%;           /* #FFF8F4 */
+    --nv-cream: 22 100% 98%;           /* warm cream */
+
+    /* Legacy aliases — keep names so existing code compiles, retuned to brand */
+    --terracotta: 358 80% 44%;
+    --terracotta-soft: 20 83% 91%;
+    --eucalyptus: 0 0% 10%;
+    --eucalyptus-soft: 28 40% 92%;
+    --ochre: 357 82% 31%;
+    --jacaranda: 0 0% 18%;
+    --ink: 0 0% 10%;
+    --paper: 22 100% 98%;
+
+    --destructive: 358 80% 44%;
+    --destructive-foreground: 22 100% 98%;
+
+    --border: 28 25% 86%;
+    --input: 28 25% 86%;
+    --ring: 358 80% 44%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-warm: linear-gradient(160deg, hsl(20 60% 75%) 0%, hsl(358 80% 44%) 60%, hsl(0 86% 26%) 100%);
+    --gradient-dusk: linear-gradient(160deg, hsl(0 0% 10%) 0%, hsl(358 82% 22%) 100%);
+    --gradient-paper: linear-gradient(180deg, hsl(22 100% 98%) 0%, hsl(28 62% 96%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -8px hsl(0 0% 10% / 0.12);
+    --shadow-tile: 0 8px 30px -12px hsl(0 0% 10% / 0.18);
+    --shadow-lift: 0 20px 50px -20px hsl(358 55% 20% / 0.25);
+
+    /* Motion */
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 8% 5%;           /* nv-page #0B0B0D */
+    --foreground: 27 35% 94%;          /* nv-ink-on-dark #F5EFEA */
+    --card: 240 8% 9%;                 /* #16161A */
+    --card-foreground: 27 35% 94%;
+    --popover: 240 9% 9%;
+    --popover-foreground: 27 35% 94%;
+    --primary: 358 100% 61%;           /* #FF3A41 */
+    --primary-foreground: 240 17% 2%;
+    --secondary: 240 7% 12%;           /* #1C1C20 */
+    --secondary-foreground: 27 35% 94%;
+    --muted: 240 7% 12%;
+    --muted-foreground: 27 15% 72%;
+    --accent: 358 100% 61%;
+    --accent-foreground: 240 17% 2%;
+
+    --nv-red: 358 100% 61%;            /* #FF3A41 */
+    --nv-red-deep: 358 79% 39%;        /* #B0151B */
+    --nv-red-soft: 358 50% 18%;
+    --nv-red-bright: 358 100% 71%;     /* #FF6A6F */
+    --nv-ink: 240 17% 2%;              /* deepest dark for footers */
+    --nv-paper: 27 35% 94%;            /* light cream */
+    --nv-cream: 27 35% 94%;
+
+    --destructive: 358 100% 61%;
+    --destructive-foreground: 240 17% 2%;
+
+    --border: 27 10% 18%;
+    --input: 27 10% 18%;
+    --ring: 358 100% 61%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: hsl(var(--accent) / 0.25); }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Archivo Black', 'Archivo', system-ui, sans-serif; letter-spacing: -0.02em; }
+  .font-script { font-family: 'Caveat', cursive; }
+  .font-body { font-family: 'Inter', system-ui, sans-serif; }
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .bg-gradient-warm { background: var(--gradient-warm); }
+  .bg-gradient-dusk { background: var(--gradient-dusk); }
+  .bg-gradient-paper { background: var(--gradient-paper); }
+
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-tile { box-shadow: var(--shadow-tile); }
+  .shadow-lift { box-shadow: var(--shadow-lift); }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    mix-blend-mode: multiply;
+  }
+}
+
+@layer components {
+  .nv-tile {
+    @apply relative overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition-all duration-500;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .nv-tile:hover {
+    @apply -translate-y-1 shadow-tile border-accent/40;
+  }
+  .nv-tile-icon {
+    @apply flex h-12 w-12 items-center justify-center rounded-xl mb-5 transition-transform duration-500;
+    transition-timing-function: var(--ease-out-soft);
+  }
+  .nv-tile:hover .nv-tile-icon { transform: rotate(-6deg) scale(1.05); }
+}
+
+@layer utilities {
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+    width: max-content;
+  }
+}
