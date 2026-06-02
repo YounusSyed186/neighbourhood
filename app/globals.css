@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 28 62% 96%;
+    --foreground: 0 0% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+    --secondary: 20 83% 91%;
+    --secondary-foreground: 0 0% 10%;
+    --muted: 28 40% 92%;
+    --muted-foreground: 0 0% 30%;
+    --accent: 358 80% 44%;
+    --accent-foreground: 22 100% 98%;
+    --nv-red: 358 80% 44%;
+    --nv-red-deep: 357 82% 31%;
+    --nv-red-soft: 20 83% 91%;
+    --nv-red-bright: 358 100% 61%;
+    --nv-ink: 0 0% 10%;
+    --nv-paper: 22 100% 98%;
+    --nv-cream: 22 100% 98%;
+    --border: 28 25% 86%;
+    --input: 28 25% 86%;
+    --ring: 358 80% 44%;
+    --terracotta: 358 80% 44%;
+    --eucalyptus: 0 0% 10%;
+    --ochre: 357 82% 31%;
+    --jacaranda: 0 0% 18%;
+    --ink: 0 0% 10%;
+    --paper: 22 100% 98%;
+    --radius: 0.75rem;
+    --gradient-paper: linear-gradient(180deg, hsl(22 100% 98%) 0%, hsl(28 62% 96%) 100%);
+    --shadow-soft: 0 4px 20px -8px hsl(0 0% 10% / 0.12);
+    --shadow-tile: 0 8px 30px -12px hsl(0 0% 10% / 0.18);
+    --shadow-lift: 0 20px 50px -20px hsl(358 55% 20% / 0.25);
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--nv-red) / 0.22);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Archivo Black", "Archivo", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  .font-script {
+    font-family: "Caveat", cursive;
+  }
+
+  .font-body {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .bg-gradient-paper {
+    background: var(--gradient-paper);
+  }
+
+  .animate-marquee {
+    animation: marquee 35s linear infinite;
+    width: max-content;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@layer components {
+  .nv-button {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-nv-red px-5 py-2.5 text-sm font-black uppercase tracking-wider text-nv-paper shadow-soft transition-all hover:-translate-y-0.5 hover:bg-nv-red-deep disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .nv-button-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border-2 border-foreground/20 bg-card px-5 py-2.5 text-sm font-black uppercase tracking-wider text-foreground transition-all hover:-translate-y-0.5 hover:border-nv-red/50 hover:text-nv-red disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .nv-input {
+    @apply min-h-11 w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-nv-red/60 focus:ring-2 focus:ring-nv-red/10;
+  }
+
+  .nv-label {
+    @apply text-xs font-black uppercase tracking-[0.16em] text-muted-foreground;
+  }
+
+  .nv-panel {
+    @apply rounded-lg border border-border bg-card shadow-soft;
+  }
+
+  .nv-card {
+    @apply rounded-lg border border-border bg-card transition-all duration-300 hover:-translate-y-0.5 hover:border-nv-red/40 hover:shadow-tile;
+  }
+
+  .nv-tile {
+    @apply relative overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition-all duration-500;
+    transition-timing-function: var(--ease-out-soft);
+  }
+
+  .nv-tile:hover {
+    @apply -translate-y-1 border-nv-red/40 shadow-tile;
+  }
+}
