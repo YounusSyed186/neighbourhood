@@ -146,31 +146,47 @@ function BottomAdBanner() {
 
 function EventsTable({ items }: { items: DiscoveryItem[] }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card">
-      <div className="hidden grid-cols-[minmax(260px,1.5fr)_130px_150px_160px_110px] gap-4 border-b border-border px-5 py-4 text-sm font-semibold text-muted-foreground lg:grid">
-        <span>Event</span>
-        <span>Category</span>
-        <span>Date</span>
-        <span>Venue</span>
-        <span className="text-right">Action</span>
-      </div>
-      <div className="divide-y divide-border">
-        {items.map((item) => (
-          <article key={item.id} className="grid gap-4 px-5 py-5 lg:grid-cols-[minmax(260px,1.5fr)_130px_150px_160px_110px] lg:items-center">
-            <div className="min-w-0">
-              <h2 className="truncate text-lg font-semibold">{item.name}</h2>
-              <p className="mt-1 truncate text-sm text-muted-foreground">{item.suburb ?? "Sydney"}</p>
-            </div>
-            <p className="text-sm font-medium">{item.category ?? "Event"}</p>
-            <p className="text-sm text-muted-foreground">{formatDateTime(item.startsAt)}</p>
-            <p className="truncate text-sm text-muted-foreground">{item.venueName ?? item.address ?? "TBA"}</p>
-            <div className="flex justify-start lg:justify-end">
-              <Link href={`/events/${item.slug}`} className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-background px-3 text-xs font-bold text-foreground transition-colors hover:border-nv-red/50 hover:text-nv-red">
-                View <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </article>
-        ))}
+    <div className="overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[680px] caption-bottom text-left text-sm">
+          <thead className="border-b border-border text-sm font-medium text-muted-foreground">
+            <tr>
+              <th className="h-12 w-[230px] px-4 text-left align-middle font-medium">Title</th>
+              <th className="h-12 w-[180px] px-4 text-left align-middle font-medium">Date &amp; time</th>
+              <th className="h-12 w-[190px] px-4 text-left align-middle font-medium">Location</th>
+              <th className="h-12 w-[90px] px-4 text-right align-middle font-medium">Link</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {items.map((item) => (
+              <tr key={item.id} className="transition-colors hover:bg-muted/35">
+                <td className="p-4 align-middle font-semibold">
+                  <Link href={`/events/${item.slug}`} className="block max-w-[190px] whitespace-normal leading-snug transition-colors hover:text-nv-red md:max-w-none">
+                    {item.name}
+                  </Link>
+                  <span className="mt-2 inline-flex rounded-full border border-nv-red/20 bg-nv-red/5 px-2 py-0.5 text-[11px] font-semibold leading-4 text-nv-red">
+                    {item.category ?? "Event"}
+                  </span>
+                </td>
+                <td className="whitespace-nowrap p-4 align-middle text-muted-foreground">{formatDateTime(item.startsAt)}</td>
+                <td className="p-4 align-middle text-muted-foreground">
+                  <span className="block max-w-[170px] truncate">{item.venueName ?? item.address ?? item.suburb ?? "TBA"}</span>
+                </td>
+                <td className="p-4 text-right align-middle">
+                  {item.websiteUrl ? (
+                    <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-nv-red hover:underline">
+                      Visit <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ) : (
+                    <Link href={`/events/${item.slug}`} className="inline-flex items-center gap-1 text-sm text-nv-red hover:underline">
+                      View <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );
@@ -188,6 +204,20 @@ function sameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
+function formatCalendarTime(value?: string | null) {
+  if (!value) return "TBA";
+  return new Intl.DateTimeFormat("en-AU", { hour: "numeric", minute: "2-digit" }).format(new Date(value));
+}
+
+function hourLabel(hour: number) {
+  return hour === 12 ? "12 PM" : hour < 12 ? `${hour} AM` : `${hour - 12} PM`;
+}
+
+function eventHour(value?: string | null) {
+  if (!value) return 6;
+  return new Date(value).getHours();
+}
+
 function CalendarView({
   items,
   weekStart,
@@ -202,63 +232,78 @@ function CalendarView({
   const today = new Date();
   const dateLabel = `${new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short" }).format(weekStart)} - ${new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", year: "numeric" }).format(weekEnd)}`;
   const hours = Array.from({ length: 16 }, (_, index) => index + 6);
+  const eventsByDay = days.map((day) => ({
+    day,
+    events: items
+      .filter((item) => item.startsAt && sameDay(new Date(item.startsAt), day))
+      .sort((a, b) => new Date(a.startsAt ?? 0).getTime() - new Date(b.startsAt ?? 0).getTime())
+  }));
 
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+    <div className="overflow-hidden rounded-2xl border border-border bg-card">
+      <div className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
-          <button type="button" className="flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted" onClick={() => onWeekStartChange(new Date(weekStart.getTime() - 7 * DAY_MS))} aria-label="Previous week">
+          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted" onClick={() => onWeekStartChange(new Date(weekStart.getTime() - 7 * DAY_MS))} aria-label="Previous week">
             <ChevronLeft className="h-4 w-4" />
           </button>
-          <button type="button" className="flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted" onClick={() => onWeekStartChange(new Date(weekStart.getTime() + 7 * DAY_MS))} aria-label="Next week">
+          <button type="button" className="flex h-10 w-10 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted" onClick={() => onWeekStartChange(new Date(weekStart.getTime() + 7 * DAY_MS))} aria-label="Next week">
             <ChevronRight className="h-4 w-4" />
           </button>
-          <button type="button" className="h-9 rounded-md border border-border px-3 text-xs font-bold hover:bg-muted" onClick={() => onWeekStartChange(startOfWeek(new Date()))}>
+          <button type="button" className="h-10 rounded-md border border-border px-4 text-sm font-medium hover:bg-muted" onClick={() => onWeekStartChange(startOfWeek(new Date()))}>
             Today
           </button>
         </div>
-        <p className="font-display text-xl leading-none">{dateLabel}</p>
+        <p className="text-center text-base font-semibold leading-none sm:text-right">{dateLabel}</p>
       </div>
 
       <div className="overflow-x-auto">
-        <div className="min-w-[980px]">
-          <div className="grid grid-cols-[64px_repeat(7,minmax(120px,1fr))] border-b border-border">
+        <div className="min-w-[600px] md:min-w-[980px]">
+          <div className="grid grid-cols-[58px_repeat(7,minmax(72px,1fr))] items-center gap-1 border-b border-border px-2 py-2 md:grid-cols-[64px_repeat(7,minmax(120px,1fr))] md:gap-0 md:px-0 md:py-0">
             <div />
             {days.map((day) => (
-              <div key={day.toISOString()} className={cn("border-l border-border px-3 py-3 text-center", sameDay(day, today) && "bg-nv-red/5")}>
-                <p className="text-xs text-muted-foreground">{new Intl.DateTimeFormat("en-AU", { weekday: "short" }).format(day)}</p>
-                <p className={cn("mx-auto mt-1 flex h-8 w-8 items-center justify-center rounded-full text-sm font-black", sameDay(day, today) && "bg-nv-red text-white")}>
+              <div key={day.toISOString()} className={cn("rounded-full border border-border bg-card px-2 py-2 text-center md:rounded-none md:border-0 md:border-l md:px-3 md:py-3", sameDay(day, today) && "border-nv-red bg-nv-red text-white md:bg-nv-red/5 md:text-foreground")}>
+                <span className="inline text-sm font-medium md:block md:text-xs md:font-normal md:text-muted-foreground">{new Intl.DateTimeFormat("en-AU", { weekday: "short" }).format(day)}</span>
+                <span className={cn("ml-1 inline text-sm font-medium md:mx-auto md:mt-1 md:flex md:h-8 md:w-8 md:items-center md:justify-center md:rounded-full md:font-semibold", sameDay(day, today) && "md:bg-nv-red md:text-white")}>
                   {day.getDate()}
-                </p>
+                </span>
               </div>
             ))}
           </div>
 
-          <div className="grid grid-cols-[64px_repeat(7,minmax(120px,1fr))]">
+          <div className="grid grid-cols-[58px_repeat(7,minmax(72px,1fr))] md:grid-cols-[64px_repeat(7,minmax(120px,1fr))]">
             <div className="border-r border-border">
               {hours.map((hour) => (
                 <div key={hour} className="h-16 border-b border-border px-2 py-1 text-right text-xs text-muted-foreground">
-                  {hour === 12 ? "12 PM" : hour < 12 ? `${hour} AM` : `${hour - 12} PM`}
+                  {hourLabel(hour)}
                 </div>
               ))}
             </div>
-            {days.map((day) => {
-              const dayEvents = items
-                .filter((item) => item.startsAt && sameDay(new Date(item.startsAt), day))
-                .sort((a, b) => new Date(a.startsAt ?? 0).getTime() - new Date(b.startsAt ?? 0).getTime());
+            {eventsByDay.map(({ day, events }) => {
+              const eventsByHour = hours.map((hour) => ({
+                hour,
+                events: events.filter((item) => {
+                  const startsHour = eventHour(item.startsAt);
+                  if (startsHour < hours[0]) return hour === hours[0];
+                  if (startsHour > hours[hours.length - 1]) return hour === hours[hours.length - 1];
+                  return startsHour === hour;
+                })
+              }));
+
               return (
                 <div key={day.toISOString()} className="relative border-r border-border">
                   {hours.map((hour) => (
                     <div key={hour} className="h-16 border-b border-border" />
                   ))}
-                  <div className="absolute inset-x-1 top-1 space-y-1">
-                    {dayEvents.map((item) => (
-                      <Link key={item.id} href={`/events/${item.slug}`} className="block rounded-md bg-nv-red/10 px-2 py-1 text-[11px] font-semibold leading-tight text-foreground transition-colors hover:bg-nv-red hover:text-white">
-                        <span className="block truncate">{item.name}</span>
-                        <span className="block truncate text-[10px] opacity-70">{formatDateTime(item.startsAt).replace(/\d{1,2} \w{3} \d{4},?\s*/, "")}</span>
-                      </Link>
-                    ))}
-                  </div>
+                  {eventsByHour.map(({ hour, events: hourEvents }, hourIndex) => (
+                    <div key={hour} className="absolute inset-x-1 space-y-1" style={{ top: hourIndex * 64 + 4 }}>
+                      {hourEvents.map((item) => (
+                        <Link key={item.id} href={`/events/${item.slug}`} className="block rounded-md bg-nv-red/10 px-2 py-1 text-xs font-medium leading-tight text-foreground transition-colors hover:bg-nv-red hover:text-white">
+                          <span className="block truncate">{item.name}</span>
+                          <span className="block truncate text-[10px] opacity-70">{formatCalendarTime(item.startsAt)}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  ))}
                 </div>
               );
             })}
