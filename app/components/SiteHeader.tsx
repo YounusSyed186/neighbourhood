@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Menu } from "lucide-react";
 
+type NavItem = { label: string; hash: string; href?: never } | { label: string; href: string; hash?: never };
+
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
@@ -29,8 +31,9 @@ export function SiteHeader() {
     }
   };
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { label: "Explore", hash: "sections" },
+    { label: "Services", href: "/services" },
     { label: "Magazine", hash: "magazine" },
     { label: "This Week", hash: "featured" },
     { label: "Contact", hash: "contact" }
@@ -44,15 +47,26 @@ export function SiteHeader() {
     >
       <div className="container mx-auto flex items-center justify-between py-2.5">
         <Link href="/" className="group flex items-center" aria-label="The Neighbourhood Voice - home">
-          <Image src="/logo.webp" alt="The Neighbourhood Voice" width={160} height={48} priority className="h-11 w-auto transition-transform duration-300 group-hover:-rotate-1 sm:h-12" />
+          <Image src="/logo.webp" alt="The Neighbourhood Voice" width={160} height={48} priority className="h-11 w-auto transition-transform duration-300 group-hover:-rotate-1 sm:h-12" style={{ width: "auto" }} />
         </Link>
 
         <nav className="hidden items-center gap-7 text-[13px] font-bold uppercase tracking-wider md:flex">
-          {navItems.map((item) => (
-            <a key={item.hash} href={`/#${item.hash}`} onClick={(event) => goToSection(event, item.hash)} className="text-foreground/75 transition-colors hover:text-nv-red">
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            if (item.href) {
+              return (
+              <Link key={item.href} href={item.href} className="text-foreground/75 transition-colors hover:text-nv-red">
+                {item.label}
+              </Link>
+              );
+            }
+            const hash = item.hash;
+            if (!hash) return null;
+            return (
+              <a key={hash} href={`/#${hash}`} onClick={(event) => goToSection(event, hash)} className="text-foreground/75 transition-colors hover:text-nv-red">
+                {item.label}
+              </a>
+            );
+          })}
           <a href="/#contact" onClick={(event) => goToSection(event, "contact")} className="text-foreground/75 transition-colors hover:text-nv-red">
             List a business
           </a>

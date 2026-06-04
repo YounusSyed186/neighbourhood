@@ -229,7 +229,7 @@ export function DiscoveryCategoryPage({ config, items, basePath }: { config: Dis
           <div className="rounded-2xl border border-border bg-card p-12 text-center">
             <h2 className="font-display text-3xl">{config.emptyTitle}</h2>
             <p className="mx-auto mt-2 max-w-md text-muted-foreground">{config.emptyBody}</p>
-            <Link href="/admin/events" className="nv-button mt-6">Open admin</Link>
+            <Link href={config.primaryHref ?? "/admin/events"} className="nv-button mt-6">Open admin</Link>
           </div>
         ) : (
           <>

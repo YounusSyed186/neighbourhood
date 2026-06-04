@@ -3,15 +3,17 @@ import { Save, X } from "lucide-react";
 import { saveEvent } from "@/admin/actions";
 import { ImageUploadField } from "@/components/ImageUploadField";
 import { toDatetimeLocal } from "@/lib/utils";
-import type { EventCategory, EventRow } from "@/lib/supabase/types";
+import type { EventCategory, EventRow, Suburb } from "@/lib/supabase/types";
 
 export function EventForm({
   event,
   categories,
+  suburbs,
   variant = "panel"
 }: {
   event?: EventRow | null;
   categories: EventCategory[];
+  suburbs: Suburb[];
   variant?: "panel" | "modal";
 }) {
   const isModal = variant === "modal";
@@ -65,7 +67,12 @@ export function EventForm({
         </label>
         <label className="grid gap-1.5">
           <span className={isModal ? "text-sm font-semibold" : "nv-label"}>Suburb / precinct</span>
-          <input className="nv-input" name="suburb" defaultValue={event?.suburb ?? ""} placeholder="Sydney (2000)" />
+          <select className="nv-input" name="suburb_id" defaultValue={event?.suburb_id ?? ""}>
+            <option value="">No suburb</option>
+            {suburbs.map((suburb) => (
+              <option key={suburb.id} value={suburb.id}>{suburb.name}{suburb.postcode ? ` (${suburb.postcode})` : ""}</option>
+            ))}
+          </select>
         </label>
         <label className="grid gap-1.5">
           <span className={isModal ? "text-sm font-semibold" : "nv-label"}>Starts On <span className="font-normal text-muted-foreground">(optional)</span></span>
@@ -92,8 +99,8 @@ export function EventForm({
           <input className="nv-input" name="venue_address" defaultValue={event?.venue_address ?? ""} placeholder="Venue address or extra detail" />
         </label>
         <label className="grid gap-1.5">
-          <span className={isModal ? "text-sm font-semibold" : "nv-label"}>Entered by</span>
-          <input className="nv-input" name="entered_by" defaultValue={event?.entered_by ?? ""} />
+          <span className={isModal ? "text-sm font-semibold" : "nv-label"}>Created by</span>
+          <input className="nv-input" name="entered_by" defaultValue={event?.entered_by ?? "NVAdmin"} />
         </label>
         <label className="grid gap-1.5">
           <span className={isModal ? "text-sm font-semibold" : "nv-label"}>Source</span>

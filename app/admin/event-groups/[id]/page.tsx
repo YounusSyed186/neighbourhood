@@ -3,7 +3,7 @@ import { ArrowLeft, ListPlus, Save, Trash2 } from "lucide-react";
 import { addEventMapping, deleteEventMapping, updateEventMapping } from "@/admin/actions";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { formatDateTime } from "@/lib/utils";
-import type { EventGroup, EventMapping, EventRow } from "@/lib/supabase/types";
+import type { EventGroup, EventMapping, EventRow, Suburb } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +21,11 @@ export default async function EventGroupMappingPage({ params }: { params: Params
   const currentGroup = group as EventGroup;
   const allEvents = (events ?? []) as EventRow[];
   const allMappings = (mappings ?? []) as EventMapping[];
+  const suburbIds = Array.from(new Set(allEvents.map((event) => event.suburb_id).filter(Boolean) as string[]));
+  const { data: suburbs } = suburbIds.length
+    ? await supabase.from("suburbs").select("*").in("id", suburbIds)
+    : { data: [] };
+  const suburbById = Object.fromEntries(((suburbs ?? []) as Suburb[]).map((suburb) => [suburb.id, suburb.name]));
   const eventById = Object.fromEntries(allEvents.map((event) => [event.id, event]));
   const mappedIds = new Set(allMappings.map((mapping) => mapping.event_id));
   const availableEvents = allEvents.filter((event) => !mappedIds.has(event.id));
@@ -76,7 +81,7 @@ export default async function EventGroupMappingPage({ params }: { params: Params
                 </form>
                 <div>
                   <h3 className="font-display text-xl">{event?.name ?? "Missing event"}</h3>
-                  <p className="text-sm text-muted-foreground">{event?.suburb ?? "No suburb"} {event?.venue_name ? `- ${event.venue_name}` : ""}</p>
+                  <p className="text-sm text-muted-foreground">{event?.suburb_id ? suburbById[event.suburb_id] ?? event.suburb ?? "No suburb" : event?.suburb ?? "No suburb"} {event?.venue_name ? `- ${event.venue_name}` : ""}</p>
                 </div>
                 <p className="text-sm text-muted-foreground">{formatDateTime(event?.start_at)}</p>
                 <form action={deleteEventMapping}>

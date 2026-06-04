@@ -4,29 +4,33 @@ import { deleteEvent } from "@/admin/actions";
 import { EventForm } from "@/components/EventForm";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { formatDateTime } from "@/lib/utils";
-import type { EventCategory, EventRow } from "@/lib/supabase/types";
+import type { EventCategory, EventRow, Suburb } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
-type SearchParams = Promise<{ create?: string; edit?: string; status?: string; category?: string; q?: string }>;
+type SearchParams = Promise<{ create?: string; edit?: string; status?: string; category?: string; suburb?: string; q?: string }>;
 
 export default async function AdminEventsPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const supabase = createSupabaseAdminClient();
 
-  const [{ data: categories }, { data: events }] = await Promise.all([
+  const [{ data: categories }, { data: events }, { data: suburbs }] = await Promise.all([
     supabase.from("event_categories").select("*").order("sort_order").order("name"),
-    supabase.from("events").select("*").order("start_at", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false })
+    supabase.from("events").select("*").order("start_at", { ascending: true, nullsFirst: false }).order("created_at", { ascending: false }),
+    supabase.from("suburbs").select("*").order("name")
   ]);
 
   const allCategories = (categories ?? []) as EventCategory[];
   const allEvents = (events ?? []) as EventRow[];
+  const allSuburbs = (suburbs ?? []) as Suburb[];
   const editing = params.edit ? allEvents.find((event) => event.id === params.edit) : null;
   const showModal = params.create === "1" || Boolean(editing);
   const query = params.q?.trim().toLowerCase() ?? "";
+  const categoryById = Object.fromEntries(allCategories.map((category) => [category.id, category.name]));
+  const suburbById = Object.fromEntries(allSuburbs.map((suburb) => [suburb.id, suburb.name]));
   const filtered = allEvents.filter((event) => {
     if (query) {
-      const haystack = [event.name, event.suburb, event.venue_name, event.description, event.tags.join(" ")]
+      const haystack = [event.name, event.suburb_id ? suburbById[event.suburb_id] : null, event.venue_name, event.description, event.tags.join(" ")]
         .filter(Boolean)
         .join(" ")
         .toLowerCase();
@@ -34,9 +38,9 @@ export default async function AdminEventsPage({ searchParams }: { searchParams: 
     }
     if (params.status && event.status !== params.status) return false;
     if (params.category && event.event_category_id !== params.category) return false;
+    if (params.suburb && event.suburb_id !== params.suburb) return false;
     return true;
   });
-  const categoryById = Object.fromEntries(allCategories.map((category) => [category.id, category.name]));
 
   return (
     <div className="space-y-7">
@@ -46,7 +50,7 @@ export default async function AdminEventsPage({ searchParams }: { searchParams: 
       </section>
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <form className="grid min-w-0 flex-1 gap-4 lg:grid-cols-[minmax(280px,560px)_176px_200px]">
+        <form className="grid min-w-0 flex-1 gap-4 lg:grid-cols-[minmax(240px,420px)_176px_200px_180px]">
           <label className="relative min-w-0">
             <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <input name="q" className="nv-input h-12 pl-12" defaultValue={params.q ?? ""} placeholder="Search events..." />
@@ -60,6 +64,10 @@ export default async function AdminEventsPage({ searchParams }: { searchParams: 
           <select name="category" className="nv-input h-12" defaultValue={params.category ?? ""} aria-label="Event type filter">
             <option value="">All types</option>
             {allCategories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+          </select>
+          <select name="suburb" className="nv-input h-12" defaultValue={params.suburb ?? ""} aria-label="Suburb filter">
+            <option value="">All suburbs</option>
+            {allSuburbs.map((suburb) => <option key={suburb.id} value={suburb.id}>{suburb.name}</option>)}
           </select>
           <button className="sr-only" type="submit">Apply filters</button>
         </form>
@@ -93,7 +101,7 @@ export default async function AdminEventsPage({ searchParams }: { searchParams: 
                 </div>
                 <div className="min-w-0">
                   <h3 className="truncate text-xl font-medium leading-tight text-foreground">{event.name}</h3>
-                  <p className="mt-1 truncate text-sm text-muted-foreground">{event.suburb ?? "No suburb"}</p>
+                  <p className="mt-1 truncate text-sm text-muted-foreground">{event.suburb_id ? suburbById[event.suburb_id] ?? "Unknown suburb" : "No suburb"}</p>
                 </div>
               </div>
               <p className="text-sm font-medium">{event.event_category_id ? categoryById[event.event_category_id] ?? "Unknown" : "Events"}</p>
@@ -133,7 +141,7 @@ export default async function AdminEventsPage({ searchParams }: { searchParams: 
       {showModal && (
         <div className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/45 px-3 py-6 backdrop-blur-sm sm:px-6">
           <div className="w-full max-w-3xl overflow-hidden rounded-lg border border-border bg-card shadow-lift">
-            <EventForm event={editing} categories={allCategories} variant="modal" />
+            <EventForm event={editing} categories={allCategories} suburbs={allSuburbs} variant="modal" />
           </div>
         </div>
       )}

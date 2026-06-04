@@ -27,6 +27,7 @@ export type EventCategory = {
 export type EventRow = {
   id: string;
   event_category_id: string | null;
+  suburb_id: string | null;
   slug: string;
   name: string;
   description: string | null;
@@ -68,6 +69,83 @@ export type EventMapping = {
   created_at: string;
 };
 
+export type Suburb = {
+  id: string;
+  slug: string;
+  name: string;
+  state: string;
+  postcode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  is_active: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type BusinessCategory = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  icon: string | null;
+  color: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type BusinessSubcategory = {
+  id: string;
+  category_id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  sort_order: number;
+  is_active: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Business = {
+  id: string;
+  slug: string;
+  business_name: string;
+  category_id: string;
+  subcategory_id: string | null;
+  suburb_id: string | null;
+  contact_name: string | null;
+  mobile: string | null;
+  email: string | null;
+  website_url: string | null;
+  facebook_url: string | null;
+  instagram_url: string | null;
+  linkedin_url: string | null;
+  address_line_1: string | null;
+  address_line_2: string | null;
+  description: string | null;
+  logo_url: string | null;
+  cover_image_url: string | null;
+  tags: string[];
+  sponsor: boolean;
+  status: Status;
+  created_by: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type BusinessEventMapping = {
+  id: string;
+  business_id: string;
+  event_id: string;
+  sort_order: number;
+  created_by: string;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -95,6 +173,31 @@ export type Database = {
         Row: EventMapping;
         Insert: Partial<EventMapping> & Pick<EventMapping, "event_group_id" | "event_id">;
         Update: Partial<EventMapping>;
+      };
+      suburbs: {
+        Row: Suburb;
+        Insert: Partial<Suburb> & Pick<Suburb, "slug" | "name" | "state">;
+        Update: Partial<Suburb>;
+      };
+      business_categories: {
+        Row: BusinessCategory;
+        Insert: Partial<BusinessCategory> & Pick<BusinessCategory, "slug" | "name">;
+        Update: Partial<BusinessCategory>;
+      };
+      business_subcategories: {
+        Row: BusinessSubcategory;
+        Insert: Partial<BusinessSubcategory> & Pick<BusinessSubcategory, "category_id" | "slug" | "name">;
+        Update: Partial<BusinessSubcategory>;
+      };
+      businesses: {
+        Row: Business;
+        Insert: Partial<Business> & Pick<Business, "slug" | "business_name" | "category_id" | "created_by">;
+        Update: Partial<Business>;
+      };
+      business_event_mappings: {
+        Row: BusinessEventMapping;
+        Insert: Partial<BusinessEventMapping> & Pick<BusinessEventMapping, "business_id" | "event_id" | "created_by">;
+        Update: Partial<BusinessEventMapping>;
       };
     };
     Views: Record<string, never>;

@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/utils";
-import type { EventCategory, EventRow } from "@/lib/supabase/types";
+import type { EventCategory, EventRow, Suburb } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +21,10 @@ export default async function EventDetailPage({ params }: { params: Params }) {
   const { data: category } = currentEvent.event_category_id
     ? await supabase.from("event_categories").select("*").eq("id", currentEvent.event_category_id).maybeSingle()
     : { data: null };
+  const { data: suburb } = currentEvent.suburb_id
+    ? await supabase.from("suburbs").select("*").eq("id", currentEvent.suburb_id).maybeSingle()
+    : { data: null };
+  const suburbName = (suburb as Suburb | null)?.name ?? currentEvent.suburb ?? "Sydney";
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -47,7 +51,7 @@ export default async function EventDetailPage({ params }: { params: Params }) {
           <h2 className="font-display text-3xl">Event details</h2>
           <div className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
             <p className="flex gap-3"><CalendarDays className="h-5 w-5 text-nv-red" /><span>{formatDateTime(currentEvent.start_at)}{currentEvent.end_at ? ` to ${formatDateTime(currentEvent.end_at)}` : ""}</span></p>
-            <p className="flex gap-3"><MapPin className="h-5 w-5 text-nv-red" /><span>{currentEvent.venue_name ?? "Venue TBA"}<br />{currentEvent.venue_address ?? currentEvent.suburb}</span></p>
+            <p className="flex gap-3"><MapPin className="h-5 w-5 text-nv-red" /><span>{currentEvent.venue_name ?? "Venue TBA"}<br />{currentEvent.venue_address ?? suburbName}</span></p>
             {currentEvent.tags.length > 0 && <p className="flex gap-3"><Tags className="h-5 w-5 text-nv-red" /><span>{currentEvent.tags.join(", ")}</span></p>}
             {currentEvent.source && <p><span className="nv-label">Source</span><br />{currentEvent.source}</p>}
           </div>
@@ -58,10 +62,10 @@ export default async function EventDetailPage({ params }: { params: Params }) {
           )}
         </article>
         <aside className="nv-panel p-6">
-          <p className="nv-label">Entered by</p>
-          <p className="mt-1 font-bold">{currentEvent.entered_by ?? "Editorial"}</p>
+          <p className="nv-label">Created by</p>
+          <p className="mt-1 font-bold">{currentEvent.entered_by ?? "NVAdmin"}</p>
           <p className="nv-label mt-6">Suburb</p>
-          <p className="mt-1 font-bold">{currentEvent.suburb ?? "Sydney"}</p>
+          <p className="mt-1 font-bold">{suburbName}</p>
         </aside>
       </section>
       <Footer />

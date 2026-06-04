@@ -49,12 +49,12 @@ const discovery = [
 ];
 
 const services = [
-  { name: "Tradies", desc: "Sparkies, plumbers, painters and more, vetted local pros.", icon: Wrench, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
-  { name: "Eats", desc: "Restaurants, cafes, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "Classes", desc: "Music, art, dance, sport and learning for all ages.", icon: GraduationCap, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" },
-  { name: "Wellness", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-nv-red/10", iconColor: "text-nv-red" },
-  { name: "Charities", desc: "Local causes, community groups and ways to help.", icon: HandHeart, tone: "bg-nv-ink/10", iconColor: "text-nv-ink" }
+  { name: "Tradies", desc: "Sparkies, plumbers, painters and more, vetted local pros.", icon: Wrench, tone: "bg-nv-red/10", iconColor: "text-nv-red", href: "/services/tradies" },
+  { name: "Property", desc: "Sold, for sale, for rent and quiet off-market listings.", icon: Home, tone: "bg-nv-ink/10", iconColor: "text-nv-ink", href: "/services/property" },
+  { name: "Eats", desc: "Restaurants, cafes, pubs, takeaway and new openings.", icon: UtensilsCrossed, tone: "bg-nv-red/10", iconColor: "text-nv-red", href: "/services/eats" },
+  { name: "Classes", desc: "Music, art, dance, sport and learning for all ages.", icon: GraduationCap, tone: "bg-nv-ink/10", iconColor: "text-nv-ink", href: "/services/classes" },
+  { name: "Wellness", desc: "Gyms, yoga, pilates, PTs and health practitioners.", icon: HeartPulse, tone: "bg-nv-red/10", iconColor: "text-nv-red", href: "/services/wellness" },
+  { name: "Charities", desc: "Local causes, community groups and ways to help.", icon: HandHeart, tone: "bg-nv-ink/10", iconColor: "text-nv-ink", href: "/services/charities" }
 ];
 
 const featured = [
@@ -279,7 +279,7 @@ function Ollie() {
             <div className="relative hidden md:block">
               <div aria-hidden className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 60% 55%, hsl(358 60% 38% / 0.55) 0%, hsl(358 55% 22% / 0.3) 40%, transparent 75%)" }} />
               <div aria-hidden className="absolute inset-x-8 bottom-6 h-24 rounded-[50%] bg-nv-red-bright/40 blur-3xl" />
-              <Image src="/ollie-mascot.webp" alt="Ollie, the Neighbourhood Voice concierge, waving" fill className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)]" />
+              <Image src="/ollie-mascot.webp" alt="Ollie, the Neighbourhood Voice concierge, waving" fill sizes="(min-width: 768px) 40vw, 0px" className="object-contain object-bottom drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] [mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_100%)]" />
             </div>
           </div>
         </div>
@@ -472,7 +472,7 @@ export function TemplateFooter() {
       <div className="container mx-auto">
         <div className="grid gap-12 border-b border-nv-paper/10 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block"><Image src="/logo.webp" alt="The Neighbourhood Voice" width={213} height={64} className="h-16 w-auto" /></Link>
+            <Link href="/" className="inline-block"><Image src="/logo.webp" alt="The Neighbourhood Voice" width={213} height={64} className="h-16 w-auto" style={{ width: "auto" }} /></Link>
             <p className="mt-5 max-w-sm text-nv-paper/70 text-pretty">The local hub for Sydney, built by neighbours, for neighbours. Stories, services and the small businesses we love.</p>
             <form className="mt-8 flex max-w-sm items-center gap-2">
               <div className="flex flex-1 items-center gap-2 rounded-full border border-nv-paper/20 bg-nv-paper/10 px-4 py-2.5"><Mail className="h-4 w-4 text-nv-paper/60" /><input type="email" placeholder="Get the monthly edition" className="flex-1 bg-transparent text-sm text-nv-paper placeholder:text-nv-paper/50 focus:outline-none" /></div>

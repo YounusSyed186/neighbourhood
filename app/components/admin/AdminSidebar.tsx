@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  Building2,
   CalendarDays,
   ChevronDown,
   ChevronLeft,
@@ -11,7 +12,9 @@ import {
   FolderKanban,
   Home,
   LayoutDashboard,
+  ListTree,
   LogOut,
+  MapPin,
   Menu,
   ShieldCheck,
   Tags,
@@ -71,15 +74,53 @@ const EVENT_MANAGEMENT: NavGroup = {
   ]
 };
 
+const BUSINESS_MANAGEMENT: NavGroup = {
+  label: "Business Management",
+  icon: Building2,
+  match: (pathname) =>
+    pathname.startsWith("/admin/businesses") ||
+    pathname.startsWith("/admin/business-categories") ||
+    pathname.startsWith("/admin/business-subcategories") ||
+    pathname.startsWith("/admin/suburbs"),
+  items: [
+    {
+      href: "/admin/businesses",
+      label: "Businesses",
+      icon: Building2,
+      match: (pathname) => pathname.startsWith("/admin/businesses")
+    },
+    {
+      href: "/admin/business-categories",
+      label: "Business Categories",
+      icon: Tags,
+      match: (pathname) => pathname.startsWith("/admin/business-categories")
+    },
+    {
+      href: "/admin/business-subcategories",
+      label: "Subcategories",
+      icon: ListTree,
+      match: (pathname) => pathname.startsWith("/admin/business-subcategories")
+    },
+    {
+      href: "/admin/suburbs",
+      label: "Suburbs",
+      icon: MapPin,
+      match: (pathname) => pathname.startsWith("/admin/suburbs")
+    }
+  ]
+};
+
 export function AdminSidebar({ viewer }: { viewer: AdminViewer }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [eventsOpen, setEventsOpen] = useState(EVENT_MANAGEMENT.match(pathname));
+  const [businessesOpen, setBusinessesOpen] = useState(BUSINESS_MANAGEMENT.match(pathname));
 
   useEffect(() => {
     setMobileOpen(false);
     if (EVENT_MANAGEMENT.match(pathname)) setEventsOpen(true);
+    if (BUSINESS_MANAGEMENT.match(pathname)) setBusinessesOpen(true);
   }, [pathname]);
 
   const sidebarContent = (
@@ -145,6 +186,48 @@ export function AdminSidebar({ viewer }: { viewer: AdminViewer }) {
               {!collapsed && eventsOpen && (
                 <div className="mt-1 space-y-1 pl-9">
                   {EVENT_MANAGEMENT.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = item.match(pathname);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`flex min-h-9 items-center gap-2 rounded-md px-3 text-xs font-bold transition-colors ${
+                          active
+                            ? "bg-white/10 text-white"
+                            : "text-white/45 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() => setBusinessesOpen((value) => !value)}
+                title={collapsed ? BUSINESS_MANAGEMENT.label : undefined}
+                className={`group flex min-h-10 w-full items-center gap-3 rounded-lg px-3 text-sm font-bold transition-all duration-200 ${
+                  BUSINESS_MANAGEMENT.match(pathname)
+                    ? "bg-nv-red text-white shadow-lift"
+                    : "text-white/60 hover:bg-white/10 hover:text-white"
+                } ${collapsed ? "justify-center" : ""}`}
+              >
+                <BUSINESS_MANAGEMENT.icon className={`h-4 w-4 shrink-0 transition-transform ${BUSINESS_MANAGEMENT.match(pathname) ? "scale-110" : "group-hover:scale-105"}`} />
+                {!collapsed && (
+                  <>
+                    <span className="min-w-0 flex-1 truncate text-left">{BUSINESS_MANAGEMENT.label}</span>
+                    <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform ${businessesOpen ? "rotate-180" : ""}`} />
+                  </>
+                )}
+              </button>
+              {!collapsed && businessesOpen && (
+                <div className="mt-1 space-y-1 pl-9">
+                  {BUSINESS_MANAGEMENT.items.map((item) => {
                     const Icon = item.icon;
                     const active = item.match(pathname);
                     return (

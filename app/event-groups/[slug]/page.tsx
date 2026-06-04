@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { formatDateTime } from "@/lib/utils";
-import type { EventGroup, EventMapping, EventRow } from "@/lib/supabase/types";
+import type { EventGroup, EventMapping, EventRow, Suburb } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +24,11 @@ export default async function EventGroupDetailPage({ params }: { params: Params 
   const { data: events } = eventIds.length
     ? await supabase.from("events").select("*").in("id", eventIds)
     : { data: [] };
+  const suburbIds = Array.from(new Set(((events ?? []) as EventRow[]).map((event) => event.suburb_id).filter(Boolean) as string[]));
+  const { data: suburbs } = suburbIds.length
+    ? await supabase.from("suburbs").select("*").in("id", suburbIds)
+    : { data: [] };
+  const suburbById = Object.fromEntries(((suburbs ?? []) as Suburb[]).map((suburb) => [suburb.id, suburb.name]));
   const eventById = Object.fromEntries(((events ?? []) as EventRow[]).map((event) => [event.id, event]));
   const orderedEvents = allMappings.map((mapping) => eventById[mapping.event_id]).filter(Boolean);
 
@@ -51,7 +56,7 @@ export default async function EventGroupDetailPage({ params }: { params: Params 
           {orderedEvents.map((event) => (
             <Link key={event.id} href={`/events/${event.slug}`} className="group grid gap-5 py-7 md:grid-cols-[160px_1fr_auto] md:items-start">
               <div>
-                <p className="text-[11px] font-black uppercase tracking-[0.18em] text-nv-red">{event.suburb ?? "Sydney"}</p>
+                <p className="text-[11px] font-black uppercase tracking-[0.18em] text-nv-red">{event.suburb_id ? suburbById[event.suburb_id] ?? event.suburb ?? "Sydney" : event.suburb ?? "Sydney"}</p>
                 <p className="mt-2 text-xs text-muted-foreground">{formatDateTime(event.start_at)}</p>
               </div>
               <div>
@@ -59,7 +64,7 @@ export default async function EventGroupDetailPage({ params }: { params: Params 
                 <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{event.description}</p>
                 <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1"><CalendarDays className="h-3.5 w-3.5" />{formatDateTime(event.start_at)}</span>
-                  <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{event.venue_name ?? event.suburb ?? "Venue TBA"}</span>
+                  <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{event.venue_name ?? (event.suburb_id ? suburbById[event.suburb_id] : event.suburb) ?? "Venue TBA"}</span>
                 </div>
               </div>
               <span className="hidden h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-500 group-hover:rotate-45 group-hover:border-nv-ink group-hover:bg-nv-ink group-hover:text-nv-paper md:flex">
